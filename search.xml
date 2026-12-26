@@ -5,7 +5,7 @@
     <url>/2025/03/08/build-a-blog-from-scratch/</url>
     <content><![CDATA[<h2 id="how-i-got-started"><a class="markdownIt-Anchor" href="#how-i-got-started"></a> How I got started</h2>
 <p>I’d search Google for a programming problem, find the answer on someone’s blog and end up clicking around their homepage. Every so often I’d think, “I should make one of these.” Then I’d close the tab.</p>
-<p>In February 2025, my first cloud computing lab gave me a deadline. We had to build a personal blog and put it on a cloud server.</p>
+<p>In February 2025, I finally got started. My plan was to get the blog running locally, then deploy it to a cloud server.</p>
 <p>I chose <a class="link"   href="https://hexo.io/" >Hexo<i class="fas fa-external-link-alt"></i></a> because it was quick to set up. I liked the simple layout of the <a class="link"   href="https://keep-docs.xpoet.cn/" >Keep<i class="fas fa-external-link-alt"></i></a> theme.</p>
 <h2 id="the-hexo-framework"><a class="markdownIt-Anchor" href="#the-hexo-framework"></a> The Hexo framework</h2>
 <p><a class="link"   href="https://hexo.io/" >Hexo’s official website<i class="fas fa-external-link-alt"></i></a></p>
@@ -43,7 +43,7 @@
 <h2 id="automating-hexo-deployments-with-github-actions"><a class="markdownIt-Anchor" href="#automating-hexo-deployments-with-github-actions"></a> Automating Hexo deployments with GitHub Actions</h2>
 <p>I followed <a class="link"   href="https://juejin.cn/post/6943895271751286821" >this GitHub Actions tutorial<i class="fas fa-external-link-alt"></i></a> to automate deployment. Once the first run finished, I could open <a href="/">my homepage</a> and read my first post online.</p>
 <h2 id="deploying-hexo-to-a-cloud-server"><a class="markdownIt-Anchor" href="#deploying-hexo-to-a-cloud-server"></a> Deploying Hexo to a cloud server</h2>
-<p>The lab also required a cloud server. I used <a class="link"   href="https://blog.laoda.de/archives/hexo-building" >this guide to deploying Hexo on an Alibaba Cloud Simple Application Server<i class="fas fa-external-link-alt"></i></a> for that last step.</p>
+<p>For the last step, I followed <a class="link"   href="https://blog.laoda.de/archives/hexo-building" >this guide to deploying Hexo on an Alibaba Cloud Simple Application Server<i class="fas fa-external-link-alt"></i></a>.</p>
 <p>That’s how I ended up with a blog of my own.</p>
 ]]></content>
       <categories>
@@ -95,7 +95,7 @@
     <url>/2025/03/07/welcome-to-my-blog/</url>
     <content><![CDATA[<div style="text-align: center">
 <p><em><strong>Welcome to my blog!</strong></em></p>
-<p>I’m RunnerQuan. I’m in my third year at Sun Yat-sen University’s School of Software Engineering (<strong>SYSU-SSE</strong>), and this is my first blog post.</p>
+<p>I’m RunnerQuan. This is my first post. I’ll use this blog to write about problems I run into while coding and how I solve them.</p>
 <p>I enjoy running, working out, and playing badminton.</p>
 <p><mark><em>Discipline is freedom!</em></mark></p>
 </div>

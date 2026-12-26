@@ -1,6 +1,29 @@
 /* Data-driven project cockpit. */
 (function () {
   'use strict';
+  // Leave vertical scrolling and pinch zoom to the browser. A canceled gesture
+  // (including a second finger) never advances a step or follows an image link.
+  function onSwipe(surface, move) {
+    let start, swiped = false;
+    surface.addEventListener('pointerdown', event => {
+      swiped = false;
+      start = event.pointerType === 'touch' && event.isPrimary ? event : null;
+    });
+    surface.addEventListener('pointercancel', () => { start = null; });
+    surface.addEventListener('pointerup', event => {
+      if (!start || event.pointerId !== start.pointerId) return;
+      const dx = event.clientX - start.clientX, dy = event.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      swiped = true;
+      move(dx < 0 ? 1 : -1);
+    });
+    surface.addEventListener('click', event => {
+      if (swiped && event.detail) event.preventDefault();
+      swiped = false;
+    });
+  }
+
   function bindGallery() {
     const dialog = document.getElementById('rq-gallery');
     if (!dialog?.showModal || dialog.dataset.bound) return;
@@ -19,6 +42,7 @@
       const name = source.closest('article').querySelector('.rq-case-link').textContent;
       title.textContent = (current + 1) + ' / ' + previews.length + ' · ' + name;
     }
+    onSwipe(original, delta => show(current + delta));
     previews.forEach((link, index) => link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -37,8 +61,40 @@
     });
   }
 
+  function navigate(group, buttons) {
+    group.addEventListener('keydown', event => {
+      const index = buttons.indexOf(event.target);
+      if (index < 0 || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length;
+      buttons[next].focus();
+      buttons[next].click();
+    });
+  }
+
+  function bindStudies() {
+    document.querySelectorAll('.rq-study').forEach(study => {
+      if (study.dataset.bound) return;
+      study.dataset.bound = 'true';
+      const steps = [...study.querySelectorAll('.rq-steps button')];
+      const notes = study.querySelectorAll('.rq-note span');
+      steps.forEach((step, i) => step.addEventListener('click', () => {
+        study.dataset.step = String(i);
+        steps.forEach((other, j) => {
+          other.setAttribute('aria-pressed', String(j === i));
+          notes[j].hidden = j !== i;
+        });
+      }));
+      navigate(study.querySelector('.rq-steps'), steps);
+      onSwipe(study.querySelector('.rq-study-art'), delta => {
+        steps[Number(study.dataset.step) + delta]?.click();
+      });
+    });
+  }
+
   function initialize() {
     bindGallery();
+    bindStudies();
     const terminal = document.querySelector('#rq-flight-deck');
     const trigger = document.querySelector('.rq-deck-trigger');
     if (!terminal || !trigger || terminal.dataset.bound) return;
@@ -77,16 +133,6 @@
       buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       terminal.querySelectorAll('[data-deck-panel]').forEach(panel => { panel.hidden = panel.dataset.deckPanel !== button.dataset.deckSelect; });
     }));
-    function navigate(group, buttons) {
-      group.addEventListener('keydown', event => {
-        const index = buttons.indexOf(event.target);
-        if (index < 0 || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-        event.preventDefault();
-        const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length;
-        buttons[next].focus();
-        buttons[next].click();
-      });
-    }
     navigate(terminal.querySelector('.rq-deck-switch'), buttons);
     document.querySelectorAll('.rq-flight-deck a, .rq-demo-link').forEach(link => link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -96,18 +142,6 @@
         document.getElementById(link.hash.slice(1))?.querySelector('.rq-steps button[aria-pressed="true"]')?.focus({ preventScroll: true });
       }
     }));
-    document.querySelectorAll('.rq-study').forEach(study => {
-      const steps = [...study.querySelectorAll('.rq-steps button')];
-      const notes = study.querySelectorAll('.rq-note span');
-      steps.forEach((step, i) => step.addEventListener('click', () => {
-        study.dataset.step = String(i);
-        steps.forEach((other, j) => {
-          other.setAttribute('aria-pressed', String(j === i));
-          notes[j].hidden = j !== i;
-        });
-      }));
-      navigate(study.querySelector('.rq-steps'), steps);
-    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, { once: true });
   else initialize();

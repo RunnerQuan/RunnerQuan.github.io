@@ -19,7 +19,7 @@
   <script>try{document.documentElement.dataset.rqTheme=localStorage.getItem('rq-theme-space')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.rqTheme='dark'}</script>
   <link rel="preload" href="/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/share-tech-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/runnerquan-site.2d4fbb78f467.css">
+  <link rel="stylesheet" href="/css/runnerquan-site.cc56afd5e3ac.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"RunnerQuan","alternateName":"Jiequan Zheng","url":"https://runnerquan.github.io","email":"mailto:runnerquan@foxmail.com","sameAs":["https://github.com/RunnerQuan"]}</script>
 </head>
 <body class="rq-home-page">
@@ -51,7 +51,7 @@
           <div class="rq-hero-copy">
             <p class="rq-kicker">项目与随笔</p>
             <h1>RunnerQuan</h1>
-            <p class="rq-hero-cn">我是 Jiequan Zheng，在中山大学读软件工程。<br>这里放着我做的项目和写的笔记。</p>
+            <p class="rq-hero-cn">我是 Jiequan Zheng。<br>我做过体态分析工具和 Java RPC 框架。</p>
             <div class="rq-actions">
               <a href="#projects"><i class="fa-solid fa-terminal" aria-hidden="true"></i>项目</a>
               <a href="#blog">技术随笔 ↓</a>
@@ -233,7 +233,7 @@
     </defs>
     <g transform="translate(135 0)" data-view="front">
     <use href="#pose-frame"/>
-    <text y="25" fill="currentColor" stroke="none" letter-spacing="3" font-size="17">正面</text>
+    <text class="rq-diagram-label" y="25" fill="currentColor" stroke="none" letter-spacing="3" font-size="17">正面</text>
     <g fill="url(#pose-volume)" stroke="var(--rq-text-2)" stroke-width="1.25">
   <path d="M-10 76v11l-23 7q-9 3-10 18l-5 41-5 45-3 9 2 13 5 2 3-11 3 3 1-8-3-8 9-41 7-29
     5 37-5 32 3 49 2 18-3 31 4 36-8 8-1 7h24l-1-14 4-42-2-28 6-47h2l6 47-2 28 4 42-1 14h24l-1-7-8-8 4-36
@@ -253,7 +253,7 @@
   </g>
     <g transform="translate(385 0)" data-view="side">
     <use href="#pose-frame"/>
-    <text y="25" fill="currentColor" stroke="none" letter-spacing="3" font-size="17">侧面</text>
+    <text class="rq-diagram-label" y="25" fill="currentColor" stroke="none" letter-spacing="3" font-size="17">侧面</text>
     <g fill="url(#pose-volume)" stroke="var(--rq-text-2)" stroke-width="1.25">
   <path d="M-16 192l5 63q-4 27 1 47l6 30-2 14h42q0-7-7-8l-17-8 6-61-2-12 5-63Z" fill="var(--rq-soft)" opacity=".85"/>
   <path d="M8 75Q-11 86-17 101q-8 19 0 47l1 23q-16 23-6 47l14 49q-9 19-3 39l5 26-3 10v7h42q1-7-8-8l-15-9 5-54 3-13-1-57
@@ -279,25 +279,115 @@
       </g>
     </g>
     <g data-phase="3" stroke-width="2">
-      <path d="M32 393h45m366 0h45" stroke-dasharray="5 4" class="rq-transit"/>
-      <circle cx="32" cy="393" r="4"/><circle cx="488" cy="393" r="4"/>
+      <path d="M25 393h25m420 0h25" stroke-dasharray="5 4" class="rq-transit"/>
+      <circle cx="25" cy="393" r="4"/><circle cx="495" cy="393" r="4"/>
     </g>
-    <g stroke="none" fill="var(--rq-text)" font-size="19">
+    <g class="rq-diagram-caption" stroke="none" fill="var(--rq-text)" font-size="19">
       <text x="260" y="400" data-phase="0">静态体态照 · 双视角示意</text><text x="260" y="400" data-phase="1">正面 · 双肩与水平线</text><text x="260" y="400" data-phase="2">侧面 · 耳朵与肩膀</text><text x="260" y="400" data-phase="3">报告示例 · 高低肩 / 头前伸</text>
     </g>
   </svg>
     </div>
     <div class="rq-orbit-story-copy">
-      <span class="rq-orbit-eyebrow">项目解析 / 01 &nbsp; AI / 计算机视觉</span>
-      <h2 id="orbit-mission-title">PostureFit</h2>
-      <p>看一张正面照，能分辨哪边肩膀更高吗？</p>
+      <div class="rq-study-intro">
+        <span class="rq-orbit-eyebrow">项目解析 / 01<span> &nbsp; AI / 计算机视觉</span><span class="rq-swipe-hint">← 左右滑动图解 →</span></span>
+        <h2 id="orbit-mission-title">PostureFit</h2>
+        <p>看一张正面照，能分辨哪边肩膀更高吗？</p>
+      </div>
       <div class="rq-steps" role="group" aria-label="PostureFit 图解步骤">
         <button type="button" aria-pressed="true" aria-controls="orbit-mission-note"><small>01</small>拍照</button><button type="button" aria-pressed="false" aria-controls="orbit-mission-note"><small>02</small>看正面</button><button type="button" aria-pressed="false" aria-controls="orbit-mission-note"><small>03</small>看侧面</button><button type="button" aria-pressed="false" aria-controls="orbit-mission-note"><small>04</small>看报告</button>
       </div>
       <div id="orbit-mission-note" class="rq-note" aria-live="polite" aria-atomic="true">
         <span>自然站好，拍一张静态全身照，也可以直接上传。正面和侧面各能看出不同的细节，选一张或两张都行。</span><span hidden>BlazePose 标出左右肩的位置。对照图里的水平线，你能看出肩线往哪边倾斜吗？</span><span hidden>看耳朵在肩膀前面多远。PostureFit 结合这段距离和耳肩连线的角度，判断头部有没有前伸的迹象。</span><span hidden>报告把骨架叠在原图上，列出体态评分和每个角度的观察结果。填入训练目标和身体状况后，还能向 Coze 教练咨询练习方法。</span>
       </div>
-      <div class="rq-deck-links"><a href="/zh/projects/#posturefit">查看案例 ↗</a><a target="_blank" rel="noopener" href="https://posturefitness.netlify.app/">在线体验 ↗</a></div>
+      <div class="rq-deck-links">
+        <a href="/zh/projects/#posturefit">查看案例 ↗</a>
+        <a target="_blank" rel="noopener" href="https://posturefitness.netlify.app/">在线体验 ↗</a>
+        <a class="rq-return" href="#projects">↑ 项目列表</a>
+      </div>
+    </div>
+  </article>
+<article id="rq-orbit-panel-5" class="rq-study rq-orbit-story" data-orbit-section="agent" data-study-name="BiasBreaker Career" data-step="0" aria-labelledby="rq-orbit-panel-5-title">
+    <div class="rq-study-art">
+      
+      <svg class="rq-resume" viewBox="0 0 520 420" role="img" fill="none"
+    aria-label="简历中的问卷和访谈与岗位要求的用户研究相对照，改写示例把调查主题标为待确认。"
+    color="var(--rq-accent)" stroke="currentColor" font-family="var(--rq-mono)">
+    <defs>
+      <radialGradient id="match-aura">
+        <stop stop-color="currentColor" stop-opacity=".32"/>
+        <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="match-field"><rect width="520" height="237"/></clipPath>
+      <g id="match-paper">
+        <rect width="141" height="192" rx="4" fill="var(--rq-paper)" stroke-opacity=".64"/>
+        <path d="M16 47h106M16 154h76m-76 11h96m-96 11h54" stroke-width="3" opacity=".34"/>
+        <path d="M15 67h70m-70 11h106m-106 11h89" stroke-width="4" opacity=".46"/>
+        <path d="M111 16h14v14" stroke-width="2"/>
+        <rect x="4" y="96" width="133" height="52" fill="currentColor" opacity=".13"/>
+      </g>
+    </defs>
+    <g clip-path="url(#match-field)">
+      <circle cx="260" cy="150" r="146" fill="url(#match-aura)" stroke-dasharray="1 7"/>
+      <circle cx="260" cy="150" r="116" stroke-opacity=".25"/>
+      <path d="M260 2v33m-7-20h14M10 148h500" opacity=".4"/>
+    </g>
+    <g data-phase="1" transform="translate(0 -20)"><path d="M154 122 C226 122,228 226,260 168 S296 112,366 123" opacity=".88" class="rq-transit" stroke-dasharray="12 6"/><path d="M154 130 C226 130,228 213,260 168 S296 123,366 131" opacity=".3" /><path d="M154 138 C226 138,228 200,260 168 S296 134,366 139" opacity=".3" /><path d="M154 146 C226 146,228 187,260 168 S296 145,366 147" opacity=".3" /><path d="M154 154 C226 154,228 174,260 168 S296 156,366 155" opacity=".88" class="rq-transit" stroke-dasharray="12 6"/><path d="M154 162 C226 162,228 161,260 168 S296 167,366 163" opacity=".3" /><path d="M154 170 C226 170,228 148,260 168 S296 178,366 171" opacity=".3" /><path d="M154 178 C226 178,228 135,260 168 S296 189,366 179" opacity=".3" /><path d="M154 186 C226 186,228 122,260 168 S296 200,366 187" opacity=".88" class="rq-transit" stroke-dasharray="12 6"/><path d="M154 194 C226 194,228 109,260 168 S296 211,366 195" opacity=".3" /><path d="M154 202 C226 202,228 96,260 168 S296 222,366 203" opacity=".3" /><path d="M154 210 C226 210,228 83,260 168 S296 233,366 211" opacity=".3" /><path d="M154 218 C226 218,228 70,260 168 S296 244,366 219" opacity=".88" class="rq-transit" stroke-dasharray="12 6"/></g>
+    <use href="#match-paper" x="12" y="44"/><use href="#match-paper" x="367" y="44"/>
+    <g data-phase="0" stroke-width="2">
+      <path d="M5 62V37h25m-25 181v25h25M515 62V37h-25m25 181v25h-25"/>
+      <path d="M18 140h129m226 0h129" class="rq-sweep"/>
+    </g>
+    <g class="rq-diagram-label" fill="var(--rq-text)" stroke="none" font-size="17">
+      <text x="24" y="76" letter-spacing="1">简历</text>
+      <text x="379" y="76" letter-spacing="1">岗位要求</text>
+      <g text-anchor="middle">
+        <text x="83" y="174">问卷和访谈</text>
+        <text x="437" y="174">用户研究</text>
+      </g>
+    </g>
+    <g data-phase="2">
+      <circle cx="260" cy="148" r="56" fill="var(--rq-paper)" stroke-dasharray="3 6"/>
+      <path d="M260 94v108m-54-54h108M260 101l47 47-47 47-47-47Z" stroke-opacity=".56"/>
+      <path d="M260 115l40 33-40 38-29-38Z" stroke-width="2" fill="currentColor" fill-opacity=".22"/>
+    </g>
+    <g class="rq-diagram-label" fill="var(--rq-text)" stroke="var(--rq-paper)" stroke-width="3" paint-order="stroke" font-size="17" text-anchor="middle">
+      <text x="260" y="80">关键词</text>
+      <text x="260" y="230">经历证据</text>
+      <text x="178" y="155">结构</text>
+      <text x="342" y="155">ATS</text>
+    </g>
+    <g data-phase="3">
+      <path d="M260 320v12m-8-8 8 8 8-8M36 349v60h28m420-60v60h-28" stroke-width="2"/>
+    </g>
+    <g fill="currentColor" stroke="none" text-anchor="middle">
+      <g class="rq-diagram-label" font-size="16" letter-spacing="2">
+        <text x="260" y="270">原句</text>
+        <text x="260" y="360">改写示例</text>
+      </g>
+      <g class="rq-diagram-caption" font-size="21" fill="var(--rq-text)">
+        <text x="260" y="303">参与社会调查，完成问卷和访谈。</text>
+        <text x="260" y="392">围绕<tspan fill="currentColor">[待确认]</tspan>开展问卷调查和访谈。</text>
+      </g>
+    </g>
+  </svg>
+    </div>
+    <div class="rq-orbit-story-copy">
+      <div class="rq-study-intro">
+        <span class="rq-orbit-eyebrow">项目解析 / 02<span> &nbsp; AI / 求职</span><span class="rq-swipe-hint">← 左右滑动图解 →</span></span>
+        <h2 id="rq-orbit-panel-5-title">BiasBreaker Career</h2>
+        <p>简历上只写「做过问卷和访谈」，还缺什么？</p>
+      </div>
+      <div class="rq-steps" role="group" aria-label="BiasBreaker Career 图解步骤">
+        <button type="button" aria-pressed="true" aria-controls="rq-orbit-panel-5-note"><small>01</small>输入</button><button type="button" aria-pressed="false" aria-controls="rq-orbit-panel-5-note"><small>02</small>找证据</button><button type="button" aria-pressed="false" aria-controls="rq-orbit-panel-5-note"><small>03</small>评风险</button><button type="button" aria-pressed="false" aria-controls="rq-orbit-panel-5-note"><small>04</small>改写</button>
+      </div>
+      <div id="rq-orbit-panel-5-note" class="rq-note" aria-live="polite" aria-atomic="true">
+        <span>把岗位描述和简历放在一起看。岗位要求「用户研究」，简历写的是「参与社会调查，完成问卷和访谈」。</span><span hidden>语义匹配找到了这段经历。问卷和访谈交代了方法，却没说明你调查的是什么。招聘方还得猜。</span><span hidden>规则先给关键词覆盖、结构清晰度、经历证据和系统可读性（ATS）打分。模型只能根据原文在限定范围内调分。</span><span hidden>试试「围绕[待确认]开展问卷调查和访谈」。把括号换成真实的调查主题。报告还会解释为什么这样改，以及面试时可以怎么讲。</span>
+      </div>
+      <div class="rq-deck-links">
+        <a href="/zh/projects/#biasbreaker-career">查看案例 ↗</a>
+        <a target="_blank" rel="noopener" href="https://github.com/RunnerQuan/BiasBreaker-Career">GitHub ↗</a>
+        <a class="rq-return" href="#projects">↑ 项目列表</a>
+      </div>
     </div>
   </article>
 <article id="rq-orbit-panel-4" class="rq-study rq-orbit-story" data-orbit-section="system" data-study-name="Quan-RPC" data-step="0" aria-labelledby="rq-orbit-panel-4-title">
@@ -389,7 +479,7 @@
       <rect x="-20" y="-20" width="40" height="40" rx="4" fill="var(--rq-paper)" stroke-width="1.4"/>
       <path d="M-10-9H10M-10 0H10M-10 9H10"/>
     </g>
-    <text y="-96" fill="var(--rq-text)">注册中心</text>
+    <text class="rq-diagram-caption" y="-96" fill="var(--rq-text)" stroke="var(--rq-bg)" stroke-width="4" paint-order="stroke">注册中心</text>
   </g>
   <g transform="translate(100 274)">
     <use href="#rpc-rack"/>
@@ -397,7 +487,7 @@
       <rect x="-20" y="-20" width="40" height="40" rx="4" fill="var(--rq-paper)" stroke-width="1.4"/>
       <path d="M0-11V0M-7-7A10 10 0 1 0 7-7"/>
     </g>
-    <text y="76" fill="var(--rq-text)">服务端</text>
+    <text class="rq-diagram-caption" y="76" fill="var(--rq-text)" stroke="var(--rq-bg)" stroke-width="4" paint-order="stroke">服务端</text>
   </g>
   <g transform="translate(420 274)">
     <use href="#rpc-rack"/>
@@ -405,7 +495,7 @@
       <rect x="-20" y="-20" width="40" height="40" rx="4" fill="var(--rq-paper)" stroke-width="1.4"/>
       <path d="M-11-7 -4 0 -11 7M1 7H11"/>
     </g>
-    <text y="76" fill="var(--rq-text)">客户端</text>
+    <text class="rq-diagram-caption" y="76" fill="var(--rq-text)" stroke="var(--rq-bg)" stroke-width="4" paint-order="stroke">客户端</text>
   </g>
   <g data-phase="0" stroke="var(--rq-accent)" fill="none">
     <path d="M26 274 100 311 174 274" stroke-width="6" opacity=".18"/>
@@ -414,7 +504,7 @@
     <path d="M100 227V183M89 212V194M111 212V194" stroke-width="1.5"/>
     <circle cx="100" cy="183" r="3" fill="var(--rq-text)"/>
   </g>
-  <g font-size="16" letter-spacing="1.5" fill="var(--rq-text-2)">
+  <g class="rq-diagram-label" font-size="16" letter-spacing="1.5" fill="var(--rq-text-2)" stroke="var(--rq-bg)" stroke-width="4" paint-order="stroke">
     <text x="100" y="159">注册服务</text>
     <text x="420" y="159">发现服务</text>
     <text x="260" y="324">TCP</text>
@@ -422,88 +512,22 @@
 </svg>
     </div>
     <div class="rq-orbit-story-copy">
-      <span class="rq-orbit-eyebrow">项目解析 / 03 &nbsp; 系统 / 协议</span>
-      <h2 id="rq-orbit-panel-4-title">Quan-RPC</h2>
-      <p>调用一个 Java 方法，请求怎么找到另一台机器？</p>
+      <div class="rq-study-intro">
+        <span class="rq-orbit-eyebrow">项目解析 / 03<span> &nbsp; 系统 / 协议</span><span class="rq-swipe-hint">← 左右滑动图解 →</span></span>
+        <h2 id="rq-orbit-panel-4-title">Quan-RPC</h2>
+        <p>调用一个 Java 方法，请求怎么找到另一台机器？</p>
+      </div>
       <div class="rq-steps" role="group" aria-label="Quan-RPC 图解步骤">
         <button type="button" aria-pressed="true" aria-controls="rq-orbit-panel-4-note"><small>01</small>启动</button><button type="button" aria-pressed="false" aria-controls="rq-orbit-panel-4-note"><small>02</small>注册</button><button type="button" aria-pressed="false" aria-controls="rq-orbit-panel-4-note"><small>03</small>发现</button><button type="button" aria-pressed="false" aria-controls="rq-orbit-panel-4-note"><small>04</small>调用</button>
       </div>
       <div id="rq-orbit-panel-4-note" class="rq-note" aria-live="polite" aria-atomic="true">
         <span>服务端准备好可供调用的方法，开始监听端口。此时客户端还不知道该连哪台机器。</span><span hidden>服务端把服务名和地址登记到注册中心。之后，心跳检测用来确认服务是否还在线。</span><span hidden>客户端拿着服务名去查注册中心，得到服务端的地址。</span><span hidden>客户端把方法名和参数编码成消息，通过 TCP 直接发给服务端。这一步不经过注册中心。</span>
       </div>
-      <div class="rq-deck-links"><a href="/zh/projects/#quan-rpc">查看案例 ↗</a><a target="_blank" rel="noopener" href="https://github.com/RunnerQuan/Quan-RPC-Framework">GitHub ↗</a></div>
-    </div>
-  </article>
-<article id="rq-orbit-panel-5" class="rq-study rq-orbit-story" data-orbit-section="agent" data-study-name="BiasBreaker Career" data-step="0" aria-labelledby="rq-orbit-panel-5-title">
-    <div class="rq-study-art">
-      
-      <svg class="rq-resume" viewBox="0 0 520 420" role="img" fill="none"
-    aria-label="简历中的问卷和访谈与岗位要求的用户研究相对照，改写示例把调查主题标为待确认。"
-    color="var(--rq-accent)" stroke="currentColor" font-family="var(--rq-mono)">
-    <defs>
-      <radialGradient id="match-aura">
-        <stop stop-color="currentColor" stop-opacity=".32"/>
-        <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
-      </radialGradient>
-      <clipPath id="match-field"><rect width="520" height="257"/></clipPath>
-      <g id="match-paper">
-        <rect width="141" height="192" rx="4" fill="var(--rq-paper)" stroke-opacity=".64"/>
-        <path d="M16 47h106M16 154h76m-76 11h96m-96 11h54" stroke-width="3" opacity=".34"/>
-        <path d="M15 67h70m-70 11h106m-106 11h89" stroke-width="4" opacity=".46"/>
-        <path d="M111 16h14v14" stroke-width="2"/>
-        <rect x="12" y="104" width="117" height="32" fill="currentColor" opacity=".13"/>
-      </g>
-    </defs>
-    <g clip-path="url(#match-field)">
-      <circle cx="260" cy="170" r="160" fill="url(#match-aura)" stroke-dasharray="1 7"/>
-      <circle cx="260" cy="170" r="116" stroke-opacity=".25"/>
-      <path d="M260 10v38m-7-31h14M10 168h500" opacity=".4"/>
-    </g>
-    <g data-phase="1"><path d="M154 122 C226 122,228 226,260 168 S296 112,366 123" opacity=".88" class="rq-transit" stroke-dasharray="12 6"/><path d="M154 130 C226 130,228 213,260 168 S296 123,366 131" opacity=".3" /><path d="M154 138 C226 138,228 200,260 168 S296 134,366 139" opacity=".3" /><path d="M154 146 C226 146,228 187,260 168 S296 145,366 147" opacity=".3" /><path d="M154 154 C226 154,228 174,260 168 S296 156,366 155" opacity=".88" class="rq-transit" stroke-dasharray="12 6"/><path d="M154 162 C226 162,228 161,260 168 S296 167,366 163" opacity=".3" /><path d="M154 170 C226 170,228 148,260 168 S296 178,366 171" opacity=".3" /><path d="M154 178 C226 178,228 135,260 168 S296 189,366 179" opacity=".3" /><path d="M154 186 C226 186,228 122,260 168 S296 200,366 187" opacity=".88" class="rq-transit" stroke-dasharray="12 6"/><path d="M154 194 C226 194,228 109,260 168 S296 211,366 195" opacity=".3" /><path d="M154 202 C226 202,228 96,260 168 S296 222,366 203" opacity=".3" /><path d="M154 210 C226 210,228 83,260 168 S296 233,366 211" opacity=".3" /><path d="M154 218 C226 218,228 70,260 168 S296 244,366 219" opacity=".88" class="rq-transit" stroke-dasharray="12 6"/></g>
-    <use href="#match-paper" x="17" y="64"/><use href="#match-paper" x="362" y="64"/>
-    <g data-phase="0" stroke-width="2">
-      <path d="M10 82V57h25m-25 181v25h25M510 82V57h-25m25 181v25h-25"/>
-      <path d="M23 160h129m216 0h129" class="rq-sweep"/>
-    </g>
-    <g fill="var(--rq-text)" stroke="none" font-size="17">
-      <text x="33" y="96" letter-spacing="2">简历</text>
-      <text x="378" y="96" letter-spacing="2">岗位要求</text>
-      <text x="87" y="190" text-anchor="middle">问卷和访谈</text>
-      <text x="432" y="190" text-anchor="middle">用户研究</text>
-    </g>
-    <g data-phase="2">
-      <circle cx="260" cy="168" r="64" fill="var(--rq-paper)" stroke-dasharray="3 6"/>
-      <path d="M260 106v124m-62-62h124M260 115l53 53-53 53-53-53Z" stroke-opacity=".56"/>
-      <path d="M260 131l45 37-45 43-32-43Z" stroke-width="2" fill="currentColor" fill-opacity=".22"/>
-    </g>
-    <g fill="var(--rq-text)" stroke="var(--rq-paper)" stroke-width="3" paint-order="stroke" font-size="17" text-anchor="middle">
-      <text x="260" y="92">关键词</text>
-      <text x="260" y="250">经历证据</text>
-      <text x="180" y="174">结构</text>
-      <text x="340" y="174">ATS</text>
-    </g>
-    <g data-phase="3">
-      <path d="M260 324v13m-8-8 8 8 8-8M36 349v55h28m420-55v55h-28" stroke-width="2"/>
-    </g>
-    <g fill="currentColor" stroke="none" text-anchor="middle">
-      <text x="260" y="286" font-size="16" letter-spacing="2">原句</text>
-      <text x="260" y="311" font-size="20" fill="var(--rq-text)">参与社会调查，完成问卷和访谈。</text>
-      <text x="260" y="359" font-size="16" letter-spacing="2">改写示例</text>
-      <text x="260" y="387" font-size="21" fill="var(--rq-text)">围绕<tspan fill="currentColor">[待确认]</tspan>开展问卷调查和访谈。</text>
-    </g>
-  </svg>
-    </div>
-    <div class="rq-orbit-story-copy">
-      <span class="rq-orbit-eyebrow">项目解析 / 02 &nbsp; AI / 求职</span>
-      <h2 id="rq-orbit-panel-5-title">BiasBreaker Career</h2>
-      <p>简历上只写「做过问卷和访谈」，还缺什么？</p>
-      <div class="rq-steps" role="group" aria-label="BiasBreaker Career 图解步骤">
-        <button type="button" aria-pressed="true" aria-controls="rq-orbit-panel-5-note"><small>01</small>输入</button><button type="button" aria-pressed="false" aria-controls="rq-orbit-panel-5-note"><small>02</small>找证据</button><button type="button" aria-pressed="false" aria-controls="rq-orbit-panel-5-note"><small>03</small>评风险</button><button type="button" aria-pressed="false" aria-controls="rq-orbit-panel-5-note"><small>04</small>改写</button>
+      <div class="rq-deck-links">
+        <a href="/zh/projects/#quan-rpc">查看案例 ↗</a>
+        <a target="_blank" rel="noopener" href="https://github.com/RunnerQuan/Quan-RPC-Framework">GitHub ↗</a>
+        <a class="rq-return" href="#projects">↑ 项目列表</a>
       </div>
-      <div id="rq-orbit-panel-5-note" class="rq-note" aria-live="polite" aria-atomic="true">
-        <span>把岗位描述和简历放在一起看。岗位要求「用户研究」，简历写的是「参与社会调查，完成问卷和访谈」。</span><span hidden>语义匹配找到了这段经历。问卷和访谈交代了方法，却没说明你调查的是什么。招聘方还得猜。</span><span hidden>规则先给关键词覆盖、结构清晰度、经历证据和系统可读性（ATS）打分。模型只能根据原文在限定范围内调分。</span><span hidden>试试「围绕[待确认]开展问卷调查和访谈」。把括号换成真实的调查主题。报告还会解释为什么这样改，以及面试时可以怎么讲。</span>
-      </div>
-      <div class="rq-deck-links"><a href="/zh/projects/#biasbreaker-career">查看案例 ↗</a><a target="_blank" rel="noopener" href="https://github.com/RunnerQuan/BiasBreaker-Career">GitHub ↗</a></div>
     </div>
   </article>
 
@@ -523,13 +547,13 @@
     <a class="rq-blog-row" href="/zh/2025/03/08/build-a-blog-from-scratch/">
       <span>2025-03-08</span>
       <strong>从零开始搭建一个博客</strong>
-      <em>想搭博客想了很久，最后让我动手的，是一份要交的云计算作业。</em>
+      <em>我用 Hexo 和 Keep 搭了这个博客，配置了 GitHub Actions 自动部署，又在云服务器上跑了一遍。</em>
       <i aria-hidden="true">↗</i>
     </a>
     <a class="rq-blog-row" href="/zh/2025/03/07/welcome-to-my-blog/">
       <span>2025-03-07</span>
       <strong>欢迎来到我的博客</strong>
-      <em>我是 RunnerQuan。除了写代码，我还喜欢跑步、健身和打羽毛球。这是我在中山大学写下的第一篇博文。</em>
+      <em>第一篇文章，先打个招呼。我是 RunnerQuan，喜欢写代码、跑步、健身和打羽毛球。</em>
       <i aria-hidden="true">↗</i>
     </a>
         </div>
@@ -538,8 +562,8 @@
       <section class="rq-about-strip rq-orbit-about" id="about" data-orbit-section="about">
         <div class="rq-orbit-about-moon" aria-hidden="true"><img class="rq-lunar-art" src="/images/runnerquan-moon-detail.webp" alt="" width="260" height="260" loading="lazy" decoding="async"><div class="rq-day-lunar" data-rq-field="moon"></div></div>
         <div class="rq-orbit-about-copy rq-orbit-reveal">
-          <h2>下课以后</h2>
-          <p>我喜欢跑步、健身和打羽毛球。这个博客本来是云计算课的作业，后来我给它装了个月球驾驶舱。</p>
+          <h2>代码之外</h2>
+          <p>我喜欢跑步、健身和打羽毛球。欢迎写信给我，聊技术或聊运动都行。</p>
           <div class="rq-orbit-about-actions">
             <a href="/zh/about/">关于我 -></a>
             <a href="mailto:runnerquan@foxmail.com">联系我 -></a>
@@ -605,6 +629,6 @@
     </div>
     <a target="_blank" rel="noopener" aria-label="查看原图"></a>
   </dialog>
-  <script src="/js/runnerquan-site.f439a53fafa3.js" defer></script>
+  <script src="/js/runnerquan-site.2d5761c75d06.js" defer></script>
 </body>
 </html>

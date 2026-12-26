@@ -2,7 +2,7 @@
    resize/content changes; wheel momentum cannot start a second transition. */
 (function (scope) {
   'use strict';
-  function createController(win, doc) {
+  function createController(win, doc, restored = false) {
     const desktop = win.matchMedia('(min-width: 981px) and (hover: hover) and (pointer: fine)');
     const reduced = win.matchMedia('(prefers-reduced-motion: reduce)');
     const root = doc.documentElement;
@@ -13,7 +13,7 @@
     if (!nodes.length) return null;
     let entries = [], active = -1, frame = 0, syncFrame = 0, measureFrame = 0;
     let lastWheel = -Infinity, consumed = false, accumulated = 0, direction = 0;
-    let running = false;
+    let running = false, measuredWidth = win.innerWidth;
     const cleanups = [];
     const on = (target, name, callback, options) => {
       target.addEventListener(name, callback, options);
@@ -51,6 +51,10 @@
       });
     };
     function currentIndex(y = win.scrollY) {
+      // On touch screens a long grid stays active until the next section
+      // occupies half the viewport, even when scrolling back from a study.
+      if (!desktop.matches) return entries.findIndex((entry, i) =>
+        i === entries.length - 1 || y < (entry.end + entries[i + 1].top) / 2);
       // Keep oversized panels readable before considering the next heading.
       const inside = entries.findIndex(e => y >= e.top - 2 && y <= e.end + 2);
       if (inside >= 0) return inside;
@@ -62,6 +66,7 @@
     function queueSync() { if (!syncFrame && !doc.hidden) syncFrame = win.requestAnimationFrame(sync); }
     function measure() {
       measureFrame = 0;
+      measuredWidth = win.innerWidth;
       entries = nodes.map(node => {
         const offset = home ? 0 : parseFloat(win.getComputedStyle(node).scrollMarginTop) || 104;
         const top = Math.max(0, Math.min(maxScroll(), topOf(node) - offset));
@@ -136,7 +141,9 @@
       consumed = true; accumulated = 0; go(target);
     }
     function click(event) {
-      if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      // Native fragment links retain the exact position of the originating
+      // card in mobile history and allow a swipe to interrupt smooth scrolling.
+      if (!desktop.matches || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const link = event.target?.closest?.('a[href^="#"]');
       if (!link) return;
       const index = entries.findIndex(e => `#${e.node.id}` === link.getAttribute('href'));
@@ -161,17 +168,29 @@
     on(doc, 'keydown', key);
     on(win, 'scroll', queueSync, { passive: true });
     on(win, 'resize', () => {
-      const aligned = !running && entries[active] && Math.abs(win.scrollY - entries[active].top) < 2;
+      // Re-align an open diagram after rotating the phone. Toolbar changes
+      // only affect height and must leave native scrolling alone.
+      const entry = entries[active];
+      const rotatedStudy = home && measuredWidth !== win.innerWidth && entry?.node.dataset?.studyName;
+      const aligned = (desktop.matches || rotatedStudy) && !running && entry && Math.abs(win.scrollY - entry.top) < 2;
       const index = active;
+      const initialY = win.scrollY;
       cancel();
       if (!aligned) { requestMeasure(); return; }
       win.cancelAnimationFrame(measureFrame);
       measureFrame = win.requestAnimationFrame(() => {
         measure();
-        go(index, true);
+        if (desktop.matches || win.scrollY === initialY) go(index, true);
       });
     }, { passive: true });
-    on(win, 'touchstart', cancel, { passive: true });
+    function interrupt() {
+      if (!running) return;
+      cancel();
+      queueSync();
+    }
+    on(win, 'touchstart', interrupt, { passive: true });
+    on(win, 'popstate', interrupt);
+    on(win, 'hashchange', interrupt);
     on(doc, 'visibilitychange', () => {
       if (doc.hidden) { cancel(); win.cancelAnimationFrame(syncFrame); syncFrame = 0; win.cancelAnimationFrame(measureFrame); measureFrame = 0; }
       else requestMeasure();
@@ -185,7 +204,7 @@
     }
     measure();
     const hashIndex = entries.findIndex(e => `#${e.node.id}` === win.location.hash);
-    if (hashIndex >= 0) go(hashIndex, true);
+    if (desktop.matches && !restored && hashIndex >= 0) go(hashIndex, true);
     return { go, measure, destroy() {
       cancel();
       win.cancelAnimationFrame(syncFrame);
@@ -197,13 +216,13 @@
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = { createController };
   if (!scope.document) return;
-  function initialize() {
+  function initialize(event) {
     scope.__RQ_SCROLL__?.destroy();
-    scope.__RQ_SCROLL__ = createController(scope, scope.document);
+    scope.__RQ_SCROLL__ = createController(scope, scope.document, event?.persisted);
   }
   if (scope.document.readyState === 'loading') scope.document.addEventListener('DOMContentLoaded', initialize, { once: true });
   else initialize();
   scope.document.addEventListener('pjax:complete', initialize);
   scope.addEventListener('pagehide', () => scope.__RQ_SCROLL__?.destroy());
-  scope.addEventListener('pageshow', event => { if (event.persisted) initialize(); });
+  scope.addEventListener('pageshow', event => { if (event.persisted) initialize(event); });
 })(typeof window !== 'undefined' ? window : {});
