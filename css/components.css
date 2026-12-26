@@ -174,46 +174,6 @@
   transform: translateY(-2px);
 }
 
-.rq-glass {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--rq-glass-border);
-  background: var(--rq-glass-bg);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
-    0 20px 70px rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(var(--rq-blur)) saturate(150%) contrast(1.05);
-  -webkit-backdrop-filter: blur(var(--rq-blur)) saturate(150%) contrast(1.05);
-}
-
-.rq-glass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 18% 0%, var(--rq-glass-highlight), transparent 34%),
-    linear-gradient(115deg, rgba(255, 255, 255, 0.12), transparent 42%, rgba(255, 255, 255, 0.08));
-  opacity: 0.62;
-}
-
-.rq-glass::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle, var(--rq-glass-noise) 0 1px, transparent 1.2px) 0 0 / 0.7rem 0.7rem;
-  opacity: 0.34;
-}
-
-.rq-glass-deep {
-  background: var(--rq-glass-bg-deep);
-  backdrop-filter: blur(var(--rq-blur-strong)) saturate(135%);
-  -webkit-backdrop-filter: blur(var(--rq-blur-strong)) saturate(135%);
-}
-
 .rq-project-card,
 .rq-blog-row {
   position: relative;
@@ -242,7 +202,7 @@
   border-radius: inherit;
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.09), transparent 35%),
-    radial-gradient(circle at calc(50% + var(--rq-x, 0) * 30%), calc(50% + var(--rq-y, 0) * 30%), rgba(255, 255, 255, 0.11), transparent 42%);
+    radial-gradient(circle at var(--rq-focus-x, 50%) var(--rq-focus-y, 50%), rgba(255, 255, 255, 0.11), transparent 42%);
   opacity: 0;
   transition: opacity var(--rq-duration-fast) ease;
 }

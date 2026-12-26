@@ -29,12 +29,25 @@
       if (index === active) return;
       active = index;
       const id = entries[index]?.node.id;
+      // Wheel and touch navigation can leave the URL fragment on a previous panel.
+      if (root.dataset) root.dataset.rqPanel = id || '';
       nodes.forEach((node, i) => { if (home) node.classList.toggle('is-active-panel', i === index); });
       doc.querySelectorAll('.rq-orbit-progress a, .rq-project-index a').forEach(link => {
         const current = link.getAttribute('href') === `#${id}`;
         link.classList.toggle(home ? 'is-active' : 'is-current', current);
-        if (current) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
+        if (!current) {
+          link.removeAttribute('aria-current');
+          return;
+        }
+        link.setAttribute('aria-current', 'true');
+        // Scroll the horizontal project index only, leaving the page to go().
+        const rail = link.parentElement;
+        if (projects && rail && rail.scrollWidth > rail.clientWidth + 1) {
+          rail.scrollTo({
+            left: link.offsetLeft - (rail.clientWidth - link.offsetWidth) / 2,
+            behavior: reduced.matches ? 'instant' : 'smooth'
+          });
+        }
       });
     };
     function currentIndex(y = win.scrollY) {
@@ -147,7 +160,17 @@
     on(doc, 'click', click);
     on(doc, 'keydown', key);
     on(win, 'scroll', queueSync, { passive: true });
-    on(win, 'resize', () => { cancel(); requestMeasure(); }, { passive: true });
+    on(win, 'resize', () => {
+      const aligned = !running && entries[active] && Math.abs(win.scrollY - entries[active].top) < 2;
+      const index = active;
+      cancel();
+      if (!aligned) { requestMeasure(); return; }
+      win.cancelAnimationFrame(measureFrame);
+      measureFrame = win.requestAnimationFrame(() => {
+        measure();
+        go(index, true);
+      });
+    }, { passive: true });
     on(win, 'touchstart', cancel, { passive: true });
     on(doc, 'visibilitychange', () => {
       if (doc.hidden) { cancel(); win.cancelAnimationFrame(syncFrame); syncFrame = 0; win.cancelAnimationFrame(measureFrame); measureFrame = 0; }
@@ -163,7 +186,14 @@
     measure();
     const hashIndex = entries.findIndex(e => `#${e.node.id}` === win.location.hash);
     if (hashIndex >= 0) go(hashIndex, true);
-    return { go, measure, destroy() { cancel(); win.cancelAnimationFrame(syncFrame); win.cancelAnimationFrame(measureFrame); cleanups.forEach(clean => clean()); root.classList.remove('rq-section-scroll'); } };
+    return { go, measure, destroy() {
+      cancel();
+      win.cancelAnimationFrame(syncFrame);
+      win.cancelAnimationFrame(measureFrame);
+      cleanups.forEach(clean => clean());
+      root.classList.remove('rq-section-scroll');
+      if (root.dataset) delete root.dataset.rqPanel;
+    } };
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = { createController };
   if (!scope.document) return;

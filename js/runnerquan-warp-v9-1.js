@@ -83,7 +83,7 @@
     if (data && !data.querySelector('.rq-warp-meter')) {
       const meter = document.createElement('span');
       meter.className = 'rq-warp-meter';
-      meter.innerHTML = '<b>WARP</b><em data-rq-warp-meter>0.00c</em>';
+      meter.innerHTML = `<b>${document.documentElement.lang === 'zh-CN' ? '航速' : 'WARP'}</b><em data-rq-warp-meter>0.00c</em>`;
       data.prepend(meter);
     }
     state.meter = document.querySelector('[data-rq-warp-meter]');

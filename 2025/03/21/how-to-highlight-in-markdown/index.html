@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <meta name="keywords" content="RunnerQuan, Zheng Jiequan, AI Native, Full Stack, Hexo, Blog, Portfolio">
-    <meta name="description" content="RunnerQuan 的个人博客、AI 产品工程作品集与技术写作实验室。">
+    <meta name="keywords" content="RunnerQuan, Jiequan Zheng, PostureFit, BiasBreaker Career, Quan-RPC, Hexo">
+    <meta name="description" content="My highlights looked fine in Typora. On the blog, I got two pairs of equals signs. I tried two ways to fix it.">
     <meta name="author" content="RunnerQuan">
     
     <title>
         
-            如何使用 Markdown 进行荧光高亮 |
+            How to Highlight Text in Markdown |
         
         RunnerQuan
     </title>
@@ -35,38 +35,26 @@
         
             
                 
-<link rel="stylesheet" href="/css/runnerquan-site.3c1dd3876a70.css">
+<link rel="stylesheet" href="/css/runnerquan-site.2d4fbb78f467.css">
 
             
         
     
-    <script>
-        (function () {
-            let theme = localStorage.getItem('KEEP-THEME-STATUS');
-            let classname = "";
-            if (!theme || (JSON.parse(theme).isAutoTheme)){
-                classname = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? "dark-mode" : "light-mode";
-            }
-            else{
-                classname = JSON.parse(theme).isDark ? "dark-mode" : "light-mode";
-            }
-            document.documentElement.classList.add(classname);
-        })();
-    </script>
     <script class="keep-theme-configurations">
     const KEEP = window.KEEP || {}
-    KEEP.hexo_config = {"hostname":"runnerquan.github.io","root":"/","language":"zh-CN"}
-    KEEP.theme_config = {"base_info":{"primary_color":"#f5f5f5","title":"RunnerQuan","author":"RunnerQuan","avatar":"/images/avatar.jpg","logo":"/images/newlogo.png","favicon":"/images/newlogo.png"},"menu":{"home":"/                       || fa-solid fa-house","projects":"/projects           || fa-solid fa-terminal","blog":"/archives               || fa-solid fa-book","tags":"/tags                   || fa-solid fa-tags","categories":"/categories       || fa-solid fa-layer-group","about":"/about                 || fa-solid fa-user-graduate"},"first_screen":{"enable":true,"background_img":"/images/bg.svg","background_img_dark":"/images/bg.svg","description":"Developer | Designer | Creator || 用代码构建未来，用设计创造价值","hitokoto":false},"social_contact":{"enable":true,"links":{"github":"https://github.com/RunnerQuan","email":"runnerquan@foxmail.com"}},"scroll":{"progress_bar":true,"percent":true,"hide_header":true},"home":{"announcement":null,"category":true,"tag":true,"post_datetime":"updated"},"post":{"author_badge":{"enable":true,"level_badge":true,"custom_badge":["One","Two","Three"]},"word_count":{"wordcount":true,"min2read":true},"datetime_format":"YYYY-MM-DD HH:mm:ss","copyright_info":true,"share":true,"reward":{"enable":false,"img_link":null,"text":null}},"code_block":{"tools":{"enable":true,"style":"default"},"highlight_theme":"default"},"toc":{"enable":true,"number":true,"expand_all":true,"init_open":true,"layout":"right"},"website_count":{"busuanzi_count":{"enable":true,"site_uv":true,"site_pv":true,"page_pv":true}},"local_search":{"enable":true,"preload":false},"comment":{"enable":false,"use":"valine","valine":{"appid":null,"appkey":null,"server_urls":null,"placeholder":null},"gitalk":{"github_id":null,"github_admins":null,"repository":null,"client_id":null,"client_secret":null,"proxy":null},"twikoo":{"env_id":null,"region":null,"version":"1.6.36"},"waline":{"server_url":null,"reaction":false,"version":"3.2.1"},"giscus":{"repo":null,"repo_id":null,"category":"Announcements","category_id":null,"reactions_enabled":false},"artalk":{"server":null},"disqus":{"shortname":null}},"rss":{"enable":false},"lazyload":{"enable":true},"cdn":{"enable":false,"provider":"cdnjs"},"pjax":{"enable":false},"footer":{"since":2025,"word_count":false,"site_deploy":{"enable":false,"provider":"github","url":null},"record":{"enable":false,"list":[{"code":null,"link":null}]}},"inject":{"enable":true,"css":["/css/runnerquan-site.3c1dd3876a70.css"],"js":["/js/runnerquan-site.172d60f9c613.js"]},"root":"","search_db_path":"keep-search.json","source_data":{},"version":"4.3.0"}
-    KEEP.language_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"}
-    KEEP.language_code_block = {"copy":"复制代码","copied":"已复制","fold":"折叠代码块","folded":"已折叠"}
-    KEEP.language_copy_copyright = {"copy":"复制版权信息","copied":"已复制","title":"原文标题","author":"原文作者","link":"原文链接"}
+    KEEP.hexo_config = {"hostname":"runnerquan.github.io","root":"/","language":"en","path":"search.xml"}
+    KEEP.theme_config = {"base_info":{"primary_color":"#f5f5f5","title":"RunnerQuan","author":"RunnerQuan","avatar":"/images/avatar.jpg","logo":"/images/newlogo.png","favicon":"/images/newlogo.png"},"menu":{"home":"/                       || fa-solid fa-house","projects":"/projects           || fa-solid fa-terminal","blog":"/archives               || fa-solid fa-book","tags":"/tags                   || fa-solid fa-tags","categories":"/categories       || fa-solid fa-layer-group","about":"/about                 || fa-solid fa-user-graduate"},"first_screen":{"enable":true,"background_img":"/images/bg.svg","background_img_dark":"/images/bg.svg","description":"Projects and notes by Jiequan Zheng","hitokoto":false},"social_contact":{"enable":true,"links":{"github":"https://github.com/RunnerQuan","email":"runnerquan@foxmail.com"}},"scroll":{"progress_bar":true,"percent":true,"hide_header":true},"home":{"announcement":null,"category":true,"tag":true,"post_datetime":"updated"},"post":{"author_badge":{"enable":true,"level_badge":true,"custom_badge":["One","Two","Three"]},"word_count":{"wordcount":true,"min2read":true},"datetime_format":"YYYY-MM-DD HH:mm:ss","copyright_info":true,"share":true,"reward":{"enable":false,"img_link":null,"text":null}},"code_block":{"tools":{"enable":true,"style":"default"},"highlight_theme":"default"},"toc":{"enable":true,"number":true,"expand_all":true,"init_open":true,"layout":"right"},"website_count":{"busuanzi_count":{"enable":true,"site_uv":true,"site_pv":true,"page_pv":true}},"local_search":{"enable":true,"preload":false},"comment":{"enable":false,"use":"valine","valine":{"appid":null,"appkey":null,"server_urls":null,"placeholder":null},"gitalk":{"github_id":null,"github_admins":null,"repository":null,"client_id":null,"client_secret":null,"proxy":null},"twikoo":{"env_id":null,"region":null,"version":"1.6.36"},"waline":{"server_url":null,"reaction":false,"version":"3.2.1"},"giscus":{"repo":null,"repo_id":null,"category":"Announcements","category_id":null,"reactions_enabled":false},"artalk":{"server":null},"disqus":{"shortname":null}},"rss":{"enable":false},"lazyload":{"enable":true},"cdn":{"enable":false,"provider":"cdnjs"},"pjax":{"enable":false},"footer":{"since":2025,"word_count":false,"site_deploy":{"enable":false,"provider":"github","url":null},"record":{"enable":false,"list":[{"code":null,"link":null}]}},"inject":{"enable":true,"css":["/css/runnerquan-site.2d4fbb78f467.css"],"js":["/js/runnerquan-site.f439a53fafa3.js"]},"root":"","source_data":{},"version":"4.2.5"}
+    KEEP.language_ago = {"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"}
+    KEEP.language_code_block = {"copy":"Copy code","copied":"Copied","fold":"Fold code block","folded":"Folded"}
+    KEEP.language_copy_copyright = {"copy":"Copy copyright info","copied":"Copied","title":"Original post title","author":"Original post author","link":"Original post link"}
   </script>
-<meta name="generator" content="Hexo 7.3.0"><script>try{document.documentElement.dataset.rqTheme=localStorage.getItem('rq-theme-space')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.rqTheme='dark'}</script></head>
+<meta name="generator" content="Hexo 7.3.0"><link rel="canonical" href="https://runnerquan.github.io/2025/03/21/how-to-highlight-in-markdown/"><link rel="alternate" hreflang="en" href="https://runnerquan.github.io/2025/03/21/how-to-highlight-in-markdown/">
+  <link rel="alternate" hreflang="zh-CN" href="https://runnerquan.github.io/zh/2025/03/21/how-to-highlight-in-markdown/"><script>try{document.documentElement.dataset.rqTheme=localStorage.getItem('rq-theme-space')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.rqTheme='dark'}</script></head>
 
 
 <body class="rq-inner-page rq-blog-page">
   <header class="rq-nav rq-site-nav">
-      <a class="rq-brand" href="/">
+      <a class="rq-brand" href="/" aria-label="RunnerQuan">
         <span class="rq-brand-mark" aria-hidden="true"></span>
         <span>RunnerQuan</span>
       </a>
@@ -74,8 +62,9 @@
         <a href="/">Home</a><a href="/projects/">Projects</a><a href="/archives/" class="active" aria-current="page">Blog</a><a href="/about/">About</a><a href="mailto:runnerquan@foxmail.com">Contact</a>
       </nav>
       <div class="rq-nav-tools">
-        <button class="rq-search-button search-popup-trigger" type="button" aria-label="搜索文章" title="搜索文章 / Search" data-search-url="/archives/?search=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
-        <button class="rq-theme-button" type="button" aria-label="切换到夜间主题" aria-pressed="false">
+        <a class="rq-language-button" href="/zh/2025/03/21/how-to-highlight-in-markdown/" hreflang="zh-CN" aria-label="Switch to Chinese" title="Switch to Chinese"><span lang="zh-CN">中文</span></a>
+        <button class="rq-search-button search-popup-trigger" type="button" aria-label="Search posts" title="Search posts" data-search-url="/archives/?search=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+        <button class="rq-theme-button" type="button" aria-label="Switch to light theme" aria-pressed="false">
           <svg class="rq-sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
           <svg class="rq-moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20.4 14.5A9 9 0 0 1 9.5 3.6 9 9 0 1 0 20.4 14.5Z"/></svg>
         </button>
@@ -126,7 +115,7 @@
                                 
                                     <i class="menu-text-color menu-icon fa-solid fa-house"></i>
                                 
-                                首页
+                                HOME
                                 
                             </a>
                             
@@ -162,7 +151,7 @@
                                 
                                     <i class="menu-text-color menu-icon fa-solid fa-tags"></i>
                                 
-                                标签
+                                TAGS
                                 
                             </a>
                             
@@ -174,7 +163,7 @@
                                 
                                     <i class="menu-text-color menu-icon fa-solid fa-layer-group"></i>
                                 
-                                分类
+                                CATEGORIES
                                 
                             </a>
                             
@@ -186,7 +175,7 @@
                                 
                                     <i class="menu-text-color menu-icon fa-solid fa-user-graduate"></i>
                                 
-                                关于
+                                ABOUT
                                 
                             </a>
                             
@@ -222,7 +211,7 @@
                                     <i class="drawer-menu-text-color menu-icon fa-solid fa-house"></i>
                                 </span>
                             
-                            首页
+                            HOME
                         </a>
                         
                     </label>
@@ -270,7 +259,7 @@
                                     <i class="drawer-menu-text-color menu-icon fa-solid fa-tags"></i>
                                 </span>
                             
-                            标签
+                            TAGS
                         </a>
                         
                     </label>
@@ -286,7 +275,7 @@
                                     <i class="drawer-menu-text-color menu-icon fa-solid fa-layer-group"></i>
                                 </span>
                             
-                            分类
+                            CATEGORIES
                         </a>
                         
                     </label>
@@ -302,7 +291,7 @@
                                     <i class="drawer-menu-text-color menu-icon fa-solid fa-user-graduate"></i>
                                 </span>
                             
-                            关于
+                            ABOUT
                         </a>
                         
                     </label>
@@ -333,7 +322,7 @@
             <div class="post-content-bottom border-box">
                 
                     <div class="post-title">
-                        如何使用 Markdown 进行荧光高亮
+                        How to Highlight Text in Markdown
                     </div>
                 
 
@@ -367,7 +356,7 @@
             
                 <span class="meta-info-item post-update-date">
                     <i class="icon fa-solid fa-file-pen"></i>&nbsp;
-                    <span class="datetime" data-updated="Sun Oct 04 2026 06:47:00 GMT+0000">2026-10-04 14:47:00</span>
+                    <span class="datetime" data-updated="Sat Dec 26 2026 04:36:35 GMT+0000">2026-12-26 12:36:35</span>
                 </span>
             
         
@@ -397,12 +386,12 @@
         
         
             <span class="meta-info-item post-wordcount">
-                <i class="icon fas fa-file-word"></i>&nbsp;<span>301 字</span>
+                <i class="icon fas fa-file-word"></i>&nbsp;<span>198 Words</span>
             </span>
         
         
             <span class="meta-info-item post-min2read">
-                <i class="icon fas fa-clock"></i>&nbsp;<span>1 分钟</span>
+                <i class="icon fas fa-clock"></i>&nbsp;<span>1 Mins</span>
             </span>
         
         
@@ -424,29 +413,30 @@
                     
 
                     
-                         <p>在使用 Markdown 做笔记时，为了能让重点突出，我经常会使用本地的 Typora 编辑器支持双等号的高亮逻辑：<code>==想要高亮的文本==</code>。但是 Markdown 的基本语法不支持文字高亮，而且我将笔记上传到我的 Hexo 博客时发现并没有高亮显示出来，我便上网搜集到了解决方法。</p>
-<h1 id="修改渲染器让-hexo-博客支持等号高亮"><a class="markdownIt-Anchor" href="#修改渲染器让-hexo-博客支持等号高亮"></a> 修改渲染器让 Hexo 博客支持等号高亮</h1>
+                         <p>In Typora, I put <code>==</code> on either side of a phrase to highlight it. When I published the same notes here, all I saw was <code>==text to highlight==</code>.</p>
+<p>The double equals signs are an extension to Markdown. I wanted my old notes to work without editing each one, so I changed the renderer. For a single highlight, a little HTML works too.</p>
+<h1 id="switch-renderers-to-enable-double-equals-signs-in-hexo"><a class="markdownIt-Anchor" href="#switch-renderers-to-enable-double-equals-signs-in-hexo"></a> Switch renderers to enable double equals signs in Hexo</h1>
 <ol>
 <li>
-<p>将 Hexo 渲染器换成 hexo-renderer-markdown-it-plus，并且安装两个依赖 markdown-it 和 markdown-it-mark</p>
- <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">npm uninstall hexo-renderer-marked --save</span><br><span class="line">npm install hexo-renderer-markdown-it-plus --save</span><br><span class="line">npm install markdown-it --save</span><br><span class="line">npm install markdown-it-mark --save</span><br></pre></td></tr></table></figure>
+<p>Replace the default renderer with <code>hexo-renderer-markdown-it-plus</code> and install <code>markdown-it</code> and <code>markdown-it-mark</code>.</p>
+ <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">npm uninstall hexo-renderer-marked <span class="attr">--save</span></span><br><span class="line">npm install hexo-renderer-markdown-it-plus <span class="attr">--save</span></span><br><span class="line">npm install markdown-it <span class="attr">--save</span></span><br><span class="line">npm install markdown-it-mark <span class="attr">--save</span></span><br></pre></td></tr></table></figure>
 </li>
 <li>
-<p>修改 Hexo 博客目录里的配置文件 <code>_config.yml</code>，添加一下内容：</p>
+<p>Enable the plugins in the blog’s <code>_config.yml</code>.</p>
  <figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">markdown:</span></span><br><span class="line">  <span class="attr">plugins:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&quot;markdown-it&quot;</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&quot;markdown-it-mark&quot;</span></span><br></pre></td></tr></table></figure>
 </li>
 </ol>
-<h1 id="使用-html-实现高亮无需修改博客配置"><a class="markdownIt-Anchor" href="#使用-html-实现高亮无需修改博客配置"></a> 使用 HTML 实现高亮（无需修改博客配置）</h1>
+<h1 id="highlight-text-with-html-without-changing-your-blog-settings"><a class="markdownIt-Anchor" href="#highlight-text-with-html-without-changing-your-blog-settings"></a> Highlight text with HTML without changing your blog settings</h1>
 <ol>
 <li>
-<p>使用 HTML 标签 <code>&lt;mark&gt;...&lt;/mark&gt;</code>：可以在标签中添加参数，指定高亮的颜色。</p>
-<p><code>&lt;mark style=&quot;background-color: green; color: white;&quot;&gt;绿色高亮&lt;/mark&gt;</code></p>
-<p>上述代码的效果就是这样（绿底白字）：<mark style="background-color: green; color: white;">绿色高亮</mark></p>
+<p>Use <code>&lt;mark&gt;</code> and set the colors with <code>style</code>.</p>
+<p><code>&lt;mark style=&quot;background-color: green; color: white;&quot;&gt;Green highlight&lt;/mark&gt;</code></p>
+<p>This gives you white text on a green background. <mark style="background-color: green; color: white;">Green highlight</mark></p>
 </li>
 <li>
-<p>使用 <code>&lt;span&gt;</code> 标签：</p>
-<p><code>&lt;span style=&quot;background-color: #FFFF00&quot;&gt;高亮文本&lt;/span&gt;</code></p>
-<p><span style="background-color: #FFFF00">高亮文本</span></p>
+<p>Use a <code>&lt;span&gt;</code> tag.</p>
+<p><code>&lt;span style=&quot;background-color: #FFFF00&quot;&gt;Highlighted text&lt;/span&gt;</code></p>
+<p><span style="background-color: #FFFF00">Highlighted text</span></p>
 </li>
 </ol>
 
@@ -459,7 +449,7 @@
     <div class="copyright-info-content border-box">
         <div class="copyright-info-top border-box">
             <div class="copyright-post-title border-box text-ellipsis">
-                如何使用 Markdown 进行荧光高亮
+                How to Highlight Text in Markdown
             </div>
 
             <div class="copyright-post-link border-box text-ellipsis">
@@ -470,14 +460,14 @@
         <div class="copyright-info-bottom border-box">
             <div class="copyright-post-author bottom-item">
                 <div class="type">
-                    作者
+                    Author
                 </div>
                 <div class="content">RunnerQuan</div>
             </div>
 
             <div class="post-time bottom-item">
                 <div class="type">
-                    发布于
+                    Published
                 </div>
                 <div class="content">2025-03-21 13:18</div>
             </div>
@@ -485,10 +475,10 @@
 
             <div class="post-license bottom-item">
                 <div class="type">
-                    许可
+                    License
                 </div>
                 <div class="content tooltip" data-tooltip-content="CC BY-NC-SA 4.0">
-                    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank">
+                    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed" target="_blank">
                         
                             <i class="fa-brands fa-creative-commons"></i>
                             <i class="fa-brands fa-creative-commons-by"></i>
@@ -502,7 +492,7 @@
 
         <i class="copyright-bg fa-solid fa-copyright"></i>
     </div>
-    <div class="copy-copyright-info flex-center tooltip" data-tooltip-content="复制版权信息" data-tooltip-offset-y="-2px">
+    <div class="copy-copyright-info flex-center tooltip" data-tooltip-content="Copy copyright info" data-tooltip-offset-y="-2px">
         <i class="fa-solid fa-copy"></i>
     </div>
 </div>
@@ -526,19 +516,19 @@
                             <div class="post-share-container border-box">
     <ul class="share-list-wrap border-box">
         <li class="qq share-item border-box flex-center tooltip"
-            data-tooltip-content="分享到 QQ"
+            data-tooltip-content="Share to QQ"
         >
             <i class="fa-brands fa-qq"></i>
         </li>
         <li class="wechat share-item border-box flex-center tooltip tooltip-img"
-            data-tooltip-content="分享到微信"
-            data-tooltip-img-tip="微信扫一扫"
+            data-tooltip-content="Share to WeChat"
+            data-tooltip-img-tip="Scan by WeChat"
             data-tooltip-img-style="background-color: #fff; top: -10px; padding: 0.6rem 0.6rem 0.1rem 0.6rem;"
         >
             <i class="fa-brands fa-weixin"></i>
         </li>
         <li class="weibo share-item border-box flex-center tooltip"
-            data-tooltip-content="分享到微博"
+            data-tooltip-content="Share to WeiBo"
         >
             <i class="fa-brands fa-weibo"></i>
         </li>
@@ -559,11 +549,11 @@
                                 <a class="next"
                                    rel="next"
                                    href="/2025/03/08/build-a-blog-from-scratch/"
-                                   title="从零开始搭建一个博客"
+                                   title="Building a Blog from Scratch"
                                 >
                                     <span class="title flex-center">
-                                        <span class="post-nav-title-item text-ellipsis">从零开始搭建一个博客</span>
-                                        <span class="post-nav-item">下一篇</span>
+                                        <span class="post-nav-title-item text-ellipsis">Building a Blog from Scratch</span>
+                                        <span class="post-nav-item">Next posts</span>
                                     </span>
                                     <span class="right arrow-icon flex-center">
                                         <i class="fas fa-chevron-right"></i>
@@ -590,7 +580,7 @@
             <div class="pc-post-toc right-toc">
                 <div class="post-toc-wrap border-box">
     <div class="post-toc border-box">
-        <ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BF%AE%E6%94%B9%E6%B8%B2%E6%9F%93%E5%99%A8%E8%AE%A9-hexo-%E5%8D%9A%E5%AE%A2%E6%94%AF%E6%8C%81%E7%AD%89%E5%8F%B7%E9%AB%98%E4%BA%AE"><span class="nav-number">1.</span> <span class="nav-text"> 修改渲染器让 Hexo 博客支持等号高亮</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8-html-%E5%AE%9E%E7%8E%B0%E9%AB%98%E4%BA%AE%E6%97%A0%E9%9C%80%E4%BF%AE%E6%94%B9%E5%8D%9A%E5%AE%A2%E9%85%8D%E7%BD%AE"><span class="nav-number">2.</span> <span class="nav-text"> 使用 HTML 实现高亮（无需修改博客配置）</span></a></li></ol>
+        <ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#switch-renderers-to-enable-double-equals-signs-in-hexo"><span class="nav-number">1.</span> <span class="nav-text"> Switch renderers to enable double equals signs in Hexo</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#highlight-text-with-html-without-changing-your-blog-settings"><span class="nav-number">2.</span> <span class="nav-text"> Highlight text with HTML without changing your blog settings</span></a></li></ol>
     </div>
 </div>
 
@@ -615,7 +605,7 @@
     </div>
 
     <div class="theme-info info-item">
-        由&nbsp;<a target="_blank" href="https://hexo.io">Hexo</a>&nbsp;驱动&nbsp;&&nbsp;主题&nbsp;<a class="keep-version" target="_blank" href="https://github.com/XPoet/hexo-theme-keep">Keep</a>
+        Powered by&nbsp;<a target="_blank" href="https://hexo.io">Hexo</a>&nbsp;&&nbsp;Theme&nbsp;<a class="keep-version" target="_blank" href="https://github.com/XPoet/hexo-theme-keep">Keep</a>
     </div>
 
     
@@ -626,14 +616,14 @@
 
             
                 <span class="count-item border-box uv">
-                    <span class="item-type border-box">访客数</span>
+                    <span class="item-type border-box">Unique Visitor</span>
                     <span class="item-value border-box uv" id="busuanzi_value_site_uv"></span>
                 </span>
             
 
             
                 <span class="count-item border-box pv">
-                    <span class="item-type border-box">访问量</span>
+                    <span class="item-type border-box">Page View</span>
                     <span class="item-value border-box pv" id="busuanzi_value_site_pv"></span>
                 </span>
             
@@ -742,7 +732,7 @@
                 <input autocomplete="off"
                        autocorrect="off"
                        autocapitalize="off"
-                       placeholder="搜索..."
+                       placeholder="Search..."
                        spellcheck="false"
                        type="search"
                        class="search-input"
@@ -768,7 +758,7 @@
             <div class="tablet-post-toc">
                 <div class="post-toc-wrap border-box">
     <div class="post-toc border-box">
-        <ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BF%AE%E6%94%B9%E6%B8%B2%E6%9F%93%E5%99%A8%E8%AE%A9-hexo-%E5%8D%9A%E5%AE%A2%E6%94%AF%E6%8C%81%E7%AD%89%E5%8F%B7%E9%AB%98%E4%BA%AE"><span class="nav-number">1.</span> <span class="nav-text"> 修改渲染器让 Hexo 博客支持等号高亮</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8-html-%E5%AE%9E%E7%8E%B0%E9%AB%98%E4%BA%AE%E6%97%A0%E9%9C%80%E4%BF%AE%E6%94%B9%E5%8D%9A%E5%AE%A2%E9%85%8D%E7%BD%AE"><span class="nav-number">2.</span> <span class="nav-text"> 使用 HTML 实现高亮（无需修改博客配置）</span></a></li></ol>
+        <ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#switch-renderers-to-enable-double-equals-signs-in-hexo"><span class="nav-number">1.</span> <span class="nav-text"> Switch renderers to enable double equals signs in Hexo</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#highlight-text-with-html-without-changing-your-blog-settings"><span class="nav-number">2.</span> <span class="nav-text"> Highlight text with HTML without changing your blog settings</span></a></li></ol>
     </div>
 </div>
 
@@ -868,7 +858,7 @@
     
         
             
-<script class="custom-inject-js" src="/js/runnerquan-site.172d60f9c613.js" data-pjax defer></script>
+<script class="custom-inject-js" src="/js/runnerquan-site.f439a53fafa3.js" data-pjax defer></script>
 
         
     

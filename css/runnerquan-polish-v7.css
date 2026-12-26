@@ -27,18 +27,14 @@
 }
 
 .rq-orbit-progress a:hover::before,
-.rq-orbit-progress a:focus-visible::before,
-.rq-orbit-progress a.is-active::before {
+.rq-orbit-progress a:focus-visible::before {
   opacity: 1;
   transform: translate(0, -50%);
 }
 
-.rq-orbit-progress a.is-active::before {
-  opacity: 0.5;
-}
-
-.rq-orbit-progress:hover a.is-active:not(:hover)::before {
-  opacity: 0;
+.rq-orbit-progress a:not(.is-active)::before {
+  font-size: .82rem;
+  right: 1.3rem;
 }
 
 /* Fixed project index: a compact mission selector on wide screens. */

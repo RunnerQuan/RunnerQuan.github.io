@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="我做过的体态分析、简历检查和远程调用等项目，附源码和演示。">
+  <meta name="author" content="RunnerQuan">
+  <link rel="canonical" href="https://runnerquan.github.io/zh/projects/">
+  <link rel="alternate" hreflang="en" href="https://runnerquan.github.io/projects/">
+  <link rel="alternate" hreflang="zh-CN" href="https://runnerquan.github.io/zh/projects/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="项目 | RunnerQuan">
+  <meta property="og:description" content="我做过的体态分析、简历检查和远程调用等项目，附源码和演示。">
+  <meta property="og:url" content="https://runnerquan.github.io/zh/projects/">
+  <meta property="og:image" content="https://runnerquan.github.io/images/newlogo.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/images/runnerquan-logo.svg">
+  <title>项目 | RunnerQuan</title>
+  <script>try{document.documentElement.dataset.rqTheme=localStorage.getItem('rq-theme-space')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.rqTheme='dark'}</script>
+  <link rel="preload" href="/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/share-tech-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/runnerquan-site.2d4fbb78f467.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"RunnerQuan 项目档案","url":"https://runnerquan.github.io/zh/projects/","creator":{"@type":"Person","name":"RunnerQuan","alternateName":"Jiequan Zheng"},"hasPart":[{"@type":"SoftwareSourceCode","name":"PostureFit","codeRepository":"https://github.com/RunnerQuan/Posturefit","description":"从正面照看双肩是否等高，从侧面照看头部前移了多少。PostureFit 会把这些线索标在照片上。","programmingLanguage":["React","BlazePose","Coze 智能体"]},{"@type":"SoftwareSourceCode","name":"BiasBreaker Career","codeRepository":"https://github.com/RunnerQuan/BiasBreaker-Career","description":"BiasBreaker 对照简历和岗位要求，标出哪些能力可能被漏看。每条改写建议都附有原句和理由。","programmingLanguage":["Next.js","大语言模型","向量嵌入"]},{"@type":"SoftwareSourceCode","name":"Quan-RPC","codeRepository":"https://github.com/RunnerQuan/Quan-RPC-Framework","description":"Java 客户端按名称查找服务，再通过 TCP 直接调用。Quan-RPC 也支持用 Docker 部署。","programmingLanguage":["Java 11","TCP","RPC"]},{"@type":"SoftwareSourceCode","name":"TalentFlow","codeRepository":"https://github.com/RunnerQuan/talentflow","description":"多个智能体从简历中提取技能，生成图谱并与岗位要求比对。招聘方可以回到原文，逐条核实匹配结果。","programmingLanguage":["Next.js","Vercel AI SDK","智能体"]},{"@type":"SoftwareSourceCode","name":"MoonLimit","codeRepository":"https://github.com/RunnerQuan/moonlimit","description":"MoonLimit 是一个 MoonBit 限流库。可以组合规则，重放请求，逐条比较结果。测试在持续集成中自动运行。","programmingLanguage":["MoonBit","策略引擎","持续集成"]},{"@type":"SoftwareSourceCode","name":"AI Writing SaaS Skill","codeRepository":"https://github.com/RunnerQuan/ai-writing-assistant-saas-skill","description":"这项技能能生成可部署的 React 写作应用模板，包含 AI 对话、支付、边缘函数和键值存储。","programmingLanguage":["React","边缘函数","AI SaaS"]}]}</script>
+</head>
+<body class="rq-inner-page rq-projects-page">
+  <a class="rq-skip-link" href="#rq-main">跳到正文</a>
+  <div class="rq-projects-shell">
+    <header class="rq-nav rq-site-nav">
+      <a class="rq-brand" href="/zh/" aria-label="RunnerQuan">
+        <span class="rq-brand-mark" aria-hidden="true"></span>
+        <span>RunnerQuan</span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="/zh/">首页</a><a href="/zh/projects/" class="active" aria-current="page">项目</a><a href="/zh/archives/">文章</a><a href="/zh/about/">关于</a><a href="mailto:runnerquan@foxmail.com">联系</a>
+      </nav>
+      <div class="rq-nav-tools">
+        <a class="rq-language-button" href="/projects/" hreflang="en" aria-label="切换到英文" title="切换到英文"><span lang="en">EN</span></a>
+        <button class="rq-search-button search-popup-trigger" type="button" aria-label="搜索文章" title="搜索文章" data-search-url="/zh/archives/?search=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+        <button class="rq-theme-button" type="button" aria-label="切换到日间主题" aria-pressed="false">
+          <svg class="rq-sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+          <svg class="rq-moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20.4 14.5A9 9 0 0 1 9.5 3.6 9 9 0 1 0 20.4 14.5Z"/></svg>
+        </button>
+        <button class="rq-menu-button" type="button" aria-label="切换导航菜单" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </header>
+    <nav class="rq-project-index" aria-label="项目索引">
+      <span>索引</span>
+      <a href="#posturefit" data-project-target="posturefit" aria-label="01 PostureFit"><b>01</b><em>PostureFit</em></a><a href="#biasbreaker-career" data-project-target="biasbreaker-career" aria-label="02 BiasBreaker Career"><b>02</b><em>BiasBreaker Career</em></a><a href="#quan-rpc" data-project-target="quan-rpc" aria-label="03 Quan-RPC"><b>03</b><em>Quan-RPC</em></a><a href="#talentflow" data-project-target="talentflow" aria-label="04 TalentFlow"><b>04</b><em>TalentFlow</em></a><a href="#moonlimit" data-project-target="moonlimit" aria-label="05 MoonLimit"><b>05</b><em>MoonLimit</em></a><a href="#ai-writing-saas-skill" data-project-target="ai-writing-saas-skill" aria-label="06 AI Writing SaaS Skill"><b>06</b><em>AI Writing SaaS Skill</em></a>
+    </nav>
+    <main class="rq-projects-main" id="rq-main">
+      <section class="rq-projects-hero" id="project-overview">
+        <p class="rq-projects-kicker">项目档案</p>
+        <h1>项目</h1>
+        <p>看看 PostureFit 怎么从照片里找出高低肩，或是跟着 Quan-RPC 追踪一次远程调用。</p>
+        <div class="rq-proof-rail" aria-label="项目概览">
+          <span><strong>06</strong> 公开项目</span>
+          <span><strong>02</strong> 在线演示</span>
+          <span><strong>01</strong> 开源工具包</span>
+        </div>
+      </section>
+
+      <section class="rq-projects-section" aria-labelledby="open-source-title">
+        <div class="rq-projects-section-head">
+          <span>项目目录</span>
+          <h2 id="open-source-title">项目列表</h2>
+          <p><a href="#posturefit"><small>01</small>PostureFit</a><a href="#biasbreaker-career"><small>02</small>BiasBreaker Career</a><a href="#quan-rpc"><small>03</small>Quan-RPC</a><a href="#talentflow"><small>04</small>TalentFlow</a><a href="#moonlimit"><small>05</small>MoonLimit</a><a href="#ai-writing-saas-skill"><small>06</small>AI Writing SaaS Skill</a></p>
+        </div>
+        <div class="rq-project-showcase-stack">
+          <article id="posturefit" class="rq-project-showcase rq-reveal" style="--rq-project-index:0; --rq-project-image: url('/images/projects/posturefit.webp'); --rq-image-focus: 50% 48%">
+    <div class="rq-project-shot">
+      <a href="/images/projects/posturefit.webp" target="_blank" rel="noopener" aria-label="查看原图 · PostureFit">
+        <img src="/images/projects/posturefit.webp" alt="PostureFit 照片体态评估首页" width="1800" height="991" loading="lazy" decoding="async">
+      </a>
+    </div>
+    <div class="rq-project-showcase-copy">
+      <div class="rq-project-card-meta">
+        <span>01</span>
+        <span>黑客松获奖项目</span>
+        <span>2026</span>
+      </div>
+      <h3>PostureFit</h3>
+      <span class="rq-project-meta-line">计算机视觉 · 体态评估</span>
+      <p>从正面照看双肩是否等高，从侧面照看头部前移了多少。PostureFit 会把这些线索标在照片上。</p>
+      <dl class="rq-project-evidence">
+    <div><dt>我负责什么</dt><dd>产品工程师 · 计算机视觉</dd></div>
+    <div><dt>要解决的问题</dt><dd>单看体态评分，很难知道哪里不对称。</dd></div>
+    <div><dt>我的做法</dt><dd>我把 BlazePose 识别出的关键点和参考线画在照片上。</dd></div>
+    <div><dt>成果</dt><dd>黑客松获奖 · 在线体验</dd></div>
+  </dl>
+      <div class="rq-tags"><span>React</span><span>BlazePose</span><span>Coze 智能体</span></div>
+      <div class="rq-project-flow" aria-hidden="true">
+    <span style="--i:0">照片</span><span style="--i:1">关键点</span><span style="--i:2">报告</span><span style="--i:3">教练</span>
+  </div>
+      <div class="rq-project-links">
+    <a class="rq-project-link--primary" href="/zh/#orbit-mission">互动图解 ↗</a>
+    <a href="https://posturefitness.netlify.app/" target="_blank" rel="noopener">在线体验 ↗</a><a href="https://github.com/RunnerQuan/Posturefit" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+    </div>
+  </article><article id="biasbreaker-career" class="rq-project-showcase rq-reveal" style="--rq-project-index:1; --rq-project-image: url('/images/projects/biasbreaker-career.webp'); --rq-image-focus: 50% 38%">
+    <div class="rq-project-shot">
+      <a href="/images/projects/biasbreaker-career.webp" target="_blank" rel="noopener" aria-label="查看原图 · BiasBreaker Career">
+        <img src="/images/projects/biasbreaker-career.webp" alt="BiasBreaker Career 简历分析产品页" width="1800" height="991" loading="lazy" decoding="async">
+      </a>
+    </div>
+    <div class="rq-project-showcase-copy">
+      <div class="rq-project-card-meta">
+        <span>02</span>
+        <span>求职工具</span>
+        <span>2026</span>
+      </div>
+      <h3>BiasBreaker Career</h3>
+      <span class="rq-project-meta-line">负责任的 AI · 简历分析</span>
+      <p>BiasBreaker 对照简历和岗位要求，标出哪些能力可能被漏看。每条改写建议都附有原句和理由。</p>
+      <dl class="rq-project-evidence">
+    <div><dt>我负责什么</dt><dd>AI 产品工程师</dd></div>
+    <div><dt>要解决的问题</dt><dd>简历写了相关经历，筛选时却容易被忽略。</dd></div>
+    <div><dt>我的做法</dt><dd>我用规则给四项指标打分，限定模型能调整多少分。</dd></div>
+    <div><dt>成果</dt><dd>源代码 · 改写示例</dd></div>
+  </dl>
+      <div class="rq-tags"><span>Next.js</span><span>大语言模型</span><span>向量嵌入</span></div>
+      <div class="rq-project-flow" aria-hidden="true">
+    <span style="--i:0">岗位与简历</span><span style="--i:1">找证据</span><span style="--i:2">评风险</span><span style="--i:3">改写</span>
+  </div>
+      <div class="rq-project-links">
+    <a class="rq-project-link--primary" href="/zh/#rq-orbit-panel-5">互动图解 ↗</a>
+    <a href="https://github.com/RunnerQuan/BiasBreaker-Career" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+    </div>
+  </article><article id="quan-rpc" class="rq-project-showcase rq-reveal" style="--rq-project-index:2; --rq-project-image: url('/images/projects/quan-rpc.webp'); --rq-image-focus: 50% 50%">
+    <div class="rq-project-shot">
+      <a href="/images/projects/quan-rpc.webp" target="_blank" rel="noopener" aria-label="查看原图 · Quan-RPC">
+        <img src="/images/projects/quan-rpc.webp" alt="Quan-RPC 的服务注册与远程调用架构图" width="1738" height="1185" loading="lazy" decoding="async">
+      </a>
+    </div>
+    <div class="rq-project-showcase-copy">
+      <div class="rq-project-card-meta">
+        <span>03</span>
+        <span>RPC 框架</span>
+        <span>2025</span>
+      </div>
+      <h3>Quan-RPC</h3>
+      <span class="rq-project-meta-line">分布式系统 · Java</span>
+      <p>Java 客户端按名称查找服务，再通过 TCP 直接调用。Quan-RPC 也支持用 Docker 部署。</p>
+      <dl class="rq-project-evidence">
+    <div><dt>我负责什么</dt><dd>后端工程师</dd></div>
+    <div><dt>要解决的问题</dt><dd>客户端怎么找到仍然在线的服务？</dd></div>
+    <div><dt>我的做法</dt><dd>我实现了注册中心、心跳检测和基于 TCP 的自定义协议。</dd></div>
+    <div><dt>成果</dt><dd>源代码 · 架构图</dd></div>
+  </dl>
+      <div class="rq-tags"><span>Java 11</span><span>TCP</span><span>RPC</span></div>
+      <div class="rq-project-flow" aria-hidden="true">
+    <span style="--i:0">服务端</span><span style="--i:1">注册中心</span><span style="--i:2">客户端</span><span style="--i:3">调用</span>
+  </div>
+      <div class="rq-project-links">
+    <a class="rq-project-link--primary" href="/zh/#rq-orbit-panel-4">互动图解 ↗</a>
+    <a href="https://github.com/RunnerQuan/Quan-RPC-Framework" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+    </div>
+  </article><article id="talentflow" class="rq-project-showcase rq-reveal" style="--rq-project-index:3; --rq-project-image: url('/images/projects/talentflow.webp'); --rq-image-focus: 28% 46%">
+    <div class="rq-project-shot">
+      <a href="/images/projects/talentflow.webp" target="_blank" rel="noopener" aria-label="查看原图 · TalentFlow">
+        <img src="/images/projects/talentflow.webp" alt="TalentFlow 招聘工作台" width="1800" height="991" loading="lazy" decoding="async">
+      </a>
+    </div>
+    <div class="rq-project-showcase-copy">
+      <div class="rq-project-card-meta">
+        <span>04</span>
+        <span>招聘工具</span>
+        <span>2026</span>
+      </div>
+      <h3>TalentFlow</h3>
+      <span class="rq-project-meta-line">多智能体 · 技能匹配</span>
+      <p>多个智能体从简历中提取技能，生成图谱并与岗位要求比对。招聘方可以回到原文，逐条核实匹配结果。</p>
+      <dl class="rq-project-evidence">
+    <div><dt>我负责什么</dt><dd>全栈开发 · AI 智能体</dd></div>
+    <div><dt>要解决的问题</dt><dd>简历里哪段经历能证明候选人具备这项技能？</dd></div>
+    <div><dt>我的做法</dt><dd>我把技能图谱中的每项技能连回简历原文，方便复核。</dd></div>
+    <div><dt>成果</dt><dd>在线产品 · 源代码</dd></div>
+  </dl>
+      <div class="rq-tags"><span>Next.js</span><span>Vercel AI SDK</span><span>智能体</span></div>
+      <div class="rq-project-flow" aria-hidden="true">
+    <span style="--i:0">简历</span><span style="--i:1">技能图谱</span><span style="--i:2">岗位匹配</span><span style="--i:3">复核</span>
+  </div>
+      <div class="rq-project-links">
+    
+    <a href="https://ai-talentflow.netlify.app/" target="_blank" rel="noopener">在线体验 ↗</a><a href="https://github.com/RunnerQuan/talentflow" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+    </div>
+  </article><article id="moonlimit" class="rq-project-showcase rq-reveal" style="--rq-project-index:4; --rq-project-image: url('/images/projects/moonlimit.webp'); --rq-image-focus: 50% 34%">
+    <div class="rq-project-shot">
+      <a href="/images/projects/moonlimit.webp" target="_blank" rel="noopener" aria-label="查看原图 · MoonLimit">
+        <img src="/images/projects/moonlimit.webp" alt="MoonLimit 在 mooncakes.io 上的文档页" width="1800" height="991" loading="lazy" decoding="async">
+      </a>
+    </div>
+    <div class="rq-project-showcase-copy">
+      <div class="rq-project-card-meta">
+        <span>05</span>
+        <span>已发布的库</span>
+        <span>2026</span>
+      </div>
+      <h3>MoonLimit</h3>
+      <span class="rq-project-meta-line">MoonBit · 请求限流</span>
+      <p>MoonLimit 是一个 MoonBit 限流库。可以组合规则，重放请求，逐条比较结果。测试在持续集成中自动运行。</p>
+      <dl class="rq-project-evidence">
+    <div><dt>我负责什么</dt><dd>库作者</dd></div>
+    <div><dt>要解决的问题</dt><dd>换一条限流规则，会拦下哪些请求？</dd></div>
+    <div><dt>我的做法</dt><dd>我把限流规则做成可组合的策略，让同一组输入能反复测试。</dd></div>
+    <div><dt>成果</dt><dd>已在 Mooncakes 发布</dd></div>
+  </dl>
+      <div class="rq-tags"><span>MoonBit</span><span>策略引擎</span><span>持续集成</span></div>
+      <div class="rq-project-flow" aria-hidden="true">
+    <span style="--i:0">规则</span><span style="--i:1">限流桶</span><span style="--i:2">判断</span><span style="--i:3">追踪</span>
+  </div>
+      <div class="rq-project-links">
+    
+    <a href="https://mooncakes.io/docs/RunnerQuan/moonlimit" target="_blank" rel="noopener">Mooncakes ↗</a><a href="https://github.com/RunnerQuan/moonlimit" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+    </div>
+  </article><article id="ai-writing-saas-skill" class="rq-project-showcase rq-reveal" style="--rq-project-index:5; --rq-project-image: url('/images/projects/ai-writing-saas-skill.webp'); --rq-image-focus: 50% 28%">
+    <div class="rq-project-shot">
+      <a href="/images/projects/ai-writing-saas-skill.webp" target="_blank" rel="noopener" aria-label="查看原图 · AI Writing SaaS Skill">
+        <img src="/images/projects/ai-writing-saas-skill.webp" alt="AI Writing SaaS Skill 深色首页" width="1396" height="768" loading="lazy" decoding="async">
+      </a>
+    </div>
+    <div class="rq-project-showcase-copy">
+      <div class="rq-project-card-meta">
+        <span>06</span>
+        <span>开源技能</span>
+        <span>2026</span>
+      </div>
+      <h3>AI Writing SaaS Skill</h3>
+      <span class="rq-project-meta-line">开发工具 · SaaS 模板</span>
+      <p>这项技能能生成可部署的 React 写作应用模板，包含 AI 对话、支付、边缘函数和键值存储。</p>
+      <dl class="rq-project-evidence">
+    <div><dt>我负责什么</dt><dd>技能作者</dd></div>
+    <div><dt>要解决的问题</dt><dd>写新应用时，对话和支付的配置能复用多少？</dd></div>
+    <div><dt>我的做法</dt><dd>我把 AI 对话、支付和键值存储放进同一个 React 模板。</dd></div>
+    <div><dt>成果</dt><dd>开源技能</dd></div>
+  </dl>
+      <div class="rq-tags"><span>React</span><span>边缘函数</span><span>AI SaaS</span></div>
+      <div class="rq-project-flow" aria-hidden="true">
+    <span style="--i:0">提示词</span><span style="--i:1">模板</span><span style="--i:2">边缘函数</span><span style="--i:3">部署</span>
+  </div>
+      <div class="rq-project-links">
+    
+    <a href="https://github.com/RunnerQuan/ai-writing-assistant-saas-skill" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+    </div>
+  </article>
+        </div>
+      </section>
+
+      <section class="rq-project-atlas" id="project-atlas" aria-labelledby="project-atlas-title">
+        <div>
+          <span>项目索引</span>
+          <h2 id="project-atlas-title">代码在哪儿？</h2>
+          <p>想在本地跑一跑？从项目仓库的 README 开始。</p>
+          <div class="rq-project-links"><a href="https://github.com/RunnerQuan?tab=repositories" target="_blank" rel="noopener">在 GitHub 上查看仓库 ↗</a></div>
+        </div>
+        <dl>
+          <div><dt>06</dt><dd>公开项目</dd></div>
+          <div><dt>02</dt><dd>在线演示</dd></div>
+          <div><dt>01</dt><dd>工具包</dd></div>
+          <div><dt>03</dt><dd>互动图解</dd></div>
+        </dl>
+      </section>
+    </main>
+  </div>
+  <script src="/js/runnerquan-site.f439a53fafa3.js" defer></script>
+</body>
+</html>

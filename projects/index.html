@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RunnerQuan 的项目档案：AI 产品、Agent 工作流、分布式系统、MoonBit 工具和可复用开发 Skill。">
+  <meta name="description" content="How I built a posture checker, a résumé reviewer and a Java RPC framework, with source code and demos.">
   <meta name="author" content="RunnerQuan">
   <link rel="canonical" href="https://runnerquan.github.io/projects/">
+  <link rel="alternate" hreflang="en" href="https://runnerquan.github.io/projects/">
+  <link rel="alternate" hreflang="zh-CN" href="https://runnerquan.github.io/zh/projects/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects | RunnerQuan">
-  <meta property="og:description" content="RunnerQuan 的项目档案：AI 产品、Agent 工作流、分布式系统、MoonBit 工具和可复用开发 Skill。">
+  <meta property="og:description" content="How I built a posture checker, a résumé reviewer and a Java RPC framework, with source code and demos.">
   <meta property="og:url" content="https://runnerquan.github.io/projects/">
   <meta property="og:image" content="https://runnerquan.github.io/images/newlogo.png">
   <meta name="twitter:card" content="summary">
@@ -17,14 +19,14 @@
   <script>try{document.documentElement.dataset.rqTheme=localStorage.getItem('rq-theme-space')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.rqTheme='dark'}</script>
   <link rel="preload" href="/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/share-tech-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/runnerquan-site.3c1dd3876a70.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"RunnerQuan Projects","url":"https://runnerquan.github.io/projects/","creator":{"@type":"Person","name":"RunnerQuan","alternateName":"Jiequan Zheng"},"hasPart":[{"@type":"SoftwareSourceCode","name":"PostureFit","codeRepository":"https://github.com/RunnerQuan/Posturefit","description":"Hackathon-winning AI posture coach using body keypoints and a Coze Agent for adaptive feedback.","programmingLanguage":["React","MediaPipe","Coze Agent"]},{"@type":"SoftwareSourceCode","name":"BiasBreaker Career","codeRepository":"https://github.com/RunnerQuan/BiasBreaker-Career","description":"AI career assistant for candidates who may be misread by automated screening systems.","programmingLanguage":["Next.js","LLM","Embeddings"]},{"@type":"SoftwareSourceCode","name":"Quan-RPC","codeRepository":"https://github.com/RunnerQuan/Quan-RPC-Framework","description":"Java TCP RPC framework with custom protocol, service registry, heartbeat checks, and Docker support.","programmingLanguage":["Java 11","TCP","RPC"]},{"@type":"SoftwareSourceCode","name":"TalentFlow","codeRepository":"https://github.com/RunnerQuan/talentflow","description":"Multi-agent recruitment decision platform for resume parsing, skill graphs, JD matching, and hiring evidence.","programmingLanguage":["Next.js","Vercel AI SDK","Agents"]},{"@type":"SoftwareSourceCode","name":"MoonLimit","codeRepository":"https://github.com/RunnerQuan/moonlimit","description":"Composable, deterministic rate-limiting toolkit for MoonBit with policies, simulations, tests, and CI.","programmingLanguage":["MoonBit","Policy Engine","CI"]},{"@type":"SoftwareSourceCode","name":"AI Writing SaaS Skill","codeRepository":"https://github.com/RunnerQuan/ai-writing-assistant-saas-skill","description":"Reusable Skill that generates a deployable AI writing SaaS template with Edge Functions, KV, payments, and AI chat.","programmingLanguage":["React","Edge Functions","AI SaaS"]}]}</script>
+  <link rel="stylesheet" href="/css/runnerquan-site.2d4fbb78f467.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"RunnerQuan Projects","url":"https://runnerquan.github.io/projects/","creator":{"@type":"Person","name":"RunnerQuan","alternateName":"Jiequan Zheng"},"hasPart":[{"@type":"SoftwareSourceCode","name":"PostureFit","codeRepository":"https://github.com/RunnerQuan/Posturefit","description":"A front photo shows whether one shoulder sits higher. A side photo shows how far the head sits forward.","programmingLanguage":["React","BlazePose","Coze Agent"]},{"@type":"SoftwareSourceCode","name":"BiasBreaker Career","codeRepository":"https://github.com/RunnerQuan/BiasBreaker-Career","description":"BiasBreaker compares your résumé with a job posting and explains how a small edit could make a skill easier to spot.","programmingLanguage":["Next.js","LLM","Embeddings"]},{"@type":"SoftwareSourceCode","name":"Quan-RPC","codeRepository":"https://github.com/RunnerQuan/Quan-RPC-Framework","description":"Quan-RPC lets a Java client look up a service by name and call it directly over TCP. You can run it in Docker.","programmingLanguage":["Java 11","TCP","RPC"]},{"@type":"SoftwareSourceCode","name":"TalentFlow","codeRepository":"https://github.com/RunnerQuan/talentflow","description":"AI agents build a skills graph from a résumé. Recruiters can check each job match against the original text.","programmingLanguage":["Next.js","Vercel AI SDK","Agents"]},{"@type":"SoftwareSourceCode","name":"MoonLimit","codeRepository":"https://github.com/RunnerQuan/moonlimit","description":"MoonLimit lets you combine rate limits in MoonBit and replay a sequence of requests. Automated tests run in CI.","programmingLanguage":["MoonBit","Policy Engine","CI"]},{"@type":"SoftwareSourceCode","name":"AI Writing SaaS Skill","codeRepository":"https://github.com/RunnerQuan/ai-writing-assistant-saas-skill","description":"This skill generates a deployable React writing app with AI chat, payments, edge functions and key-value storage.","programmingLanguage":["React","Edge Functions","AI SaaS"]}]}</script>
 </head>
 <body class="rq-inner-page rq-projects-page">
   <a class="rq-skip-link" href="#rq-main">Skip to content</a>
   <div class="rq-projects-shell">
     <header class="rq-nav rq-site-nav">
-      <a class="rq-brand" href="/">
+      <a class="rq-brand" href="/" aria-label="RunnerQuan">
         <span class="rq-brand-mark" aria-hidden="true"></span>
         <span>RunnerQuan</span>
       </a>
@@ -32,8 +34,9 @@
         <a href="/">Home</a><a href="/projects/" class="active" aria-current="page">Projects</a><a href="/archives/">Blog</a><a href="/about/">About</a><a href="mailto:runnerquan@foxmail.com">Contact</a>
       </nav>
       <div class="rq-nav-tools">
-        <button class="rq-search-button search-popup-trigger" type="button" aria-label="搜索文章" title="搜索文章 / Search" data-search-url="/archives/?search=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
-        <button class="rq-theme-button" type="button" aria-label="切换到夜间主题" aria-pressed="false">
+        <a class="rq-language-button" href="/zh/projects/" hreflang="zh-CN" aria-label="Switch to Chinese" title="Switch to Chinese"><span lang="zh-CN">中文</span></a>
+        <button class="rq-search-button search-popup-trigger" type="button" aria-label="Search posts" title="Search posts" data-search-url="/archives/?search=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+        <button class="rq-theme-button" type="button" aria-label="Switch to light theme" aria-pressed="false">
           <svg class="rq-sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
           <svg class="rq-moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20.4 14.5A9 9 0 0 1 9.5 3.6 9 9 0 1 0 20.4 14.5Z"/></svg>
         </button>
@@ -48,181 +51,199 @@
       <section class="rq-projects-hero" id="project-overview">
         <p class="rq-projects-kicker">PROJECT ARCHIVE</p>
         <h1>Projects</h1>
-        <p>从真实问题出发，展示我承担的角色、构建过程和可验证结果。</p>
-        <div class="rq-proof-rail" aria-label="Portfolio proof">
-          <span><strong>06</strong> public builds</span>
-          <span><strong>02</strong> live products</span>
-          <span><strong>01</strong> published toolkit</span>
+        <p>See how PostureFit checks shoulder height in a photo, or trace a call through Quan-RPC.</p>
+        <div class="rq-proof-rail" aria-label="Project overview">
+          <span><strong>06</strong> projects</span>
+          <span><strong>02</strong> live demos</span>
+          <span><strong>01</strong> toolkit</span>
         </div>
       </section>
 
       <section class="rq-projects-section" aria-labelledby="open-source-title">
         <div class="rq-projects-section-head">
-          <span>FEATURED BUILDS</span>
-          <h2 id="open-source-title">Project transmissions</h2>
-          <p>每个项目都回答四个问题：我负责什么、解决什么问题、具体构建了什么，以及如何验证结果。</p>
+          <span>INDEX</span>
+          <h2 id="open-source-title">All projects</h2>
+          <p><a href="#posturefit"><small>01</small>PostureFit</a><a href="#biasbreaker-career"><small>02</small>BiasBreaker Career</a><a href="#quan-rpc"><small>03</small>Quan-RPC</a><a href="#talentflow"><small>04</small>TalentFlow</a><a href="#moonlimit"><small>05</small>MoonLimit</a><a href="#ai-writing-saas-skill"><small>06</small>AI Writing SaaS Skill</a></p>
         </div>
         <div class="rq-project-showcase-stack">
           <article id="posturefit" class="rq-project-showcase rq-reveal" style="--rq-project-index:0; --rq-project-image: url('/images/projects/posturefit.webp'); --rq-image-focus: 50% 48%">
     <div class="rq-project-shot">
-      <img src="/images/projects/posturefit.webp" alt="PostureFit AI posture coach landing page" width="1280" height="800" loading="lazy" decoding="async">
+      <a href="/images/projects/posturefit.webp" target="_blank" rel="noopener" aria-label="Full image · PostureFit">
+        <img src="/images/projects/posturefit.webp" alt="PostureFit home page for checking posture from photos" width="1800" height="991" loading="lazy" decoding="async">
+      </a>
     </div>
     <div class="rq-project-showcase-copy">
       <div class="rq-project-card-meta">
         <span>01</span>
         <span>Hackathon Winner</span>
-        <span>2025</span>
+        <span>2026</span>
       </div>
       <h3>PostureFit</h3>
-      <span class="rq-project-meta-line">AI health · shipped prototype</span>
-      <p>Hackathon-winning AI posture coach using body keypoints and a Coze Agent for adaptive feedback.</p>
+      <span class="rq-project-meta-line">Computer vision · Posture checks</span>
+      <p>A front photo shows whether one shoulder sits higher. A side photo shows how far the head sits forward.</p>
       <dl class="rq-project-evidence">
-    <div><dt>Role</dt><dd>Product engineer · AI / CV</dd></div>
-    <div><dt>Problem</dt><dd>Make posture feedback immediate and understandable without specialist hardware.</dd></div>
-    <div><dt>Built</dt><dd>MediaPipe keypoints and a Coze Agent feedback loop inside a browser prototype.</dd></div>
-    <div><dt>Proof</dt><dd>Hackathon winner · live prototype</dd></div>
+    <div><dt>My role</dt><dd>Product engineer · Computer vision</dd></div>
+    <div><dt>The problem</dt><dd>A posture score alone won’t show you what looks uneven.</dd></div>
+    <div><dt>My approach</dt><dd>I used BlazePose to mark key points on each photo.</dd></div>
+    <div><dt>Results</dt><dd>Hackathon winner · Live demo</dd></div>
   </dl>
-      <div class="rq-tags"><span>React</span><span>MediaPipe</span><span>Coze Agent</span></div>
+      <div class="rq-tags"><span>React</span><span>BlazePose</span><span>Coze Agent</span></div>
       <div class="rq-project-flow" aria-hidden="true">
-    <span style="--i:0">Camera</span><span style="--i:1">Keypoints</span><span style="--i:2">Coach</span><span style="--i:3">Feedback</span>
+    <span style="--i:0">Photo</span><span style="--i:1">Landmarks</span><span style="--i:2">Report</span><span style="--i:3">Coach</span>
   </div>
       <div class="rq-project-links">
-    <a class="rq-project-link--primary" href="https://posturefitness.netlify.app/" target="_blank" rel="noopener">Live Demo -></a><a class="" href="https://github.com/RunnerQuan/Posturefit" target="_blank" rel="noopener">GitHub -></a>
+    <a class="rq-project-link--primary" href="/#orbit-mission">Walkthrough ↗</a>
+    <a href="https://posturefitness.netlify.app/" target="_blank" rel="noopener">Live Demo ↗</a><a href="https://github.com/RunnerQuan/Posturefit" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
     </div>
   </article><article id="biasbreaker-career" class="rq-project-showcase rq-reveal" style="--rq-project-index:1; --rq-project-image: url('/images/projects/biasbreaker-career.webp'); --rq-image-focus: 50% 38%">
     <div class="rq-project-shot">
-      <img src="/images/projects/biasbreaker-career.webp" alt="BiasBreaker Career resume analysis product page" width="1280" height="800" loading="lazy" decoding="async">
+      <a href="/images/projects/biasbreaker-career.webp" target="_blank" rel="noopener" aria-label="Full image · BiasBreaker Career">
+        <img src="/images/projects/biasbreaker-career.webp" alt="BiasBreaker Career résumé review page" width="1800" height="991" loading="lazy" decoding="async">
+      </a>
     </div>
     <div class="rq-project-showcase-copy">
       <div class="rq-project-card-meta">
         <span>02</span>
-        <span>Responsible AI</span>
-        <span>2025</span>
+        <span>Career Tool</span>
+        <span>2026</span>
       </div>
       <h3>BiasBreaker Career</h3>
-      <span class="rq-project-meta-line">Responsible AI · career tooling</span>
-      <p>AI career assistant for candidates who may be misread by automated screening systems.</p>
+      <span class="rq-project-meta-line">Responsible AI · Résumé review</span>
+      <p>BiasBreaker compares your résumé with a job posting and explains how a small edit could make a skill easier to spot.</p>
       <dl class="rq-project-evidence">
-    <div><dt>Role</dt><dd>AI product engineer</dd></div>
-    <div><dt>Problem</dt><dd>Help candidates see where automated screening may misread their experience.</dd></div>
-    <div><dt>Built</dt><dd>Resume analysis, embeddings, and actionable career guidance.</dd></div>
-    <div><dt>Proof</dt><dd>Open-source responsible-AI prototype</dd></div>
+    <div><dt>My role</dt><dd>AI product engineer</dd></div>
+    <div><dt>The problem</dt><dd>Relevant work can be hard to spot in a résumé.</dd></div>
+    <div><dt>My approach</dt><dd>I set limits on how far an LLM can adjust four rule-based scores.</dd></div>
+    <div><dt>Results</dt><dd>Source code · Sample rewrites</dd></div>
   </dl>
       <div class="rq-tags"><span>Next.js</span><span>LLM</span><span>Embeddings</span></div>
       <div class="rq-project-flow" aria-hidden="true">
-    <span style="--i:0">Resume</span><span style="--i:1">Signals</span><span style="--i:2">LLM</span><span style="--i:3">Plan</span>
+    <span style="--i:0">Job + résumé</span><span style="--i:1">Evidence</span><span style="--i:2">Risks</span><span style="--i:3">Rewrites</span>
   </div>
       <div class="rq-project-links">
-    <a class="" href="https://github.com/RunnerQuan/BiasBreaker-Career" target="_blank" rel="noopener">GitHub -></a>
+    <a class="rq-project-link--primary" href="/#rq-orbit-panel-5">Walkthrough ↗</a>
+    <a href="https://github.com/RunnerQuan/BiasBreaker-Career" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
     </div>
   </article><article id="quan-rpc" class="rq-project-showcase rq-reveal" style="--rq-project-index:2; --rq-project-image: url('/images/projects/quan-rpc.webp'); --rq-image-focus: 50% 50%">
     <div class="rq-project-shot">
-      <img src="/images/projects/quan-rpc.webp" alt="Quan-RPC framework architecture diagram" width="1280" height="800" loading="lazy" decoding="async">
+      <a href="/images/projects/quan-rpc.webp" target="_blank" rel="noopener" aria-label="Full image · Quan-RPC">
+        <img src="/images/projects/quan-rpc.webp" alt="Quan-RPC framework architecture diagram" width="1738" height="1185" loading="lazy" decoding="async">
+      </a>
     </div>
     <div class="rq-project-showcase-copy">
       <div class="rq-project-card-meta">
         <span>03</span>
-        <span>Framework</span>
+        <span>RPC Framework</span>
         <span>2025</span>
       </div>
       <h3>Quan-RPC</h3>
-      <span class="rq-project-meta-line">Distributed systems · framework</span>
-      <p>Java TCP RPC framework with custom protocol, service registry, heartbeat checks, and Docker support.</p>
+      <span class="rq-project-meta-line">Distributed systems · Java</span>
+      <p>Quan-RPC lets a Java client look up a service by name and call it directly over TCP. You can run it in Docker.</p>
       <dl class="rq-project-evidence">
-    <div><dt>Role</dt><dd>Backend engineer</dd></div>
-    <div><dt>Problem</dt><dd>Make service discovery and resilient RPC behavior explicit instead of framework magic.</dd></div>
-    <div><dt>Built</dt><dd>Custom TCP protocol, registry, heartbeat checks, and Docker support.</dd></div>
-    <div><dt>Proof</dt><dd>Source code · architecture</dd></div>
+    <div><dt>My role</dt><dd>Backend engineer</dd></div>
+    <div><dt>The problem</dt><dd>How does a client find a service that’s still online?</dd></div>
+    <div><dt>My approach</dt><dd>I built a registry, heartbeat checks and a custom protocol over TCP.</dd></div>
+    <div><dt>Results</dt><dd>Source code · Architecture diagram</dd></div>
   </dl>
       <div class="rq-tags"><span>Java 11</span><span>TCP</span><span>RPC</span></div>
       <div class="rq-project-flow" aria-hidden="true">
     <span style="--i:0">Provider</span><span style="--i:1">Registry</span><span style="--i:2">Consumer</span><span style="--i:3">Invoke</span>
   </div>
       <div class="rq-project-links">
-    <a class="" href="https://github.com/RunnerQuan/Quan-RPC-Framework" target="_blank" rel="noopener">GitHub -></a>
+    <a class="rq-project-link--primary" href="/#rq-orbit-panel-4">Walkthrough ↗</a>
+    <a href="https://github.com/RunnerQuan/Quan-RPC-Framework" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
     </div>
   </article><article id="talentflow" class="rq-project-showcase rq-reveal" style="--rq-project-index:3; --rq-project-image: url('/images/projects/talentflow.webp'); --rq-image-focus: 28% 46%">
     <div class="rq-project-shot">
-      <img src="/images/projects/talentflow.webp" alt="TalentFlow AI recruiting decision platform interface" width="1280" height="800" loading="lazy" decoding="async">
+      <a href="/images/projects/talentflow.webp" target="_blank" rel="noopener" aria-label="Full image · TalentFlow">
+        <img src="/images/projects/talentflow.webp" alt="TalentFlow recruiting dashboard" width="1800" height="991" loading="lazy" decoding="async">
+      </a>
     </div>
     <div class="rq-project-showcase-copy">
       <div class="rq-project-card-meta">
         <span>04</span>
-        <span>Agent Product</span>
+        <span>Hiring Tool</span>
         <span>2026</span>
       </div>
       <h3>TalentFlow</h3>
-      <span class="rq-project-meta-line">Agent workflow · decision support</span>
-      <p>Multi-agent recruitment decision platform for resume parsing, skill graphs, JD matching, and hiring evidence.</p>
+      <span class="rq-project-meta-line">AI agents · Skills matching</span>
+      <p>AI agents build a skills graph from a résumé. Recruiters can check each job match against the original text.</p>
       <dl class="rq-project-evidence">
-    <div><dt>Role</dt><dd>Full-stack · agent systems</dd></div>
-    <div><dt>Problem</dt><dd>Turn scattered resume and JD signals into auditable hiring evidence.</dd></div>
-    <div><dt>Built</dt><dd>Multi-agent parsing, skill graph, matching, and review workflow.</dd></div>
-    <div><dt>Proof</dt><dd>Live product · source code</dd></div>
+    <div><dt>My role</dt><dd>Full-stack engineer · AI agents</dd></div>
+    <div><dt>The problem</dt><dd>Which line in a résumé supports each skill match?</dd></div>
+    <div><dt>My approach</dt><dd>I linked skills to résumé passages for reviewers to check.</dd></div>
+    <div><dt>Results</dt><dd>Live demo · Source code</dd></div>
   </dl>
       <div class="rq-tags"><span>Next.js</span><span>Vercel AI SDK</span><span>Agents</span></div>
       <div class="rq-project-flow" aria-hidden="true">
-    <span style="--i:0">Resume</span><span style="--i:1">Graph</span><span style="--i:2">Match</span><span style="--i:3">Review</span>
+    <span style="--i:0">Résumé</span><span style="--i:1">Skills graph</span><span style="--i:2">Match</span><span style="--i:3">Review</span>
   </div>
       <div class="rq-project-links">
-    <a class="rq-project-link--primary" href="https://ai-talentflow.netlify.app/" target="_blank" rel="noopener">Live Demo -></a><a class="" href="https://github.com/RunnerQuan/talentflow" target="_blank" rel="noopener">GitHub -></a>
+    
+    <a href="https://ai-talentflow.netlify.app/" target="_blank" rel="noopener">Live Demo ↗</a><a href="https://github.com/RunnerQuan/talentflow" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
     </div>
   </article><article id="moonlimit" class="rq-project-showcase rq-reveal" style="--rq-project-index:4; --rq-project-image: url('/images/projects/moonlimit.webp'); --rq-image-focus: 50% 34%">
     <div class="rq-project-shot">
-      <img src="/images/projects/moonlimit.webp" alt="MoonLimit documentation page on mooncakes.io" width="1280" height="800" loading="lazy" decoding="async">
+      <a href="/images/projects/moonlimit.webp" target="_blank" rel="noopener" aria-label="Full image · MoonLimit">
+        <img src="/images/projects/moonlimit.webp" alt="MoonLimit documentation page on mooncakes.io" width="1800" height="991" loading="lazy" decoding="async">
+      </a>
     </div>
     <div class="rq-project-showcase-copy">
       <div class="rq-project-card-meta">
         <span>05</span>
-        <span>MoonBit Toolkit</span>
+        <span>Published Package</span>
         <span>2026</span>
       </div>
       <h3>MoonLimit</h3>
-      <span class="rq-project-meta-line">MoonBit · deterministic toolkit</span>
-      <p>Composable, deterministic rate-limiting toolkit for MoonBit with policies, simulations, tests, and CI.</p>
+      <span class="rq-project-meta-line">MoonBit · Rate limiting</span>
+      <p>MoonLimit lets you combine rate limits in MoonBit and replay a sequence of requests. Automated tests run in CI.</p>
       <dl class="rq-project-evidence">
-    <div><dt>Role</dt><dd>Library author</dd></div>
-    <div><dt>Problem</dt><dd>Offer predictable rate limiting without hiding policy decisions.</dd></div>
-    <div><dt>Built</dt><dd>Composable policies, deterministic simulations, tests, and CI.</dd></div>
-    <div><dt>Proof</dt><dd>Published Mooncakes package</dd></div>
+    <div><dt>My role</dt><dd>Library author</dd></div>
+    <div><dt>The problem</dt><dd>Which requests would a new rate limit block?</dd></div>
+    <div><dt>My approach</dt><dd>I made the rules composable and the simulations repeatable.</dd></div>
+    <div><dt>Results</dt><dd>Published on Mooncakes</dd></div>
   </dl>
       <div class="rq-tags"><span>MoonBit</span><span>Policy Engine</span><span>CI</span></div>
       <div class="rq-project-flow" aria-hidden="true">
     <span style="--i:0">Rule</span><span style="--i:1">Bucket</span><span style="--i:2">Decision</span><span style="--i:3">Trace</span>
   </div>
       <div class="rq-project-links">
-    <a class="rq-project-link--primary" href="https://mooncakes.io/docs/RunnerQuan/moonlimit" target="_blank" rel="noopener">Mooncakes -></a><a class="" href="https://github.com/RunnerQuan/moonlimit" target="_blank" rel="noopener">GitHub -></a>
+    
+    <a href="https://mooncakes.io/docs/RunnerQuan/moonlimit" target="_blank" rel="noopener">Mooncakes ↗</a><a href="https://github.com/RunnerQuan/moonlimit" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
     </div>
   </article><article id="ai-writing-saas-skill" class="rq-project-showcase rq-reveal" style="--rq-project-index:5; --rq-project-image: url('/images/projects/ai-writing-saas-skill.webp'); --rq-image-focus: 50% 28%">
     <div class="rq-project-shot">
-      <img src="/images/projects/ai-writing-saas-skill.webp" alt="AI Writing SaaS Skill dark landing page" width="1280" height="800" loading="lazy" decoding="async">
+      <a href="/images/projects/ai-writing-saas-skill.webp" target="_blank" rel="noopener" aria-label="Full image · AI Writing SaaS Skill">
+        <img src="/images/projects/ai-writing-saas-skill.webp" alt="AI Writing SaaS Skill dark landing page" width="1396" height="768" loading="lazy" decoding="async">
+      </a>
     </div>
     <div class="rq-project-showcase-copy">
       <div class="rq-project-card-meta">
         <span>06</span>
-        <span>Reusable Skill</span>
+        <span>Open Source</span>
         <span>2026</span>
       </div>
       <h3>AI Writing SaaS Skill</h3>
-      <span class="rq-project-meta-line">Reusable skill · SaaS starter</span>
-      <p>Reusable Skill that generates a deployable AI writing SaaS template with Edge Functions, KV, payments, and AI chat.</p>
+      <span class="rq-project-meta-line">Developer tools · SaaS template</span>
+      <p>This skill generates a deployable React writing app with AI chat, payments, edge functions and key-value storage.</p>
       <dl class="rq-project-evidence">
-    <div><dt>Role</dt><dd>Skill author</dd></div>
-    <div><dt>Problem</dt><dd>Reduce repeated setup work for production-shaped AI writing products.</dd></div>
-    <div><dt>Built</dt><dd>Reusable scaffold with Edge Functions, KV, payments, and AI chat.</dd></div>
-    <div><dt>Proof</dt><dd>Open-source reusable skill</dd></div>
+    <div><dt>My role</dt><dd>Skill author</dd></div>
+    <div><dt>The problem</dt><dd>How much of the chat and billing setup can I reuse?</dd></div>
+    <div><dt>My approach</dt><dd>I put chat, payments and KV storage into one React template.</dd></div>
+    <div><dt>Results</dt><dd>Open-source skill</dd></div>
   </dl>
       <div class="rq-tags"><span>React</span><span>Edge Functions</span><span>AI SaaS</span></div>
       <div class="rq-project-flow" aria-hidden="true">
     <span style="--i:0">Prompt</span><span style="--i:1">Template</span><span style="--i:2">Edge</span><span style="--i:3">Deploy</span>
   </div>
       <div class="rq-project-links">
-    <a class="" href="https://github.com/RunnerQuan/ai-writing-assistant-saas-skill" target="_blank" rel="noopener">GitHub -></a>
+    
+    <a href="https://github.com/RunnerQuan/ai-writing-assistant-saas-skill" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
     </div>
   </article>
@@ -231,19 +252,20 @@
 
       <section class="rq-project-atlas" id="project-atlas" aria-labelledby="project-atlas-title">
         <div>
-          <span>PROJECT ATLAS</span>
-          <h2 id="project-atlas-title">Build map</h2>
-          <p>这些项目覆盖从前端产品、Agent 编排、底层协议到开发者工具的完整路径。</p>
+          <span>PROJECT INDEX</span>
+          <h2 id="project-atlas-title">Source code</h2>
+          <p>Want to run one locally? Start with the README in its repository.</p>
+          <div class="rq-project-links"><a href="https://github.com/RunnerQuan?tab=repositories" target="_blank" rel="noopener">Browse GitHub repositories ↗</a></div>
         </div>
         <dl>
-          <div><dt>06</dt><dd>public builds</dd></div>
-          <div><dt>AI</dt><dd>product systems</dd></div>
-          <div><dt>RPC</dt><dd>backend protocol</dd></div>
-          <div><dt>OSS</dt><dd>continuous lab</dd></div>
+          <div><dt>06</dt><dd>projects</dd></div>
+          <div><dt>02</dt><dd>live demos</dd></div>
+          <div><dt>01</dt><dd>toolkit</dd></div>
+          <div><dt>03</dt><dd>walkthroughs</dd></div>
         </dl>
       </section>
     </main>
   </div>
-  <script src="/js/runnerquan-site.172d60f9c613.js" defer></script>
+  <script src="/js/runnerquan-site.f439a53fafa3.js" defer></script>
 </body>
 </html>

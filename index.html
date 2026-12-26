@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RunnerQuan 的个人博客、AI 产品工程作品集与技术写作实验室。">
+  <meta name="description" content="I’m Jiequan Zheng, also known as RunnerQuan. I write about the software I build, from a posture checker to a Java RPC framework.">
   <meta name="author" content="RunnerQuan">
   <link rel="canonical" href="https://runnerquan.github.io/">
+  <link rel="alternate" hreflang="en" href="https://runnerquan.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://runnerquan.github.io/zh/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="RunnerQuan">
-  <meta property="og:description" content="RunnerQuan 的个人博客、AI 产品工程作品集与技术写作实验室。">
+  <meta property="og:description" content="I’m Jiequan Zheng, also known as RunnerQuan. I write about the software I build, from a posture checker to a Java RPC framework.">
   <meta property="og:url" content="https://runnerquan.github.io/">
   <meta property="og:image" content="https://runnerquan.github.io/images/newlogo.png">
   <meta name="twitter:card" content="summary">
@@ -17,7 +19,7 @@
   <script>try{document.documentElement.dataset.rqTheme=localStorage.getItem('rq-theme-space')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.rqTheme='dark'}</script>
   <link rel="preload" href="/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/share-tech-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/runnerquan-site.3c1dd3876a70.css">
+  <link rel="stylesheet" href="/css/runnerquan-site.2d4fbb78f467.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"RunnerQuan","alternateName":"Jiequan Zheng","url":"https://runnerquan.github.io","email":"mailto:runnerquan@foxmail.com","sameAs":["https://github.com/RunnerQuan"]}</script>
 </head>
 <body class="rq-home-page">
@@ -25,7 +27,7 @@
 
   <div class="rq-page-shell">
     <header class="rq-nav ">
-      <a class="rq-brand" href="/">
+      <a class="rq-brand" href="/" aria-label="RunnerQuan">
         <span class="rq-brand-mark" aria-hidden="true"></span>
         <span>RunnerQuan</span>
       </a>
@@ -33,8 +35,9 @@
         <a href="/" class="active" aria-current="page">Home</a><a href="/projects/">Projects</a><a href="/archives/">Blog</a><a href="/about/">About</a><a href="mailto:runnerquan@foxmail.com">Contact</a>
       </nav>
       <div class="rq-nav-tools">
-        <button class="rq-search-button search-popup-trigger" type="button" aria-label="搜索文章" title="搜索文章 / Search" data-search-url="/archives/?search=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
-        <button class="rq-theme-button" type="button" aria-label="切换到夜间主题" aria-pressed="false">
+        <a class="rq-language-button" href="/zh/" hreflang="zh-CN" aria-label="Switch to Chinese" title="Switch to Chinese"><span lang="zh-CN">中文</span></a>
+        <button class="rq-search-button search-popup-trigger" type="button" aria-label="Search posts" title="Search posts" data-search-url="/archives/?search=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+        <button class="rq-theme-button" type="button" aria-label="Switch to light theme" aria-pressed="false">
           <svg class="rq-sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
           <svg class="rq-moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20.4 14.5A9 9 0 0 1 9.5 3.6 9 9 0 1 0 20.4 14.5Z"/></svg>
         </button>
@@ -45,175 +48,491 @@
     <main id="rq-main">
       <section class="rq-hero-stage" id="orbit-home" data-orbit-section="home">
         <div class="rq-hero" id="home">
-          <div class="rq-hero-copy rq-orbit-reveal">
-            <p class="rq-kicker">AI PRODUCTS / SYSTEMS / EXPERIMENTS</p>
+          <div class="rq-hero-copy">
+            <p class="rq-kicker">PROJECTS / NOTES</p>
             <h1>RunnerQuan</h1>
-            <p class="rq-hero-cn">构建 AI 产品，也深入系统背后的工程。</p>
+            <p class="rq-hero-cn">I’m Jiequan Zheng. I study software engineering at Sun Yat-sen University.</p>
             <div class="rq-actions">
-              <a href="#projects"><i class="fa-solid fa-terminal" aria-hidden="true"></i>View Projects</a>
+              <a href="#projects"><i class="fa-solid fa-terminal" aria-hidden="true"></i>Projects</a>
+              <a href="#blog">Field notes ↓</a>
               <a href="https://github.com/RunnerQuan" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
             </div>
-            <div class="rq-proof-rail rq-proof-rail--home" aria-label="Portfolio proof">
-              <span><strong>06</strong> public builds</span>
-              <span><strong>02</strong> live products</span>
-              <span><strong>01</strong> published toolkit</span>
+            <div class="rq-proof-rail rq-proof-rail--home" aria-label="Project overview">
+              <span><strong>06</strong> projects</span>
+              <span><strong>02</strong> live demos</span>
+              <span><strong>01</strong> toolkit</span>
             </div>
           </div>
+          <div class="rq-window">
           <picture class="rq-cockpit" aria-hidden="true">
-            <source type="image/webp" srcset="/images/runnerquan-cockpit-1064.webp 1064w, /images/runnerquan-cockpit.webp 1774w" sizes="(max-width: 980px) 118vw, (max-width: 1180px) 88vw, min(76vw, 1632px)">
+            <source type="image/webp" srcset="/images/runnerquan-cockpit-1064.webp 1064w, /images/runnerquan-cockpit.webp 1774w" sizes="(max-width: 980px) min(160vw, 928px), min(76vw, 1632px)">
             <img src="/images/runnerquan-cockpit.png" alt="" width="1774" height="887" loading="eager" fetchpriority="high" decoding="async">
           </picture>
-          <div class="rq-day-orbit" data-rq-field="moon" aria-hidden="true"></div>
-          <button class="rq-deck-trigger" type="button" data-open-deck aria-haspopup="dialog" aria-controls="rq-flight-deck"><span>● RQ / FLIGHT DECK</span><strong>探索我的作品 ↗</strong><small>PostureFit · BiasBreaker Career · Quan-RPC</small></button>
+          <div class="rq-day-orbit" data-rq-field="lunar-map" aria-hidden="true"></div>
+          <div class="rq-map" role="group" aria-label="Featured projects in lunar orbit">
+    <svg viewBox="0 0 400 300" aria-hidden="true" stroke="currentColor" fill="none">
+      <defs>
+        <radialGradient id="lunar-halo">
+          <stop offset=".32" stop-color="currentColor" stop-opacity="0"/>
+          <stop offset=".37" stop-color="currentColor" stop-opacity=".24"/>
+          <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="lunar-streak">
+          <stop stop-color="currentColor" stop-opacity="0"/>
+          <stop offset="1" stop-color="currentColor"/>
+        </linearGradient>
+      </defs>
+      <circle cx="200" cy="150" r="135" fill="url(#lunar-halo)" stroke="none"/>
+      <g opacity=".56">
+        <ellipse cx="200" cy="150" rx="172" ry="96"/>
+        <ellipse cx="200" cy="150" rx="177" ry="102" stroke-dasharray="1 7"/>
+        <path d="M12 150h27m322 0h27M200 36v25m0 178v25"/>
+      </g>
+      <g class="rq-spindle">
+        <circle cx="200" cy="150" r="69" stroke-dasharray="1 7" stroke-width="4"/>
+        <circle cx="200" cy="150" r="62" stroke-dasharray="26 40 5 124" stroke-width="2"/>
+        <path d="M200 69a81 81 0 0 1 81 81" stroke="url(#lunar-streak)" stroke-width="2"/>
+        <path d="M281 141l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" fill="currentColor"/>
+      </g>
+      <path class="rq-lock" d="M147 118V97h21m64 0h21v21m0 64v21h-21m-64 0h-21v-21" stroke-width="2"/>
+    </svg>
+    <button type="button" data-open-deck="posturefit"
+      style="left:12.76%;top:34.00%" aria-label="Preview PostureFit" aria-haspopup="dialog" aria-controls="rq-flight-deck">01</button><button type="button" data-open-deck="biasbreaker-career"
+      style="left:87.24%;top:34.00%" aria-label="Preview BiasBreaker Career" aria-haspopup="dialog" aria-controls="rq-flight-deck">02</button><button type="button" data-open-deck="quan-rpc"
+      style="left:50.00%;top:82.00%" aria-label="Preview Quan-RPC" aria-haspopup="dialog" aria-controls="rq-flight-deck">03</button>
+  </div>
+          </div>
+          <button class="rq-deck-trigger" type="button" data-open-deck aria-haspopup="dialog" aria-controls="rq-flight-deck"><span>FLIGHT DECK / <b>01</b></span><strong>View projects ↗</strong><small>PostureFit</small></button>
         </div>
       </section>
 
       <section class="rq-section" id="projects" data-orbit-section="projects">
         <div class="rq-section-head">
-          <h2><span>01 /</span> Projects <small class="rq-work-count">06 BUILDS</small></h2>
-          <a href="/projects/">Explore all projects ↗</a>
+          <h2>Projects <small class="rq-work-count">06 BUILDS</small></h2>
+          <a href="/projects/">Project details ↗</a>
         </div>
         <div class="rq-project-grid">
           
-    <a class="rq-project-card" href="/projects/#posturefit" aria-label="View PostureFit case study">
-      <span class="rq-project-card-visual" style="--rq-card-focus: 50% 48%" aria-hidden="true"><img src="/images/projects/posturefit.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></span>
-      <span class="rq-card-index">01 / Hackathon Winner</span>
+    <article class="rq-project-card">
+      <a class="rq-project-card-visual" href="/images/projects/posturefit.webp" target="_blank" rel="noopener" aria-label="Enlarge image · PostureFit" aria-haspopup="dialog" aria-controls="rq-gallery"><img src="/images/projects/posturefit.webp" alt="PostureFit home page for checking posture from photos" width="1800" height="991" loading="lazy" decoding="async"></a>
       <div class="rq-card-copy">
-      <h3>PostureFit</h3>
-      <span class="rq-project-meta">AI health · shipped prototype</span>
-      <p>Hackathon-winning AI posture coach using body keypoints and a Coze Agent for adaptive feedback.</p>
-      <div class="rq-card-foot"><div class="rq-tags"><span>React</span><span>MediaPipe</span><span>Coze Agent</span></div><span class="rq-card-arrow" aria-hidden="true">↗</span></div>
+        <div class="rq-card-heading">
+          <span class="rq-card-index">01</span>
+          <h3><a class="rq-case-link" href="/projects/#posturefit" aria-label="View PostureFit case study">PostureFit</a></h3>
+          <span class="rq-project-meta">Hackathon Winner</span>
+        </div>
+        <p>Can you spot uneven shoulders in a photo?</p>
+        <div class="rq-card-foot">
+          <div class="rq-tags"><span>React</span><span>BlazePose</span><span>Coze Agent</span></div>
+          <a class="rq-demo-link" href="#orbit-mission" aria-label="Explore PostureFit">Walkthrough ↓</a>
+        </div>
       </div>
-    </a>
-    <a class="rq-project-card" href="/projects/#biasbreaker-career" aria-label="View BiasBreaker Career case study">
-      <span class="rq-project-card-visual" style="--rq-card-focus: 50% 38%" aria-hidden="true"><img src="/images/projects/biasbreaker-career.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></span>
-      <span class="rq-card-index">02 / Responsible AI</span>
+    </article>
+    <article class="rq-project-card">
+      <a class="rq-project-card-visual" href="/images/projects/biasbreaker-career.webp" target="_blank" rel="noopener" aria-label="Enlarge image · BiasBreaker Career" aria-haspopup="dialog" aria-controls="rq-gallery"><img src="/images/projects/biasbreaker-career.webp" alt="BiasBreaker Career résumé review page" width="1800" height="991" loading="lazy" decoding="async"></a>
       <div class="rq-card-copy">
-      <h3>BiasBreaker Career</h3>
-      <span class="rq-project-meta">Responsible AI · career tooling</span>
-      <p>AI career assistant for candidates who may be misread by automated screening systems.</p>
-      <div class="rq-card-foot"><div class="rq-tags"><span>Next.js</span><span>LLM</span><span>Embeddings</span></div><span class="rq-card-arrow" aria-hidden="true">↗</span></div>
+        <div class="rq-card-heading">
+          <span class="rq-card-index">02</span>
+          <h3><a class="rq-case-link" href="/projects/#biasbreaker-career" aria-label="View BiasBreaker Career case study">BiasBreaker Career</a></h3>
+          <span class="rq-project-meta">Career Tool</span>
+        </div>
+        <p>What’s missing from this résumé line?</p>
+        <div class="rq-card-foot">
+          <div class="rq-tags"><span>Next.js</span><span>LLM</span><span>Embeddings</span></div>
+          <a class="rq-demo-link" href="#rq-orbit-panel-5" aria-label="Explore BiasBreaker Career">Walkthrough ↓</a>
+        </div>
       </div>
-    </a>
-    <a class="rq-project-card" href="/projects/#quan-rpc" aria-label="View Quan-RPC case study">
-      <span class="rq-project-card-visual" style="--rq-card-focus: 50% 50%" aria-hidden="true"><img src="/images/projects/quan-rpc.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></span>
-      <span class="rq-card-index">03 / Framework</span>
+    </article>
+    <article class="rq-project-card">
+      <a class="rq-project-card-visual" href="/images/projects/quan-rpc.webp" target="_blank" rel="noopener" aria-label="Enlarge image · Quan-RPC" aria-haspopup="dialog" aria-controls="rq-gallery"><img src="/images/projects/quan-rpc.webp" alt="Quan-RPC framework architecture diagram" width="1738" height="1185" loading="lazy" decoding="async"></a>
       <div class="rq-card-copy">
-      <h3>Quan-RPC</h3>
-      <span class="rq-project-meta">Distributed systems · framework</span>
-      <p>Java TCP RPC framework with custom protocol, service registry, heartbeat checks, and Docker support.</p>
-      <div class="rq-card-foot"><div class="rq-tags"><span>Java 11</span><span>TCP</span><span>RPC</span></div><span class="rq-card-arrow" aria-hidden="true">↗</span></div>
+        <div class="rq-card-heading">
+          <span class="rq-card-index">03</span>
+          <h3><a class="rq-case-link" href="/projects/#quan-rpc" aria-label="View Quan-RPC case study">Quan-RPC</a></h3>
+          <span class="rq-project-meta">RPC Framework</span>
+        </div>
+        <p>How does a Java call reach another machine?</p>
+        <div class="rq-card-foot">
+          <div class="rq-tags"><span>Java 11</span><span>TCP</span><span>RPC</span></div>
+          <a class="rq-demo-link" href="#rq-orbit-panel-4" aria-label="Explore Quan-RPC">Walkthrough ↓</a>
+        </div>
       </div>
-    </a>
-    <a class="rq-project-card" href="/projects/#talentflow" aria-label="View TalentFlow case study">
-      <span class="rq-project-card-visual" style="--rq-card-focus: 28% 46%" aria-hidden="true"><img src="/images/projects/talentflow.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></span>
-      <span class="rq-card-index">04 / Agent Product</span>
+    </article>
+    <article class="rq-project-card">
+      <a class="rq-project-card-visual" href="/images/projects/talentflow.webp" target="_blank" rel="noopener" aria-label="Enlarge image · TalentFlow" aria-haspopup="dialog" aria-controls="rq-gallery"><img src="/images/projects/talentflow.webp" alt="TalentFlow recruiting dashboard" width="1800" height="991" loading="lazy" decoding="async"></a>
       <div class="rq-card-copy">
-      <h3>TalentFlow</h3>
-      <span class="rq-project-meta">Agent workflow · decision support</span>
-      <p>Multi-agent recruitment decision platform for resume parsing, skill graphs, JD matching, and hiring evidence.</p>
-      <div class="rq-card-foot"><div class="rq-tags"><span>Next.js</span><span>Vercel AI SDK</span><span>Agents</span></div><span class="rq-card-arrow" aria-hidden="true">↗</span></div>
+        <div class="rq-card-heading">
+          <span class="rq-card-index">04</span>
+          <h3><a class="rq-case-link" href="/projects/#talentflow" aria-label="View TalentFlow case study">TalentFlow</a></h3>
+          <span class="rq-project-meta">Hiring Tool</span>
+        </div>
+        <p>See which line in a résumé backs up each skill match.</p>
+        <div class="rq-card-foot">
+          <div class="rq-tags"><span>Next.js</span><span>Vercel AI SDK</span><span>Agents</span></div>
+          <span class="rq-card-arrow" aria-hidden="true">↗</span>
+        </div>
       </div>
-    </a>
-    <a class="rq-project-card" href="/projects/#moonlimit" aria-label="View MoonLimit case study">
-      <span class="rq-project-card-visual" style="--rq-card-focus: 50% 34%" aria-hidden="true"><img src="/images/projects/moonlimit.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></span>
-      <span class="rq-card-index">05 / MoonBit Toolkit</span>
+    </article>
+    <article class="rq-project-card">
+      <a class="rq-project-card-visual" href="/images/projects/moonlimit.webp" target="_blank" rel="noopener" aria-label="Enlarge image · MoonLimit" aria-haspopup="dialog" aria-controls="rq-gallery"><img src="/images/projects/moonlimit.webp" alt="MoonLimit documentation page on mooncakes.io" width="1800" height="991" loading="lazy" decoding="async"></a>
       <div class="rq-card-copy">
-      <h3>MoonLimit</h3>
-      <span class="rq-project-meta">MoonBit · deterministic toolkit</span>
-      <p>Composable, deterministic rate-limiting toolkit for MoonBit with policies, simulations, tests, and CI.</p>
-      <div class="rq-card-foot"><div class="rq-tags"><span>MoonBit</span><span>Policy Engine</span><span>CI</span></div><span class="rq-card-arrow" aria-hidden="true">↗</span></div>
+        <div class="rq-card-heading">
+          <span class="rq-card-index">05</span>
+          <h3><a class="rq-case-link" href="/projects/#moonlimit" aria-label="View MoonLimit case study">MoonLimit</a></h3>
+          <span class="rq-project-meta">Published Package</span>
+        </div>
+        <p>Replay the same requests under different rate limits.</p>
+        <div class="rq-card-foot">
+          <div class="rq-tags"><span>MoonBit</span><span>Policy Engine</span><span>CI</span></div>
+          <span class="rq-card-arrow" aria-hidden="true">↗</span>
+        </div>
       </div>
-    </a>
-    <a class="rq-project-card" href="/projects/#ai-writing-saas-skill" aria-label="View AI Writing SaaS Skill case study">
-      <span class="rq-project-card-visual" style="--rq-card-focus: 50% 28%" aria-hidden="true"><img src="/images/projects/ai-writing-saas-skill.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></span>
-      <span class="rq-card-index">06 / Reusable Skill</span>
+    </article>
+    <article class="rq-project-card">
+      <a class="rq-project-card-visual" href="/images/projects/ai-writing-saas-skill.webp" target="_blank" rel="noopener" aria-label="Enlarge image · AI Writing SaaS Skill" aria-haspopup="dialog" aria-controls="rq-gallery"><img src="/images/projects/ai-writing-saas-skill.webp" alt="AI Writing SaaS Skill dark landing page" width="1396" height="768" loading="lazy" decoding="async"></a>
       <div class="rq-card-copy">
-      <h3>AI Writing SaaS Skill</h3>
-      <span class="rq-project-meta">Reusable skill · SaaS starter</span>
-      <p>Reusable Skill that generates a deployable AI writing SaaS template with Edge Functions, KV, payments, and AI chat.</p>
-      <div class="rq-card-foot"><div class="rq-tags"><span>React</span><span>Edge Functions</span><span>AI SaaS</span></div><span class="rq-card-arrow" aria-hidden="true">↗</span></div>
+        <div class="rq-card-heading">
+          <span class="rq-card-index">06</span>
+          <h3><a class="rq-case-link" href="/projects/#ai-writing-saas-skill" aria-label="View AI Writing SaaS Skill case study">AI Writing SaaS Skill</a></h3>
+          <span class="rq-project-meta">Open Source</span>
+        </div>
+        <p>Start a writing app with AI chat, storage and payments.</p>
+        <div class="rq-card-foot">
+          <div class="rq-tags"><span>React</span><span>Edge Functions</span><span>AI SaaS</span></div>
+          <span class="rq-card-arrow" aria-hidden="true">↗</span>
+        </div>
       </div>
-    </a>
+    </article>
         </div>
       </section>
 
 
-      <section class="rq-orbit-mission" id="orbit-mission" data-orbit-section="mission">
-        <div class="rq-orbit-mission-moon" aria-hidden="true"><img class="rq-lunar-art" src="/images/runnerquan-moon-detail.webp" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
-        <div class="rq-orbit-mission-copy rq-orbit-reveal">
-          <span class="rq-orbit-eyebrow">MISSION</span>
-          <h2>From idea<br>to orbit.</h2>
-          <p>把问题拆解成可以运行的系统，把想法推进到真实世界。</p>
-          <div class="rq-orbit-tags"><span>AI Native</span><span>Full Stack</span><span>Agentic Product</span></div>
-        </div>
-      </section>
-
-      <article class="rq-orbit-story" data-orbit-section="system">
-        <div class="rq-orbit-story-visual" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="rq-orbit-story-copy rq-orbit-reveal">
-          <span class="rq-orbit-eyebrow">ENGINEERING / SYSTEM</span>
-          <h2>The systems<br>behind the screen.</h2>
-          <p>从协议、数据流与服务治理，到面向真实用户的 AI 产品，把复杂系统变成可理解、可验证、可持续迭代的体验。</p>
-        </div>
-      </article>
-
-      <article class="rq-orbit-story" data-orbit-section="agent">
-        <div class="rq-orbit-story-copy rq-orbit-reveal">
-          <span class="rq-orbit-eyebrow">AI / PRODUCT</span>
-          <h2>The agentic<br>product journey.</h2>
-          <p>让模型不只生成答案，也能理解上下文、调用工具、承担任务，并在人的判断下完成闭环。</p>
-        </div>
-        <div class="rq-agent-orchestrator" aria-hidden="true">
-          <div class="rq-agent-orbit">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-          <div class="rq-agent-core">AGENT<br>CORE</div>
-          <div class="rq-agent-flow">
-            <i></i><i></i><i></i><i></i><i></i>
-          </div>
-          <div class="rq-agent-node rq-agent-node-ctx"><b>01</b><span>CTX</span></div>
-          <div class="rq-agent-node rq-agent-node-llm"><b>02</b><span>LLM</span></div>
-          <div class="rq-agent-node rq-agent-node-tool"><b>03</b><span>TOOL</span></div>
-          <div class="rq-agent-node rq-agent-node-mem"><b>04</b><span>MEM</span></div>
-          <div class="rq-agent-node rq-agent-node-hitl"><b>05</b><span>HITL</span></div>
-          <div class="rq-agent-terminal">
-            <b>RUN / PRODUCT LOOP</b>
-            <span>context.pack()</span>
-            <span>model.plan()</span>
-            <span>tool.call()</span>
-            <span>memory.write()</span>
-            <span>human.approve()</span>
-          </div>
-        </div>
-      </article>
+      <article id="orbit-mission" class="rq-study rq-orbit-story rq-orbit-mission" data-orbit-section="mission" data-study-name="PostureFit" data-step="0" aria-labelledby="orbit-mission-title">
+    <div class="rq-study-art">
+      <img class="rq-lunar-art" src="/images/runnerquan-moon-detail.webp" alt="" width="260" height="260" loading="lazy" decoding="async">
+      <svg class="rq-pose" viewBox="0 0 520 420" role="img"
+    aria-label="Front and side views showing uneven shoulders and a forward head position"
+    fill="none" color="var(--rq-accent)"
+    stroke="currentColor" stroke-linejoin="round" text-anchor="middle" font-family="var(--rq-mono)">
+    <defs>
+      <pattern id="pose-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+        <path d="M22 0H0V22" opacity=".15"/>
+        <circle r="1.4" fill="currentColor" stroke="none" opacity=".38"/>
+      </pattern>
+      <linearGradient id="pose-volume" x2="1" y2=".25">
+        <stop stop-color="currentColor" stop-opacity=".5"/>
+        <stop offset=".42" stop-color="currentColor" stop-opacity=".12"/>
+        <stop offset="1" stop-color="currentColor" stop-opacity=".33"/>
+      </linearGradient>
+      <g id="pose-frame">
+        <path d="M-110 34h220v330h-220z" fill="var(--rq-paper)" fill-opacity=".74" stroke-opacity=".2"/>
+        <path d="M-110 34h220v330h-220z" fill="url(#pose-grid)" stroke="none"/>
+        <path d="M0 34v330M-94 347H94" opacity=".55" stroke-dasharray="3 5"/>
+        <path d="M-110 198h12m196 0h12M-88 34h-22v22m220 0V34H88M-88 364h-22v-22m220 0v22H88" stroke-width="2"/>
+      </g>
+    </defs>
+    <g transform="translate(135 0)" data-view="front">
+    <use href="#pose-frame"/>
+    <text y="25" fill="currentColor" stroke="none" letter-spacing="3" font-size="17">FRONT</text>
+    <g fill="url(#pose-volume)" stroke="var(--rq-text-2)" stroke-width="1.25">
+  <path d="M-10 76v11l-23 7q-9 3-10 18l-5 41-5 45-3 9 2 13 5 2 3-11 3 3 1-8-3-8 9-41 7-29
+    5 37-5 32 3 49 2 18-3 31 4 36-8 8-1 7h24l-1-14 4-42-2-28 6-47h2l6 47-2 28 4 42-1 14h24l-1-7-8-8 4-36
+    -3-31 2-18 3-49-5-32 5-32 7 28 9 42-3 8 1 8 3-3 3 11 5-2 2-13-3-9-5-45-5-41q-1-15-10-18L10 88V77Z"/>
+  <path d="M-16 61q0-18 16-18t16 18v5q5-2-1 9l-2 1Q7 87 0 87t-13-11l-2-1q-6-11-1-9Z"/>
+  <path d="M-16 66l4-11q13 5 22 0l6 11Q19 43 0 43t-16 23" fill="var(--rq-soft)"/>
+  <path d="M-17 90q17 18 34 2m-59 32 14 3m70 5-14 2m-51 41q23 5 46 0m-51 45 24 3m8 0 24-3M-22 331h14m16 0h14" fill="none"/>
+  <path d="M-29 127l12 14-6 23 21 12h-21ZM-26 222l11 35-9 9ZM7 265l11 32-8 34ZM16 104l11 29-22-12Z" fill="currentColor" fill-opacity=".19" stroke="none"/></g>
+    <g data-phase="1" stroke-width="1.8">
+      <path d="M-48 196-41 154-32 103 32 110 41 160 48 201M-32 103-16 189H16L32 110M-16 189-16 265-16 331M16 189 16 265 16 331"/>
+      <g fill="var(--rq-bg)"><circle cx="-48" cy="196" r="3.8"/><circle cx="-41" cy="154" r="3.8"/><circle cx="41" cy="160" r="3.8"/><circle cx="48" cy="201" r="3.8"/><circle cx="-16" cy="189" r="3.8"/><circle cx="16" cy="189" r="3.8"/><circle cx="-16" cy="265" r="3.8"/><circle cx="16" cy="265" r="3.8"/><circle cx="-16" cy="331" r="3.8"/><circle cx="16" cy="331" r="3.8"/></g>
+      <path d="M-94 103H94" stroke-dasharray="4 4" stroke="var(--rq-text)"/>
+      <path d="M-32 103 88 116M78 103v12" stroke-width="2.5"/>
+      <g fill="currentColor"><circle cx="-32" cy="103" r="5"/><circle cx="32" cy="110" r="5"/></g>
+      <path d="M-32 103 32 110" stroke="var(--rq-bg)" stroke-width="1" class="rq-transit" stroke-dasharray="4 5"/>
+    </g>
+  </g>
+    <g transform="translate(385 0)" data-view="side">
+    <use href="#pose-frame"/>
+    <text y="25" fill="currentColor" stroke="none" letter-spacing="3" font-size="17">SIDE</text>
+    <g fill="url(#pose-volume)" stroke="var(--rq-text-2)" stroke-width="1.25">
+  <path d="M-16 192l5 63q-4 27 1 47l6 30-2 14h42q0-7-7-8l-17-8 6-61-2-12 5-63Z" fill="var(--rq-soft)" opacity=".85"/>
+  <path d="M8 75Q-11 86-17 101q-8 19 0 47l1 23q-16 23-6 47l14 49q-9 19-3 39l5 26-3 10v7h42q1-7-8-8l-15-9 5-54 3-13-1-57
+    -2-36 1-22q7-23 5-31l-7-18q-2-8 7-14l10 1 3-10 4-1-4-9v-8Q34 44 18 44 0 44 0 60q0 9 8 15Z"/>
+  <path d="M7 76Q0 69 0 59q1-17 20-15 14 1 14 15l-9-1-4 9-5 2-2 6Z" fill="var(--rq-soft)"/>
+  <path d="M-7 88l20 9m-29 77 31 3m-36 42 37 3m-22 110h15" fill="none"/>
+  <path d="M12 104q-11-15-21 0l-5 48q-4 14 5 49l-1 11 5 13 5-1 1-7 4 1-2-10-4-8 4-41 9-41Z"/>
+  <path d="M-11 126l21 2" fill="none"/>
+  <path d="M-14 156l11 13-6 25ZM-20 222l24 35-12 11ZM-8 271l8 30-6 29Z" fill="currentColor" fill-opacity=".19" stroke="none"/></g>
+    <g data-phase="2" stroke-width="1.8">
+      <path d="M0 107-6 156-5 199M0 107-4 189 6 266 2 331"/>
+      <g fill="var(--rq-bg)"><circle cx="-6" cy="156" r="3.8"/><circle cx="-5" cy="199" r="3.8"/><circle cx="-4" cy="189" r="3.8"/><circle cx="6" cy="266" r="3.8"/><circle cx="2" cy="331" r="3.8"/></g>
+      <path d="M0 51V107H86M18 67v40" stroke-dasharray="4 4" stroke="var(--rq-text)"/>
+      <path d="M18 67 0 107M11 83A26 26 0 0 1 26 107" stroke-width="2.5"/>
+      <g fill="currentColor"><circle cx="18" cy="67" r="5"/><circle cy="107" r="5"/></g>
+      <path d="M18 67 0 107" stroke="var(--rq-bg)" stroke-width="1" class="rq-transit" stroke-dasharray="4 5"/>
+    </g>
+  </g>
+    <g data-phase="0" transform="translate(0 188) scale(1 2.1)">
+      <g class="rq-sweep">
+        <path d="M26 0h218m32 0h218" stroke-width="6" opacity=".12"/>
+        <path d="M26 0h218m32 0h218"/>
+      </g>
+    </g>
+    <g data-phase="3" stroke-width="2">
+      <path d="M32 393h45m366 0h45" stroke-dasharray="5 4" class="rq-transit"/>
+      <circle cx="32" cy="393" r="4"/><circle cx="488" cy="393" r="4"/>
+    </g>
+    <g stroke="none" fill="var(--rq-text)" font-size="19">
+      <text x="260" y="400" data-phase="0">Still photos · Two views</text><text x="260" y="400" data-phase="1">Front · Shoulder alignment</text><text x="260" y="400" data-phase="2">Side · Ear and shoulder</text><text x="260" y="400" data-phase="3">Uneven shoulders / forward head</text>
+    </g>
+  </svg>
+    </div>
+    <div class="rq-orbit-story-copy">
+      <span class="rq-orbit-eyebrow">INSIDE / 01 &nbsp; AI / VISION</span>
+      <h2 id="orbit-mission-title">PostureFit</h2>
+      <p>Can you spot uneven shoulders in a photo?</p>
+      <div class="rq-steps" role="group" aria-label="PostureFit walkthrough steps">
+        <button type="button" aria-pressed="true" aria-controls="orbit-mission-note"><small>01</small>Photo</button><button type="button" aria-pressed="false" aria-controls="orbit-mission-note"><small>02</small>Front</button><button type="button" aria-pressed="false" aria-controls="orbit-mission-note"><small>03</small>Side</button><button type="button" aria-pressed="false" aria-controls="orbit-mission-note"><small>04</small>Report</button>
+      </div>
+      <div id="orbit-mission-note" class="rq-note" aria-live="polite" aria-atomic="true">
+        <span>Stand naturally for a full-body photo or upload one you already have. You can use a front view, a side view or both.</span><span hidden>BlazePose marks both shoulders. Follow the line between them and compare it with the horizontal guide. Which end dips?</span><span hidden>How far forward is the ear? PostureFit checks that distance and the angle of the line from shoulder to ear.</span><span hidden>The report pairs a posture score with the marked photos. Tell the Coze coach your goals and physical condition for exercise tips.</span>
+      </div>
+      <div class="rq-deck-links"><a href="/projects/#posturefit">Case study ↗</a><a target="_blank" rel="noopener" href="https://posturefitness.netlify.app/">Live Demo ↗</a></div>
+    </div>
+  </article>
+<article id="rq-orbit-panel-4" class="rq-study rq-orbit-story" data-orbit-section="system" data-study-name="Quan-RPC" data-step="0" aria-labelledby="rq-orbit-panel-4-title">
+    <div class="rq-study-art">
+      
+      <svg class="rq-rpc" viewBox="0 0 520 420" role="img"
+  aria-label="The provider registers its address. The consumer looks up the address and calls the provider directly over TCP."
+  font-family="var(--rq-mono)" font-size="18" letter-spacing="2" text-anchor="middle"
+  stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <radialGradient id="rpc-aura">
+      <stop stop-color="var(--rq-accent)" stop-opacity=".65"/>
+      <stop offset="1" stop-color="var(--rq-accent)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rpc-face" x2="1" y2=".4">
+      <stop stop-color="var(--rq-text-2)" stop-opacity=".12"/>
+      <stop offset=".5" stop-color="var(--rq-text-2)" stop-opacity=".3"/>
+      <stop offset=".5" stop-color="var(--rq-accent)" stop-opacity=".12"/>
+      <stop offset="1" stop-color="var(--rq-accent)" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="rpc-lid" x2="1" y2="1">
+      <stop stop-color="var(--rq-text)" stop-opacity=".45"/>
+      <stop offset="1" stop-color="var(--rq-accent)" stop-opacity=".05"/>
+    </linearGradient>
+    <pattern id="rpc-grid" width="40" height="20" patternUnits="userSpaceOnUse" y="4">
+      <path d="M0 0 40 20M0 20 40 0" stroke="var(--rq-text-2)" stroke-width=".7" opacity=".2"/>
+    </pattern>
+    <g id="rpc-blade" stroke="var(--rq-text-2)" stroke-width=".8">
+      <path d="M-46 0 0-23 46 0V12L0 35 -46 12Z" fill="var(--rq-paper)"/>
+      <path d="M-46 0 0 23 46 0V12L0 35 -46 12Z" fill="url(#rpc-face)" stroke-opacity=".5"/>
+      <path d="M-46 0 0-23 46 0 0 23Z" fill="url(#rpc-lid)"/>
+      <path d="M-40 9 -18 20M10 24 33 12.5" stroke="var(--rq-bg)" stroke-width="4"/>
+      <path d="M-40 9 -18 20" stroke-dasharray="1 3" stroke-opacity=".7"/>
+      <path d="M10 24 27 15.5M35 11.5 38 10" stroke="var(--rq-accent)" stroke-width="2"/>
+      <circle cx="-9" cy="24.5" r="2" fill="var(--rq-text)" stroke="none"/>
+    </g>
+    <g id="rpc-rack">
+      <ellipse rx="92" ry="49" fill="url(#rpc-aura)" opacity=".52"/>
+      <path d="M-64 0 0-32 64 0V6L0 38 -64 6Z" fill="var(--rq-bg)" stroke="var(--rq-text-2)" stroke-opacity=".55"/>
+      <path d="M-64 0 0-32 64 0 0 32Z" fill="url(#rpc-face)" stroke="var(--rq-accent)"/>
+      <path d="M-52 10 -21 25.5M21 25.5 52 10" stroke="var(--rq-accent)" stroke-dasharray="1 4"/>
+      <use href="#rpc-blade" y="-13"/>
+      <use href="#rpc-blade" y="-30"/>
+      <use href="#rpc-blade" y="-47"/>
+    </g>
+  </defs>
+  <path d="M10 209 260 84 510 209V279L260 404 10 279Z" fill="url(#rpc-grid)"/>
+  <g stroke="var(--rq-accent)" fill="none">
+    <path d="M10 209 260 84 510 209M10 279 260 404 510 279" opacity=".38"/>
+    <ellipse cx="260" cy="226" rx="244" ry="128" stroke-dasharray="2 7" opacity=".32"/>
+    <path d="M100 274 196 226 144 200 260 142 376 200 324 226 420 274 260 354Z" opacity=".46"/>
+  </g>
+  <g data-phase="1">
+    <g stroke="var(--rq-accent)" fill="none">
+      <path d="M132 258 196 226 144 200 228 158" stroke-width="11" opacity=".07"/>
+      <path d="M132 258 196 226 144 200 228 158" stroke-width="4" opacity=".22"/>
+      <path class="rq-transit" d="M132 258 196 226 144 200 228 158" stroke-width="2.5" stroke-dasharray="6 12"/>
+    </g>
+    <g transform="translate(183 180.5) rotate(-26.565)">
+      <circle r="20" fill="url(#rpc-aura)"/>
+      <path d="M-7-5 7 0 -7 5 -4 0Z" fill="var(--rq-accent)" stroke="var(--rq-bg)"/>
+    </g>
+  </g>
+  <g data-phase="2">
+    <g stroke="var(--rq-accent)" fill="none">
+      <path d="M388 258 324 226 376 200 292 158" stroke-width="11" opacity=".07"/>
+      <path d="M388 258 324 226 376 200 292 158" stroke-width="4" opacity=".22"/>
+      <path class="rq-transit" d="M388 258 324 226 376 200 292 158" stroke-width="2.5" stroke-dasharray="6 12"/>
+    </g>
+    <g transform="translate(337 180.5) rotate(-153.435)">
+      <circle r="20" fill="url(#rpc-aura)"/>
+      <path d="M-7-5 7 0 -7 5 -4 0Z" fill="var(--rq-accent)" stroke="var(--rq-bg)"/>
+    </g>
+  </g>
+  <g data-phase="3">
+    <g stroke="var(--rq-accent)" fill="none">
+      <path d="M388 290 260 354 132 290" stroke-width="11" opacity=".07"/>
+      <path d="M388 290 260 354 132 290" stroke-width="4" opacity=".22"/>
+      <path class="rq-transit" d="M388 290 260 354 132 290" stroke-width="2.5" stroke-dasharray="6 12"/>
+    </g>
+    <g transform="translate(202 325) rotate(-153.435)">
+      <circle r="20" fill="url(#rpc-aura)"/>
+      <path d="M-7-5 7 0 -7 5 -4 0Z" fill="var(--rq-accent)" stroke="var(--rq-bg)"/>
+    </g>
+  </g>
+  <g transform="translate(260 142)">
+    <use href="#rpc-rack"/>
+    <g transform="translate(0 -47) scale(1 .5) rotate(45)" stroke="var(--rq-accent)" stroke-width="3" fill="none">
+      <rect x="-20" y="-20" width="40" height="40" rx="4" fill="var(--rq-paper)" stroke-width="1.4"/>
+      <path d="M-10-9H10M-10 0H10M-10 9H10"/>
+    </g>
+    <text y="-96" fill="var(--rq-text)">REGISTRY</text>
+  </g>
+  <g transform="translate(100 274)">
+    <use href="#rpc-rack"/>
+    <g transform="translate(0 -47) scale(1 .5) rotate(45)" stroke="var(--rq-accent)" stroke-width="3" fill="none">
+      <rect x="-20" y="-20" width="40" height="40" rx="4" fill="var(--rq-paper)" stroke-width="1.4"/>
+      <path d="M0-11V0M-7-7A10 10 0 1 0 7-7"/>
+    </g>
+    <text y="76" fill="var(--rq-text)">PROVIDER</text>
+  </g>
+  <g transform="translate(420 274)">
+    <use href="#rpc-rack"/>
+    <g transform="translate(0 -47) scale(1 .5) rotate(45)" stroke="var(--rq-accent)" stroke-width="3" fill="none">
+      <rect x="-20" y="-20" width="40" height="40" rx="4" fill="var(--rq-paper)" stroke-width="1.4"/>
+      <path d="M-11-7 -4 0 -11 7M1 7H11"/>
+    </g>
+    <text y="76" fill="var(--rq-text)">CONSUMER</text>
+  </g>
+  <g data-phase="0" stroke="var(--rq-accent)" fill="none">
+    <path d="M26 274 100 311 174 274" stroke-width="6" opacity=".18"/>
+    <path class="rq-transit" d="M26 274 100 311 174 274" stroke-width="2" stroke-dasharray="12 6"/>
+    <circle cx="100" cy="227" r="38" fill="url(#rpc-aura)" stroke="none"/>
+    <path d="M100 227V183M89 212V194M111 212V194" stroke-width="1.5"/>
+    <circle cx="100" cy="183" r="3" fill="var(--rq-text)"/>
+  </g>
+  <g font-size="16" letter-spacing="1.5" fill="var(--rq-text-2)">
+    <text x="100" y="159">REGISTER</text>
+    <text x="420" y="159">DISCOVER</text>
+    <text x="260" y="324">TCP</text>
+  </g>
+</svg>
+    </div>
+    <div class="rq-orbit-story-copy">
+      <span class="rq-orbit-eyebrow">INSIDE / 03 &nbsp; SYSTEM / PROTOCOL</span>
+      <h2 id="rq-orbit-panel-4-title">Quan-RPC</h2>
+      <p>How does a Java call reach another machine?</p>
+      <div class="rq-steps" role="group" aria-label="Quan-RPC walkthrough steps">
+        <button type="button" aria-pressed="true" aria-controls="rq-orbit-panel-4-note"><small>01</small>Start</button><button type="button" aria-pressed="false" aria-controls="rq-orbit-panel-4-note"><small>02</small>Register</button><button type="button" aria-pressed="false" aria-controls="rq-orbit-panel-4-note"><small>03</small>Discover</button><button type="button" aria-pressed="false" aria-controls="rq-orbit-panel-4-note"><small>04</small>Call</button>
+      </div>
+      <div id="rq-orbit-panel-4-note" class="rq-note" aria-live="polite" aria-atomic="true">
+        <span>The server makes its methods available and listens on a port. The client doesn’t yet know which machine to contact.</span><span hidden>The server registers its service name and address. Heartbeat checks tell the registry whether the service is still online.</span><span hidden>The client asks the registry for the service by name and gets the server’s address.</span><span hidden>The client packs the method name and arguments into a message and sends it straight to the server over TCP, bypassing the registry.</span>
+      </div>
+      <div class="rq-deck-links"><a href="/projects/#quan-rpc">Case study ↗</a><a target="_blank" rel="noopener" href="https://github.com/RunnerQuan/Quan-RPC-Framework">GitHub ↗</a></div>
+    </div>
+  </article>
+<article id="rq-orbit-panel-5" class="rq-study rq-orbit-story" data-orbit-section="agent" data-study-name="BiasBreaker Career" data-step="0" aria-labelledby="rq-orbit-panel-5-title">
+    <div class="rq-study-art">
+      
+      <svg class="rq-resume" viewBox="0 0 520 420" role="img" fill="none"
+    aria-label="The résumé mentions surveys and interviews. The role calls for user research. The suggested rewrite leaves the topic for the applicant to confirm."
+    color="var(--rq-accent)" stroke="currentColor" font-family="var(--rq-mono)">
+    <defs>
+      <radialGradient id="match-aura">
+        <stop stop-color="currentColor" stop-opacity=".32"/>
+        <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="match-field"><rect width="520" height="257"/></clipPath>
+      <g id="match-paper">
+        <rect width="141" height="192" rx="4" fill="var(--rq-paper)" stroke-opacity=".64"/>
+        <path d="M16 47h106M16 154h76m-76 11h96m-96 11h54" stroke-width="3" opacity=".34"/>
+        <path d="M15 67h70m-70 11h106m-106 11h89" stroke-width="4" opacity=".46"/>
+        <path d="M111 16h14v14" stroke-width="2"/>
+        <rect x="12" y="104" width="117" height="32" fill="currentColor" opacity=".13"/>
+      </g>
+    </defs>
+    <g clip-path="url(#match-field)">
+      <circle cx="260" cy="170" r="160" fill="url(#match-aura)" stroke-dasharray="1 7"/>
+      <circle cx="260" cy="170" r="116" stroke-opacity=".25"/>
+      <path d="M260 10v38m-7-31h14M10 168h500" opacity=".4"/>
+    </g>
+    <g data-phase="1"><path d="M154 122 C226 122,228 226,260 168 S296 112,366 123" opacity=".88" class="rq-transit" stroke-dasharray="12 6"/><path d="M154 130 C226 130,228 213,260 168 S296 123,366 131" opacity=".3" /><path d="M154 138 C226 138,228 200,260 168 S296 134,366 139" opacity=".3" /><path d="M154 146 C226 146,228 187,260 168 S296 145,366 147" opacity=".3" /><path d="M154 154 C226 154,228 174,260 168 S296 156,366 155" opacity=".88" class="rq-transit" stroke-dasharray="12 6"/><path d="M154 162 C226 162,228 161,260 168 S296 167,366 163" opacity=".3" /><path d="M154 170 C226 170,228 148,260 168 S296 178,366 171" opacity=".3" /><path d="M154 178 C226 178,228 135,260 168 S296 189,366 179" opacity=".3" /><path d="M154 186 C226 186,228 122,260 168 S296 200,366 187" opacity=".88" class="rq-transit" stroke-dasharray="12 6"/><path d="M154 194 C226 194,228 109,260 168 S296 211,366 195" opacity=".3" /><path d="M154 202 C226 202,228 96,260 168 S296 222,366 203" opacity=".3" /><path d="M154 210 C226 210,228 83,260 168 S296 233,366 211" opacity=".3" /><path d="M154 218 C226 218,228 70,260 168 S296 244,366 219" opacity=".88" class="rq-transit" stroke-dasharray="12 6"/></g>
+    <use href="#match-paper" x="17" y="64"/><use href="#match-paper" x="362" y="64"/>
+    <g data-phase="0" stroke-width="2">
+      <path d="M10 82V57h25m-25 181v25h25M510 82V57h-25m25 181v25h-25"/>
+      <path d="M23 160h129m216 0h129" class="rq-sweep"/>
+    </g>
+    <g fill="var(--rq-text)" stroke="none" font-size="17">
+      <text x="33" y="96" letter-spacing="2">RÉSUMÉ</text>
+      <text x="378" y="96" letter-spacing="2">JOB</text>
+      <g text-anchor="middle" font-size="16">
+        <text x="87" y="180">Surveys and <tspan x="87" y="197">interviews</tspan></text>
+        <text x="432" y="189">User research</text>
+      </g>
+    </g>
+    <g data-phase="2">
+      <circle cx="260" cy="168" r="64" fill="var(--rq-paper)" stroke-dasharray="3 6"/>
+      <path d="M260 106v124m-62-62h124M260 115l53 53-53 53-53-53Z" stroke-opacity=".56"/>
+      <path d="M260 131l45 37-45 43-32-43Z" stroke-width="2" fill="currentColor" fill-opacity=".22"/>
+    </g>
+    <g fill="var(--rq-text)" stroke="var(--rq-paper)" stroke-width="3" paint-order="stroke" font-size="17" text-anchor="middle">
+      <text x="260" y="92">Keywords</text>
+      <text x="260" y="250">Evidence</text>
+      <text x="180" y="174" transform="rotate(-90 180 168)">Structure</text>
+      <text x="340" y="174">ATS</text>
+    </g>
+    <g data-phase="3">
+      <path d="M260 324v13m-8-8 8 8 8-8M36 349v55h28m420-55v55h-28" stroke-width="2"/>
+    </g>
+    <g fill="currentColor" stroke="none" text-anchor="middle">
+      <text x="260" y="273" font-size="16" letter-spacing="2">ORIGINAL</text>
+      <text x="260" y="295" font-size="19" fill="var(--rq-text)">Conducted surveys and interviews <tspan x="260" y="317">for a social study.</tspan></text>
+      <text x="260" y="356" font-size="16" letter-spacing="2">SUGGESTED REWRITE</text>
+      <text x="260" y="378" font-size="19" fill="var(--rq-text)">Conducted surveys and interviews <tspan x="260" y="400">on <tspan fill="currentColor">[topic to confirm]</tspan>.</tspan></text>
+    </g>
+  </svg>
+    </div>
+    <div class="rq-orbit-story-copy">
+      <span class="rq-orbit-eyebrow">INSIDE / 02 &nbsp; AI / CAREER</span>
+      <h2 id="rq-orbit-panel-5-title">BiasBreaker Career</h2>
+      <p>What’s missing from this résumé line?</p>
+      <div class="rq-steps" role="group" aria-label="BiasBreaker Career walkthrough steps">
+        <button type="button" aria-pressed="true" aria-controls="rq-orbit-panel-5-note"><small>01</small>Input</button><button type="button" aria-pressed="false" aria-controls="rq-orbit-panel-5-note"><small>02</small>Evidence</button><button type="button" aria-pressed="false" aria-controls="rq-orbit-panel-5-note"><small>03</small>Risks</button><button type="button" aria-pressed="false" aria-controls="rq-orbit-panel-5-note"><small>04</small>Rewrite</button>
+      </div>
+      <div id="rq-orbit-panel-5-note" class="rq-note" aria-live="polite" aria-atomic="true">
+        <span>The job calls for user research. Your résumé says, “Conducted surveys and interviews for a social study.”</span><span hidden>Semantic matching helps find this line. It tells a recruiter how you gathered information but leaves out the topic.</span><span hidden>Rules score keywords, structure, evidence and ATS readability. The model can adjust each score within limits, based on the text.</span><span hidden>Try “Conducted surveys and interviews on [topic to confirm].” Fill in the real topic. The report explains the edit and offers interview tips.</span>
+      </div>
+      <div class="rq-deck-links"><a href="/projects/#biasbreaker-career">Case study ↗</a><a target="_blank" rel="noopener" href="https://github.com/RunnerQuan/BiasBreaker-Career">GitHub ↗</a></div>
+    </div>
+  </article>
 
       <section class="rq-section" id="blog" data-orbit-section="blog">
         <div class="rq-section-head">
-          <h2><span>02 /</span> Field notes</h2>
-          <a href="/archives/">View All -></a>
+          <h2>Field notes</h2>
+          <a href="/archives/">All posts ↗</a>
         </div>
         <div class="rq-blog-list">
           
     <a class="rq-blog-row" href="/2025/03/21/how-to-highlight-in-markdown/">
       <span>2025-03-21</span>
-      <strong>如何使用 Markdown 进行荧光高亮</strong>
-      <em>在使用 Markdown 做笔记时，为了能让重点突出，我经常会使用本地的 Typora 编辑器支持双等号的高亮逻辑：==想要高亮的文本==。但是 Markdown 的基本语法不支持文字</em>
-      <i aria-hidden="true">-></i>
+      <strong>How to Highlight Text in Markdown</strong>
+      <em>My highlights looked fine in Typora. On the blog, I got two pairs of equals signs. I tried two ways to fix it.</em>
+      <i aria-hidden="true">↗</i>
     </a>
     <a class="rq-blog-row" href="/2025/03/08/build-a-blog-from-scratch/">
       <span>2025-03-08</span>
-      <strong>从零开始搭建一个博客</strong>
-      <em>从零开始搭建一个博客 前言 作为一个计算机专业的学生，每当我遇到一些问题时，在 Google 等搜索引擎上寻找解答，往往别人的技术博客都能解开我的疑惑，让我豁然开朗。当我看到别人精美、</em>
-      <i aria-hidden="true">-></i>
+      <strong>Building a Blog from Scratch</strong>
+      <em>I’d been meaning to start a blog for ages. What finally got me to do it was a deadline for my cloud computing class.</em>
+      <i aria-hidden="true">↗</i>
     </a>
     <a class="rq-blog-row" href="/2025/03/07/welcome-to-my-blog/">
       <span>2025-03-07</span>
       <strong>Welcome to my blog</strong>
-      <em>Welcome to my blog! 欢迎来到我的博客！ 我是RunnerQuan，来自中山大学软件工程学院（SYSU-SSE），目前是一名大三的学生，这是我的第一篇博文。 我喜欢跑</em>
-      <i aria-hidden="true">-></i>
+      <em>My first post, written in my third year at Sun Yat-sen University. A quick hello from the person behind RunnerQuan.</em>
+      <i aria-hidden="true">↗</i>
     </a>
         </div>
       </section>
@@ -221,8 +540,8 @@
       <section class="rq-about-strip rq-orbit-about" id="about" data-orbit-section="about">
         <div class="rq-orbit-about-moon" aria-hidden="true"><img class="rq-lunar-art" src="/images/runnerquan-moon-detail.webp" alt="" width="260" height="260" loading="lazy" decoding="async"><div class="rq-day-lunar" data-rq-field="moon"></div></div>
         <div class="rq-orbit-about-copy rq-orbit-reveal">
-          <h2>Keep building.<br>Keep exploring.</h2>
-          <p>中山大学本科生，关注 AI 应用、全栈开发、算法系统与产品体验。我把博客当成实验室，也把 GitHub 当成持续公开的作品台。</p>
+          <h2>After<br>class</h2>
+          <p>I run, work out and play badminton. I started this blog for a cloud computing class. The lunar cockpit came later.</p>
           <div class="rq-orbit-about-actions">
             <a href="/about/">About me -></a>
             <a href="mailto:runnerquan@foxmail.com">Contact -></a>
@@ -230,14 +549,14 @@
         </div>
       </section>
 
-      <footer class="rq-orbit-footer" data-orbit-section="footer">
+      <footer id="rq-orbit-panel-8" class="rq-orbit-footer" data-orbit-section="footer">
         <div class="rq-footer-signal" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span><span></span>
           <i></i><i></i><i></i>
         </div>
         <div class="rq-footer-brand">
           <a href="#orbit-home">RunnerQuan</a>
-          <p>Code the unknown. Build the future.</p>
+          <p>Tried one of my projects? Let me know how it went.</p>
         </div>
         <div class="rq-footer-links" aria-label="Footer links">
           <a href="https://github.com/RunnerQuan" target="_blank" rel="noopener">GitHub</a>
@@ -246,39 +565,48 @@
         </div>
         <div class="rq-footer-meta">
           <span>© 2026 RunnerQuan</span>
-          <span>SYS READY / KEEP BUILDING</span>
+          <a href="#orbit-home">Back to top ↑</a>
         </div>
       </footer>
     </main>
   </div>
   <dialog id="rq-flight-deck" class="rq-flight-deck" aria-labelledby="deck-title">
-    <div class="rq-deck-head"><span>RQ / MISSION CONTROL</span><button type="button" data-close-deck aria-label="关闭作品控制台">关闭 ×</button></div>
-    <h2 id="deck-title">选择下一站</h2><p>3 个代表作品，从产品到系统。</p>
-    <div class="rq-deck-switch" role="group" aria-label="选择代表项目"><button type="button" data-deck-select="posturefit" aria-pressed="true"><small>01</small>PostureFit</button><button type="button" data-deck-select="biasbreaker-career" aria-pressed="false"><small>02</small>BiasBreaker Career</button><button type="button" data-deck-select="quan-rpc" aria-pressed="false"><small>03</small>Quan-RPC</button></div>
+    <div class="rq-deck-head"><span>RQ / MISSION CONTROL</span><button type="button" data-close-deck aria-label="Close mission control">Close ×</button></div>
+    <h2 id="deck-title">Choose a project</h2><p>Open a walkthrough to see what happens at each step.</p>
+    <div class="rq-deck-switch" role="group" aria-label="Choose a featured project"><button type="button" data-deck-select="posturefit" aria-pressed="true"><small>01</small><span>PostureFit</span></button><button type="button" data-deck-select="biasbreaker-career" aria-pressed="false"><small>02</small><span>BiasBreaker Career</span></button><button type="button" data-deck-select="quan-rpc" aria-pressed="false"><small>03</small><span>Quan-RPC</span></button></div>
     <section class="rq-deck-panel" data-deck-panel="posturefit" >
-      <figure class="rq-deck-preview"><img src="/images/projects/posturefit.webp" alt="PostureFit AI posture coach landing page" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Hackathon winner · live prototype</figcaption></figure>
+      <figure class="rq-deck-preview"><img src="/images/projects/posturefit.webp" alt="PostureFit home page for checking posture from photos" width="1800" height="991" loading="lazy" decoding="async"><figcaption>Hackathon winner · Live demo</figcaption></figure>
       <div class="rq-deck-copy">
-      <span class="rq-deck-code">AI / VISION</span><h3>把姿态识别变成可用的反馈。</h3><p>从视觉关键点到动作反馈，查看 PostureFit 的产品与实现。</p>
-      <div class="rq-deck-route" aria-label="实现路径"><span>Camera</span><b aria-hidden="true">→</b><span>Keypoints</span><b aria-hidden="true">→</b><span>Coach</span><b aria-hidden="true">→</b><span>Feedback</span></div>
-      <div class="rq-deck-links"><a href="/projects/#posturefit">查看 PostureFit 案例 ↗</a></div>
+      <span class="rq-deck-code">AI / VISION</span><h3>Is one shoulder higher than the other?</h3><p>I drew a level guide across the photo so you can compare both shoulders. Switch to the side view to see how the ear lines up with the shoulder.</p>
+      <div class="rq-deck-route" aria-label="How it works"><span>Photo</span><b aria-hidden="true">→</b><span>Landmarks</span><b aria-hidden="true">→</b><span>Report</span><b aria-hidden="true">→</b><span>Coach</span></div>
+      <div class="rq-deck-links"><a href="#orbit-mission">Walkthrough ↓</a><a href="/projects/#posturefit">PostureFit case study ↗</a></div>
       </div>
     </section><section class="rq-deck-panel" data-deck-panel="biasbreaker-career" hidden>
-      <figure class="rq-deck-preview"><img src="/images/projects/biasbreaker-career.webp" alt="BiasBreaker Career resume analysis product page" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Open-source responsible-AI prototype</figcaption></figure>
+      <figure class="rq-deck-preview"><img src="/images/projects/biasbreaker-career.webp" alt="BiasBreaker Career résumé review page" width="1800" height="991" loading="lazy" decoding="async"><figcaption>Source code · Sample rewrites</figcaption></figure>
       <div class="rq-deck-copy">
-      <span class="rq-deck-code">AI / CAREER</span><h3>让简历中的能力被更准确地看见。</h3><p>从简历分析到职业建议，探索 BiasBreaker Career 如何帮助候选人理解自动筛选。</p>
-      <div class="rq-deck-route" aria-label="实现路径"><span>Resume</span><b aria-hidden="true">→</b><span>Signals</span><b aria-hidden="true">→</b><span>LLM</span><b aria-hidden="true">→</b><span>Plan</span></div>
-      <div class="rq-deck-links"><a href="/projects/#biasbreaker-career">查看 BiasBreaker Career 案例 ↗</a></div>
+      <span class="rq-deck-code">AI / CAREER</span><h3>Will a recruiter spot the connection?</h3><p>A job calls for user research. Your résumé mentions a social study. Compare the two and see which detail only you can fill in.</p>
+      <div class="rq-deck-route" aria-label="How it works"><span>Job + résumé</span><b aria-hidden="true">→</b><span>Evidence</span><b aria-hidden="true">→</b><span>Risks</span><b aria-hidden="true">→</b><span>Rewrites</span></div>
+      <div class="rq-deck-links"><a href="#rq-orbit-panel-5">Walkthrough ↓</a><a href="/projects/#biasbreaker-career">BiasBreaker Career case study ↗</a></div>
       </div>
     </section><section class="rq-deck-panel" data-deck-panel="quan-rpc" hidden>
-      <figure class="rq-deck-preview"><img src="/images/projects/quan-rpc.webp" alt="Quan-RPC framework architecture diagram" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Source code · architecture</figcaption></figure>
+      <figure class="rq-deck-preview"><img src="/images/projects/quan-rpc.webp" alt="Quan-RPC framework architecture diagram" width="1738" height="1185" loading="lazy" decoding="async"><figcaption>Source code · Architecture diagram</figcaption></figure>
       <div class="rq-deck-copy">
-      <span class="rq-deck-code">SYSTEM / PROTOCOL</span><h3>看懂一次远程调用的旅程。</h3><p>服务发现、自定义 TCP 协议与心跳检查，进入 Quan-RPC 工程案例。</p>
-      <div class="rq-deck-route" aria-label="实现路径"><span>Provider</span><b aria-hidden="true">→</b><span>Registry</span><b aria-hidden="true">→</b><span>Consumer</span><b aria-hidden="true">→</b><span>Invoke</span></div>
-      <div class="rq-deck-links"><a href="/projects/#quan-rpc">查看 Quan-RPC 案例 ↗</a></div>
+      <span class="rq-deck-code">SYSTEM / PROTOCOL</span><h3>Does the registry forward the call?</h3><p>The registry gives the client an address. Follow the last arrow to see where the method name and arguments actually go.</p>
+      <div class="rq-deck-route" aria-label="How it works"><span>Provider</span><b aria-hidden="true">→</b><span>Registry</span><b aria-hidden="true">→</b><span>Consumer</span><b aria-hidden="true">→</b><span>Invoke</span></div>
+      <div class="rq-deck-links"><a href="#rq-orbit-panel-4">Walkthrough ↓</a><a href="/projects/#quan-rpc">Quan-RPC case study ↗</a></div>
       </div>
     </section>
-    <span class="rq-deck-hint">ESC 关闭 · TAB 切换控件 · ENTER 确认</span>
+    <span class="rq-deck-hint">← → Switch projects · Esc to close</span>
   </dialog>
-  <script src="/js/runnerquan-site.172d60f9c613.js" defer></script>
+  <dialog id="rq-gallery" aria-labelledby="rq-gallery-title">
+    <div class="rq-gallery-bar">
+      <span id="rq-gallery-title" aria-live="polite"></span>
+      <button type="button" data-move="-1" aria-label="Previous image">←</button>
+      <button type="button" data-move="1" aria-label="Next image">→</button>
+      <button type="button" autofocus aria-label="Close preview">×</button>
+    </div>
+    <a target="_blank" rel="noopener" aria-label="Open original image"></a>
+  </dialog>
+  <script src="/js/runnerquan-site.f439a53fafa3.js" defer></script>
 </body>
 </html>

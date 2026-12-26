@@ -2,7 +2,7 @@
   'use strict';
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let pageHidden = document.hidden;
+  const zh = document.documentElement.lang === 'zh-CN';
 
   function setupSiteIcon() {
     const iconHref = '/images/runnerquan-logo.svg';
@@ -42,7 +42,7 @@
       const button = document.createElement('button');
       button.className = 'rq-menu-button';
       button.type = 'button';
-      button.setAttribute('aria-label', 'Toggle navigation');
+      button.setAttribute('aria-label', zh ? '展开或收起导航' : 'Toggle navigation');
       button.setAttribute('aria-expanded', 'false');
       button.innerHTML = '<span></span><span></span>';
       nav.append(button);
@@ -94,9 +94,10 @@
     document.querySelector('.rq-orbit-progress')?.remove();
     const progress = document.createElement('aside');
     progress.className = 'rq-orbit-progress';
+    progress.setAttribute('aria-label', zh ? '首页章节导航' : 'Homepage sections');
     progress.innerHTML =
-      '<b>ORBIT</b>' +
-      panels.map((panel, index) => `<a href="#${panel.id}" data-panel="${index}" aria-label="Section ${index + 1}"></a>`).join('');
+      `<b>${zh ? '轨道' : 'ORBIT'}</b>` +
+      panels.map((panel, index) => `<a href="#${panel.id}" data-panel="${index}" aria-label="${zh ? '章节' : 'Section'} ${index + 1}"></a>`).join('');
     document.body.append(progress);
 
     // Active dots and panels are updated by the shared scroll controller.
@@ -130,150 +131,34 @@
   }
 
   function setupPointerMotion() {
-    if (reduceMotion || !document.body.classList.contains('rq-home-page')) return;
-
-    const hero = document.querySelector('.rq-hero-stage');
-    hero?.addEventListener('pointermove', (event) => {
-      const rect = hero.getBoundingClientRect();
-      hero.style.setProperty('--rq-hero-x', ((event.clientX - rect.left) / rect.width - 0.5).toFixed(3));
-      hero.style.setProperty('--rq-hero-y', ((event.clientY - rect.top) / rect.height - 0.5).toFixed(3));
-    });
-
-    hero?.addEventListener('pointerleave', () => {
-      hero.style.setProperty('--rq-hero-x', '0');
-      hero.style.setProperty('--rq-hero-y', '0');
-    });
-
-    document.querySelectorAll('.rq-project-card').forEach((card) => {
-      card.addEventListener('pointermove', (event) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--rq-x', ((event.clientX - rect.left) / rect.width - 0.5).toFixed(3));
-        card.style.setProperty('--rq-y', ((event.clientY - rect.top) / rect.height - 0.5).toFixed(3));
-      });
-      card.addEventListener('pointerleave', () => {
-        card.style.removeProperty('--rq-x');
-        card.style.removeProperty('--rq-y');
-      });
-    });
-  }
-
-  function setupWarp() {
-    const warp = document.querySelector('.rq-orbit-warp-stage');
-    if (!warp || reduceMotion) return;
-
-    let ticking = false;
-    const sync = () => {
-      const rect = warp.getBoundingClientRect();
-      const progress = Math.max(0, Math.min(1, 1 - Math.abs(rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight));
-      warp.style.setProperty('--rq-warp', progress.toFixed(3));
-      ticking = false;
-    };
-
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(sync);
-      },
-      { passive: true }
-    );
-
-    sync();
-  }
-
-  function setupStars() {
-    const canvas = document.querySelector('.rq-orbit-canvas');
-    if (!canvas || reduceMotion) return;
-
-    const context = canvas.getContext('2d');
-    let width = 0;
-    let height = 0;
-    let stars = [];
-    let speed = 0.08;
-    let targetSpeed = 0.08;
-    let lastScrollY = window.scrollY;
-    let lastTimestamp = performance.now();
-    let frame = 0;
-
-    function resize() {
-      const density = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = width * density;
-      canvas.height = height * density;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      context.setTransform(density, 0, 0, density, 0, 0);
-
-      const area = width * height;
-      const cap = width < 700 ? 80 : width < 1200 ? 130 : 190;
-      stars = Array.from({ length: Math.min(cap, Math.floor(area / 9200)) }, () => ({
-        x: (Math.random() - 0.5) * width * 2,
-        y: (Math.random() - 0.5) * height * 2,
-        z: Math.random() * 0.94 + 0.06,
-        alpha: Math.random() * 0.65 + 0.2
-      }));
+    const hero = document.querySelector('.rq-hero');
+    const view = hero?.querySelector('.rq-window');
+    if (!view) return;
+    const motion = matchMedia('(min-width:981px) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+    let frame = 0, x, y;
+    function reset() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      view.style.translate = '';
     }
-
-    function draw() {
-      if (pageHidden) {
-        frame = window.requestAnimationFrame(draw);
-        return;
-      }
-
-      context.clearRect(0, 0, width, height);
-      speed += (targetSpeed - speed) * 0.055;
-      targetSpeed += (0.08 - targetSpeed) * 0.02;
-
-      stars.forEach((star) => {
-        star.z -= speed * 0.0015;
-        if (star.z < 0.05) {
-          star.z = 1;
-          star.x = (Math.random() - 0.5) * width * 2;
-          star.y = (Math.random() - 0.5) * height * 2;
-        }
-
-        const perspective = 1 / star.z;
-        const x = width / 2 + star.x * perspective * 0.3;
-        const y = height / 2 + star.y * perspective * 0.3;
-        const size = Math.max(0.8, perspective * 0.34);
-
-        context.globalAlpha = Math.min(0.76, star.alpha * (1.18 - star.z));
-        context.fillStyle = '#fff';
-        context.fillRect(x, y, size, size);
+    // Keep the window and the orbital markers on one composited layer.
+    hero.addEventListener('pointermove', event => {
+      if (!motion.matches || document.hidden || event.pointerType === 'touch') return;
+      x = event.clientX;
+      y = event.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        view.style.translate = `${(0.5 - x / innerWidth) * 18}px ${(0.5 - y / innerHeight) * 14}px`;
       });
-
-      context.globalAlpha = 1;
-      frame = window.requestAnimationFrame(draw);
-    }
-
-    window.addEventListener(
-      'scroll',
-      () => {
-        const now = performance.now();
-        const distance = Math.abs(window.scrollY - lastScrollY);
-        const elapsed = Math.max(16, now - lastTimestamp);
-        targetSpeed = Math.min(1.7, 0.08 + (distance / elapsed) * 3.2);
-        lastScrollY = window.scrollY;
-        lastTimestamp = now;
-      },
-      { passive: true }
-    );
-
-    window.addEventListener('resize', resize, { passive: true });
-    document.addEventListener('visibilitychange', () => {
-      pageHidden = document.hidden;
-    });
-
-    resize();
-    draw();
-
-    window.addEventListener('pagehide', () => window.cancelAnimationFrame(frame), { once: true });
+    }, { passive: true });
+    hero.addEventListener('pointerleave', reset);
+    motion.addEventListener('change', reset);
+    document.addEventListener('visibilitychange', reset);
   }
 
   function setupCoreMap() {
-    const targets = document.querySelectorAll('.rq-agent-orchestrator, .rq-agent-coremap, .rq-footer-signal');
+    const targets = document.querySelectorAll('.rq-footer-signal');
     if (!targets.length) return;
 
     if (reduceMotion || !('IntersectionObserver' in window)) {
@@ -291,36 +176,6 @@
     );
 
     targets.forEach((target) => observer.observe(target));
-  }
-
-  function setupReadingProgress() {
-    if (!document.body.classList.contains('rq-inner-page') || !document.querySelector('.post-content')) return;
-
-    const bar = document.createElement('div');
-    bar.className = 'rq-reading-progress';
-    bar.setAttribute('aria-hidden', 'true');
-    document.body.append(bar);
-
-    let ticking = false;
-    const sync = () => {
-      const doc = document.documentElement;
-      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-      const progress = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
-      bar.style.setProperty('--rq-progress', `${progress.toFixed(2)}%`);
-      ticking = false;
-    };
-
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(sync);
-      },
-      { passive: true }
-    );
-
-    sync();
   }
 
   function setupTypewriters() {
@@ -358,9 +213,6 @@
     setupHomePanels();
     setupReveal();
     setupPointerMotion();
-    setupWarp();
-    // The v9 warp field renders the production starfield. Avoid a second,
-    // invisible full-screen canvas doing the same work.
     setupCoreMap();
     // The shared runtime owns the article progress bar.
     setupTypewriters();

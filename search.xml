@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<search>
+  <entry>
+    <title>Building a Blog from Scratch</title>
+    <url>/2025/03/08/build-a-blog-from-scratch/</url>
+    <content><![CDATA[<h2 id="how-i-got-started"><a class="markdownIt-Anchor" href="#how-i-got-started"></a> How I got started</h2>
+<p>I’d search Google for a programming problem, find the answer on someone’s blog and end up clicking around their homepage. Every so often I’d think, “I should make one of these.” Then I’d close the tab.</p>
+<p>In February 2025, my first cloud computing lab gave me a deadline. We had to build a personal blog and put it on a cloud server.</p>
+<p>I chose <a class="link"   href="https://hexo.io/" >Hexo<i class="fas fa-external-link-alt"></i></a> because it was quick to set up. I liked the simple layout of the <a class="link"   href="https://keep-docs.xpoet.cn/" >Keep<i class="fas fa-external-link-alt"></i></a> theme.</p>
+<h2 id="the-hexo-framework"><a class="markdownIt-Anchor" href="#the-hexo-framework"></a> The Hexo framework</h2>
+<p><a class="link"   href="https://hexo.io/" >Hexo’s official website<i class="fas fa-external-link-alt"></i></a></p>
+<blockquote>
+<p><strong>What is Hexo?</strong></p>
+<ul>
+<li>A fast, simple, and efficient blog framework</li>
+<li><em>Speed</em>
+<ul>
+<li>Powered by Node.js, Hexo can render hundreds of pages in seconds.</li>
+</ul>
+</li>
+<li><em>Markdown support</em>
+<ul>
+<li>Hexo supports all the features of GitHub Flavored Markdown and works with most Octopress plugins.</li>
+</ul>
+</li>
+<li><em>One-command deployment</em>
+<ul>
+<li>A single command publishes your site to GitHub Pages, Heroku, or another hosting platform.</li>
+</ul>
+</li>
+<li><em>Plugins</em>
+<ul>
+<li>Hexo’s API supports several template engines, including EJS, Pug, and Nunjucks. You can also integrate existing npm packages such as Babel, PostCSS, Less, and Sass.</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+<h3 id="installation"><a class="markdownIt-Anchor" href="#installation"></a> Installation</h3>
+<p>I started by running the default Hexo site locally.</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install hexo-cli <span class="attr">-g</span></span><br><span class="line">hexo init blog</span><br><span class="line"><span class="built_in">cd</span> blog</span><br><span class="line">npm install</span><br><span class="line">hexo server</span><br></pre></td></tr></table></figure>
+<h2 id="getting-started-with-the-keep-theme"><a class="markdownIt-Anchor" href="#getting-started-with-the-keep-theme"></a> Getting started with the Keep theme</h2>
+<p>I downloaded the <a class="link"   href="https://keep-docs.xpoet.cn/basis/get-start/starter-template.html" >starter template<i class="fas fa-external-link-alt"></i></a> from the <a class="link"   href="https://keep-docs.xpoet.cn/" >Keep guide<i class="fas fa-external-link-alt"></i></a>. The theme comes with the template, so I could skip the separate install and go straight to configuring the blog.</p>
+<h2 id="automating-hexo-deployments-with-github-actions"><a class="markdownIt-Anchor" href="#automating-hexo-deployments-with-github-actions"></a> Automating Hexo deployments with GitHub Actions</h2>
+<p>I followed <a class="link"   href="https://juejin.cn/post/6943895271751286821" >this GitHub Actions tutorial<i class="fas fa-external-link-alt"></i></a> to automate deployment. Once the first run finished, I could open <a href="/">my homepage</a> and read my first post online.</p>
+<h2 id="deploying-hexo-to-a-cloud-server"><a class="markdownIt-Anchor" href="#deploying-hexo-to-a-cloud-server"></a> Deploying Hexo to a cloud server</h2>
+<p>The lab also required a cloud server. I used <a class="link"   href="https://blog.laoda.de/archives/hexo-building" >this guide to deploying Hexo on an Alibaba Cloud Simple Application Server<i class="fas fa-external-link-alt"></i></a> for that last step.</p>
+<p>That’s how I ended up with a blog of my own.</p>
+]]></content>
+      <categories>
+        <category>Hexo</category>
+      </categories>
+      <tags>
+        <tag>Hexo</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>How to Highlight Text in Markdown</title>
+    <url>/2025/03/21/how-to-highlight-in-markdown/</url>
+    <content><![CDATA[<p>In Typora, I put <code>==</code> on either side of a phrase to highlight it. When I published the same notes here, all I saw was <code>==text to highlight==</code>.</p>
+<p>The double equals signs are an extension to Markdown. I wanted my old notes to work without editing each one, so I changed the renderer. For a single highlight, a little HTML works too.</p>
+<h1 id="switch-renderers-to-enable-double-equals-signs-in-hexo"><a class="markdownIt-Anchor" href="#switch-renderers-to-enable-double-equals-signs-in-hexo"></a> Switch renderers to enable double equals signs in Hexo</h1>
+<ol>
+<li>
+<p>Replace the default renderer with <code>hexo-renderer-markdown-it-plus</code> and install <code>markdown-it</code> and <code>markdown-it-mark</code>.</p>
+ <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm uninstall hexo-renderer-marked <span class="attr">--save</span></span><br><span class="line">npm install hexo-renderer-markdown-it-plus <span class="attr">--save</span></span><br><span class="line">npm install markdown-it <span class="attr">--save</span></span><br><span class="line">npm install markdown-it-mark <span class="attr">--save</span></span><br></pre></td></tr></table></figure>
+</li>
+<li>
+<p>Enable the plugins in the blog’s <code>_config.yml</code>.</p>
+ <figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="attr">markdown:</span></span><br><span class="line">  <span class="attr">plugins:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&quot;markdown-it&quot;</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&quot;markdown-it-mark&quot;</span></span><br></pre></td></tr></table></figure>
+</li>
+</ol>
+<h1 id="highlight-text-with-html-without-changing-your-blog-settings"><a class="markdownIt-Anchor" href="#highlight-text-with-html-without-changing-your-blog-settings"></a> Highlight text with HTML without changing your blog settings</h1>
+<ol>
+<li>
+<p>Use   and set the colors with <code>style</code>.</p>
+<p> </p>
+<p>This gives you white text on a green background. <mark style="background-color: green; color: white;">Green highlight</mark></p>
+</li>
+<li>
+<p>Use a   tag.</p>
+<p> </p>
+<p><span style="background-color: #FFFF00">Highlighted text</span></p>
+</li>
+</ol>
+]]></content>
+      <categories>
+        <category>Hexo</category>
+      </categories>
+      <tags>
+        <tag>Hexo</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Welcome to my blog</title>
+    <url>/2025/03/07/welcome-to-my-blog/</url>
+    <content><![CDATA[<div style="text-align: center">
+<p><em><strong>Welcome to my blog!</strong></em></p>
+<p>I’m RunnerQuan. I’m in my third year at Sun Yat-sen University’s School of Software Engineering (<strong>SYSU-SSE</strong>), and this is my first blog post.</p>
+<p>I enjoy running, working out, and playing badminton.</p>
+<p><mark><em>Discipline is freedom!</em></mark></p>
+</div>
+<div style="text-align: center">
+    <img    
+                       lazyload
+                       alt="image"
+                       data-src="https://github.com/RunnerQuan/picx-images-hosting/raw/master/20250308/picx-Z30_2970.2h8geh5wn5.webp"
+                        
+         style="width: 70%;
+                max-width: 800px;
+                display: block;
+                margin: 0 auto;"
+         alt="my_picture"
+                 >
+</div>
+]]></content>
+      <categories>
+        <category>Hexo</category>
+      </categories>
+      <tags>
+        <tag>Hexo</tag>
+        <tag>Introduction</tag>
+      </tags>
+  </entry>
+</search>

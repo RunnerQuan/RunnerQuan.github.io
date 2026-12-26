@@ -1,6 +1,6 @@
 @font-face{font-family:'RQ Icons solid';src:url('/fonts/icons-solid.woff2') format('woff2');font-display:swap}.rq-home-page .fa-solid,.rq-projects-page .fa-solid{font-family:'RQ Icons solid';font-style:normal}
 .fa-terminal::before{content:"\f120"}
-.fa-person-running::before{content:"\f70c"}
+.fa-camera::before{content:"\f030"}
 .fa-code-branch::before{content:"\f126"}
 .fa-network-wired::before{content:"\f6ff"}
 .fa-diagram-project::before{content:"\f542"}

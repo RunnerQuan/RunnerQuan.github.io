@@ -47,10 +47,11 @@
     if (!shouldRunBoot() || document.querySelector('.rq-boot-sequence')) return;
 
     const boot = makeElement('div', 'rq-boot-sequence', { 'aria-hidden': 'true' });
+    const zh = document.documentElement.lang === 'zh-CN';
     boot.innerHTML = `
       <i class="rq-boot-blade"></i><i class="rq-boot-blade"></i>
       <i class="rq-boot-blade"></i><i class="rq-boot-blade"></i>
-      <span class="rq-boot-core"><b>RQ // NAV CORE</b>CALIBRATING TRAJECTORY</span>`;
+      <span class="rq-boot-core"><b>RQ // ${zh ? '导航系统' : 'NAV CORE'}</b>${zh ? '正在校准航线' : 'CALIBRATING TRAJECTORY'}</span>`;
     document.body.append(boot);
 
     requestAnimationFrame(() => requestAnimationFrame(() => boot.classList.add('is-launching')));

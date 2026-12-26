@@ -9,6 +9,8 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const root = document.documentElement;
+  const english = root.lang === 'en';
+  const text = (zh, en) => english ? en : zh;
   const state = { fields: [], frame: 0, observer: null, sections: null, reticle: null, pointer: null };
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
@@ -16,8 +18,8 @@
     const dark = root.dataset.rqTheme === 'dark';
     document.querySelectorAll('.rq-theme-button').forEach(button => {
       button.setAttribute('aria-pressed', String(dark));
-      button.setAttribute('aria-label', dark ? '切换到日间主题' : '切换到夜间主题');
-      button.title = dark ? '日间主题 / Light' : '夜间主题 / Dark';
+      button.title = dark ? text('切换到日间主题', 'Switch to light theme') : text('切换到夜间主题', 'Switch to dark theme');
+      button.setAttribute('aria-label', button.title);
     });
     // Keep's code blocks and tools also use these variables on inner pages.
     root.style.setProperty('--background-color', dark ? '#000000' : '#f5f2eb');
@@ -58,9 +60,62 @@
     }
   }
 
+  // A normal link still works without script. Resolve the visible panel at click
+  // time because wheel and touch scrolling don't update the address bar.
+  function switchLanguage(link) {
+    const current = new URL(document.URL);
+    const next = new URL(link.href);
+    const panel = root.dataset.rqPanel;
+    next.search = current.search;
+    next.searchParams.delete('search');
+    next.searchParams.delete('step');
+    if (panel) {
+      next.hash = ['orbit-home', 'project-overview'].includes(panel) ? '' : panel;
+      const step = document.getElementById(panel)?.dataset.step;
+      if (Number(step) > 0) next.searchParams.set('step', Number(step) + 1);
+    } else {
+      // Headings have different IDs in translation. Match the current section
+      // by its position, ignoring a title repeated at the start of the post.
+      const headings = postHeadings();
+      const index = headings.findLastIndex(h => h.getBoundingClientRect().top <= 140);
+      if (index >= 0) next.searchParams.set('section', index + 1);
+      else if (!headings.length) next.hash = current.hash;
+    }
+    link.href = next.href;
+  }
+
+  function postHeadings() {
+    const title = document.querySelector('.post-title')?.textContent.trim();
+    return [...document.querySelectorAll('.post-content :is(h1,h2,h3,h4,h5,h6)[id]')]
+      .filter(h => h.textContent.trim() !== title);
+  }
+
+  function restorePosition() {
+    const url = new URL(document.URL);
+    const step = Number(url.searchParams.get('step'));
+    const section = Number(url.searchParams.get('section'));
+    if (step && url.hash) {
+      document.getElementById(url.hash.slice(1))?.querySelectorAll('.rq-steps button')[step - 1]?.click();
+      url.searchParams.delete('step');
+    }
+    if (section) {
+      const heading = postHeadings()[section - 1];
+      if (heading) {
+        url.hash = heading.id;
+        heading.scrollIntoView({ behavior: 'instant' });
+      }
+      url.searchParams.delete('section');
+    }
+    if (url.href !== document.URL) window.history.replaceState(window.history.state, '', url);
+  }
+
   function onClick(event) {
     if (!(event.target instanceof Element)) return;
-    const button = event.target.closest('.rq-theme-button, .rq-menu-button, .rq-search-button');
+    const button = event.target.closest('.rq-theme-button, .rq-menu-button, .rq-search-button, .rq-language-button');
+    if (button?.classList.contains('rq-language-button')) {
+      switchLanguage(button);
+      return;
+    }
     if (button?.classList.contains('rq-search-button')) {
       if (!document.querySelector('.search-pop-overlay')) window.location.assign(button.dataset.searchUrl);
       else queueMicrotask(() => document.querySelector('.search-pop-overlay.active .search-input')?.focus());
@@ -126,7 +181,7 @@
 
   function reveal() {
     state.sections?.disconnect();
-    const nodes = document.querySelectorAll('.rq-project-card, .rq-project-showcase, .rq-orbit-story-copy, .rq-blog-row');
+    const nodes = document.querySelectorAll('.rq-project-card, .rq-project-showcase, .rq-blog-row');
     if (reduced.matches || !('IntersectionObserver' in window)) {
       nodes.forEach(node => node.classList.add('is-visible'));
       return;
@@ -159,10 +214,11 @@
   }
 
   function cacheGlyphs(field, width, height) {
-    const step = width < 380 ? 7 : 8;
+    const map = field.type === 'lunar-map';
+    const step = map ? (width < 360 ? 5 : 6) : width < 380 ? 7 : 8;
     const cx = width * .5;
     const cy = height * .5;
-    const radius = Math.min(width * .36, height * .35);
+    const radius = map ? width * .225 : Math.min(width * .36, height * .35);
     const glyphs = ' .:+*#%@';
     field.glyphs = [];
     for (let row = 0; row < height / step; row++) {
@@ -181,7 +237,7 @@
             const z = Math.sqrt(1 - r * r);
             const light = clamp((-dx * .42 - dy * .48 + z * .72), .1, 1);
             const texture = Math.sin(dx * 18 + Math.sin(dy * 11) * 3) * Math.cos(dy * 21 + dx * 9);
-            strength = light * (.5 + texture * .22);
+            strength = light * (map ? .98 + texture * .5 : .5 + texture * .22);
           }
           // Tilted elliptical orbit lines give the field an original orbital silhouette.
           const a = dx * .92 + dy * .4;
@@ -293,12 +349,12 @@
     if (dialog) {
       dialog.setAttribute('role', 'dialog');
       dialog.setAttribute('aria-modal', 'true');
-      dialog.setAttribute('aria-label', '搜索文章');
+      dialog.setAttribute('aria-label', text('搜索文章', 'Search posts'));
       const close = dialog.querySelector('.close-popup-btn');
       close?.setAttribute('role', 'button');
       close?.setAttribute('tabindex', '0');
-      close?.setAttribute('aria-label', '关闭搜索');
-      dialog.querySelector('.search-input')?.setAttribute('aria-label', '搜索关键词');
+      close?.setAttribute('aria-label', text('关闭搜索', 'Close search'));
+      dialog.querySelector('.search-input')?.setAttribute('aria-label', text('搜索关键词', 'Search keywords'));
       const result = dialog.querySelector('#search-result');
       if (result && 'MutationObserver' in window) {
         const describeEmptyResult = () => {
@@ -306,7 +362,9 @@
           if (!empty || empty.querySelector('.rq-search-empty')) return;
           const message = document.createElement('p');
           message.className = 'rq-search-empty';
-          message.textContent = dialog.querySelector('.search-input')?.value.trim() ? '没有找到相关文章，试试更短的关键词。' : '输入关键词，搜索文章标题和内容。';
+          message.textContent = dialog.querySelector('.search-input')?.value.trim()
+            ? text('没有找到相关文章，试试更短的关键词。', 'No matches. Try a shorter keyword.')
+            : text('输入关键词，搜索文章标题和内容。', 'Search post titles and content.');
           empty.setAttribute('role', 'status');
           empty.append(message);
         };
@@ -349,6 +407,7 @@
   else initialize();
   const openRequestedSearch = () => {
     theme();
+    restorePosition();
     if (new URL(document.URL).searchParams.get('search') === '1' && document.querySelector('.search-pop-overlay')) {
       requestAnimationFrame(() => document.querySelector('.rq-search-button')?.click());
     }

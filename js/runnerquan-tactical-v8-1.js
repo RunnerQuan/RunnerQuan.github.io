@@ -4,26 +4,18 @@
   const state = window.__RQ_TACTICAL_V8__ || {
     bound: false,
     frame: 0,
-    pointerFrame: 0,
-    pointerX: -80,
-    pointerY: -80,
     modules: [],
     clockTimer: 0
   };
 
   window.__RQ_TACTICAL_V8__ = state;
 
-  const moduleNames = {
-    home: 'HOME / 00',
-    mission: 'MISSION / 02',
-    lab: 'TRAFFIC LAB / 02',
-    projects: 'PROJECTS / 01',
-    system: 'SYSTEMS / 03',
-    agent: 'AGENT CORE / 04',
-    blog: 'TRANSMISSION / 05',
-    about: 'OPERATOR / 06',
-    footer: 'SIGNAL / 07'
-  };
+  const zh = document.documentElement.lang === 'zh-CN';
+  const moduleNames = zh
+    ? { home: '首页', projects: '项目', blog: '博客', about: '关于我', footer: '联系我' }
+    : { home: 'HOME', projects: 'PROJECTS', blog: 'TRANSMISSION', about: 'OPERATOR', footer: 'SIGNAL' };
+  const ready = zh ? '系统就绪' : 'SYSTEM / READY';
+  const routeNames = { archives: '归档', about: '关于我', projects: '项目', tags: '标签', categories: '分类' };
 
   function makeElement(tag, className, attributes = {}) {
     const element = document.createElement(tag);
@@ -47,33 +39,20 @@
       hud.innerHTML = `
         <div class="rq-hud-status">
           <i></i>
-          <b>SYS</b>
-          <em data-rq-hud-module>ONLINE</em>
+          <b>${zh ? '系统' : 'SYS'}</b>
+          <em data-rq-hud-module>${zh ? '在线' : 'ONLINE'}</em>
         </div>
         <div class="rq-hud-track"></div>
         <div class="rq-hud-data">
-          <span><b>ROUTE</b><em data-rq-hud-route>/</em></span>
-          <span><b>VIEW</b><em data-rq-hud-view>0000×0000</em></span>
+          <span><b>${zh ? '路径' : 'ROUTE'}</b><em data-rq-hud-route>/</em></span>
+          <span><b>${zh ? '视口' : 'VIEW'}</b><em data-rq-hud-view>0000×0000</em></span>
           <span><b>UTC</b><em data-rq-hud-clock>00:00:00</em></span>
-          <span><b>POS</b><em data-rq-hud-scroll>000%</em></span>
+          <span><b>${zh ? '进度' : 'POS'}</b><em data-rq-hud-scroll>000%</em></span>
         </div>`;
       document.body.append(hud);
     }
 
     // The shared runtime owns the immediate pointer reticle.
-  }
-
-  function ensureHeroTelemetry() {
-    const hero = document.querySelector('.rq-hero-stage');
-    if (!hero || hero.querySelector(':scope > .rq-hero-telemetry')) return;
-
-    const telemetry = makeElement('div', 'rq-hero-telemetry', { 'aria-hidden': 'true' });
-    telemetry.innerHTML = `
-      <span><b>Status</b><em>Online</em></span>
-      <span><b>Route</b><em data-rq-hero-route>/</em></span>
-      <span><b>View</b><em data-rq-hero-view>0000×0000</em></span>
-      <span><b>Scroll</b><em data-rq-hero-scroll>000%</em></span>`;
-    hero.append(telemetry);
   }
 
   function addCorners(panel) {
@@ -104,27 +83,25 @@
   function decorateHomepagePanels() {
     document.querySelectorAll('[data-orbit-section]').forEach((panel, index) => {
       const key = panel.dataset.orbitSection || `module-${index}`;
-      const label = moduleNames[key] || `MODULE / ${String(index).padStart(2, '0')}`;
-      decoratePanel(panel, label, {
-        showCode: !panel.classList.contains('rq-section') || key === 'projects' || key === 'blog'
-      });
+      const label = panel.dataset.studyName || moduleNames[key] || key;
+      decoratePanel(panel, `${label} / ${String(index).padStart(2, '0')}`, { showCode: false });
     });
   }
 
   function decorateInnerPages() {
     const innerHero = document.querySelector('.rq-inner-hero');
     if (innerHero) {
-      let label = 'SYSTEM / PAGE';
-      if (document.body.classList.contains('rq-blog-page')) label = 'TRANSMISSION / INDEX';
-      if (document.body.classList.contains('rq-about-page')) label = 'OPERATOR / PROFILE';
+      let label = zh ? '系统 / 页面' : 'SYSTEM / PAGE';
+      if (document.body.classList.contains('rq-blog-page')) label = zh ? '博客 / 索引' : 'TRANSMISSION / INDEX';
+      if (document.body.classList.contains('rq-about-page')) label = zh ? '关于 / 个人简介' : 'OPERATOR / PROFILE';
       decoratePanel(innerHero, label);
     }
 
     const projectsHero = document.querySelector('.rq-projects-hero');
-    if (projectsHero) decoratePanel(projectsHero, 'PROJECT ARCHIVE / 00');
+    if (projectsHero) decoratePanel(projectsHero, zh ? '项目档案 / 00' : 'PROJECT ARCHIVE / 00');
 
     document.querySelectorAll('.rq-project-showcase').forEach((project, index) => {
-      const label = `CASEFILE / ${String(index + 1).padStart(2, '0')}`;
+      const label = `${zh ? '案例' : 'CASEFILE'} / ${String(index + 1).padStart(2, '0')}`;
       decoratePanel(project, label);
 
       const shot = project.querySelector('.rq-project-shot');
@@ -134,10 +111,10 @@
     });
 
     const archive = document.querySelector('.archives-timeline');
-    if (archive) decoratePanel(archive, 'TRANSMISSION / LOG');
+    if (archive) decoratePanel(archive, zh ? '博客 / 文章' : 'TRANSMISSION / LOG');
 
     document.querySelectorAll('.rq-about-grid section, .rq-about-panel').forEach((panel, index) => {
-      decoratePanel(panel, `OPERATOR MODULE / ${String(index + 1).padStart(2, '0')}`);
+      decoratePanel(panel, `${zh ? '个人档案' : 'OPERATOR MODULE'} / ${String(index + 1).padStart(2, '0')}`);
     });
   }
 
@@ -159,11 +136,12 @@
 
   function routeLabel() {
     const path = window.location.pathname.replace(/\/+$/, '') || '/';
-    if (path === '/') return 'HOME//ROOT';
+    if (path === '/' || path === '/zh') return zh ? '首页' : 'HOME//ROOT';
     return path
-      .replace(/^\//, '')
+      .replace(/^\/(?:zh\/)?/, '')
       .split('/')
       .filter(Boolean)
+      .map(segment => zh && Object.hasOwn(routeNames, segment) ? routeNames[segment] : segment)
       .join('//')
       .toUpperCase();
   }
@@ -173,7 +151,7 @@
   }
 
   function currentModule() {
-    if (!state.modules.length) return 'SYSTEM / READY';
+    if (!state.modules.length) return ready;
 
     const probe = window.innerHeight * 0.52;
     const candidates = state.modules.filter((module) => {
@@ -182,7 +160,7 @@
     });
 
     if (!candidates.length) {
-      return state.modules[0].dataset.rqModule || 'SYSTEM / READY';
+      return state.modules[0].dataset.rqModule || ready;
     }
 
     candidates.sort((a, b) => {
@@ -191,7 +169,7 @@
       return aRect.height - bRect.height;
     });
 
-    return candidates[0].dataset.rqModule || 'SYSTEM / READY';
+    return candidates[0].dataset.rqModule || ready;
   }
 
   function updateTelemetry() {
@@ -213,21 +191,12 @@
     }
 
     const moduleNode = document.querySelector('[data-rq-hud-module]');
-    const routeNode = document.querySelector('[data-rq-hud-route]');
     const viewNode = document.querySelector('[data-rq-hud-view]');
     const scrollNode = document.querySelector('[data-rq-hud-scroll]');
-    const heroRoute = document.querySelector('[data-rq-hero-route]');
-    const heroView = document.querySelector('[data-rq-hero-view]');
-    const heroScroll = document.querySelector('[data-rq-hero-scroll]');
-
     const setText = (node, text) => { if (node && node.textContent !== text) node.textContent = text; };
     setText(moduleNode, activeLabel);
-    setText(routeNode, routeLabel());
     setText(viewNode, viewportText);
     setText(scrollNode, percentText);
-    setText(heroRoute, routeLabel());
-    setText(heroView, viewportText);
-    setText(heroScroll, percentText);
   }
 
   function queueTelemetry() {
@@ -238,39 +207,6 @@
   function updateClock() {
     const clock = document.querySelector('[data-rq-hud-clock]');
     if (clock) clock.textContent = new Date().toISOString().slice(11, 19);
-  }
-
-  function updateReticle() {
-    state.pointerFrame = 0;
-    const reticle = document.querySelector('.rq-reticle');
-    if (!reticle) return;
-
-    reticle.style.transform = `translate3d(${state.pointerX}px, ${state.pointerY}px, 0) translate(-50%, -50%)`;
-  }
-
-  function queueReticle(event) {
-    state.pointerX = event.clientX;
-    state.pointerY = event.clientY;
-    const reticle = document.querySelector('.rq-reticle');
-    if (reticle) reticle.classList.add('is-visible');
-
-    if (!state.pointerFrame) {
-      state.pointerFrame = window.requestAnimationFrame(updateReticle);
-    }
-  }
-
-  function updateReticleTarget(event) {
-    const reticle = document.querySelector('.rq-reticle');
-    if (!reticle) return;
-    const target = event.target instanceof Element
-      ? event.target.closest('a, button, input, textarea, select, [role="button"]')
-      : null;
-    reticle.classList.toggle('is-target', Boolean(target));
-  }
-
-  function hideReticle() {
-    const reticle = document.querySelector('.rq-reticle');
-    if (reticle) reticle.classList.remove('is-visible', 'is-target');
   }
 
   function handleCrossShellNavigation(event) {
@@ -297,7 +233,8 @@
     const target = new URL(link.href, window.location.href);
     if (target.origin !== window.location.origin) return;
 
-    const entersCustomShell = target.pathname === '/' || target.pathname.startsWith('/projects/');
+    const path = target.pathname.replace(/^\/zh(?=\/)/, '');
+    const entersCustomShell = path === '/' || path.startsWith('/projects/');
     if (!entersCustomShell) return;
 
     event.preventDefault();
@@ -326,7 +263,8 @@
   function initTacticalInterface() {
     document.documentElement.classList.add('rq-interface-v8');
     ensureSystemChrome();
-    ensureHeroTelemetry();
+    const routeNode = document.querySelector('[data-rq-hud-route]');
+    if (routeNode) routeNode.textContent = routeLabel();
     decorateHomepagePanels();
     decorateInnerPages();
     decorateTilesAndLogs();
