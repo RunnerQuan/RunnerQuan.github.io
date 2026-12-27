@@ -63,7 +63,6 @@ html body #rq-main .rq-profile :is(.rq-profile-heading a,.rq-address,.rq-origin 
 .rq-profile-heading { justify-content:space-between; flex-wrap:wrap; gap:.3rem 1.4rem; }
 .rq-profile-heading a { min-height:44px; display:inline-flex; gap:.6rem; align-items:center; }
 .rq-profile h2 { font:500 clamp(1.7rem,2.4vw,2.5rem)/1.3 var(--rq-mono); color:var(--rq-text); }
-.rq-profile h2:lang(zh-CN) { font-size:clamp(1.5rem,2.05vw,2.2rem); }
 .rq-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--rq-line); margin-top:1rem; }
 .rq-choice {
   --print:#ff8b70;
@@ -127,7 +126,64 @@ html body #rq-main .rq-choice p { font-size:1.11rem; color:var(--rq-text-2)!impo
   html body #rq-main .rq-intro h1 { font-size:6vw; }
   .rq-contact { font-size:.96rem; gap:0 .65rem; }
   .rq-github span { display:none; }
-  .rq-profile h2,.rq-profile h2:lang(zh-CN) { font-size:1.28rem; }
+  .rq-profile h2 { font-size:1.28rem; }
   .rq-profile-heading { column-gap:.5rem; }
   .rq-intro { gap:1.8rem; }
+}
+
+/* Chinese album typography. Keep Latin names and numbers in the site's
+   original faces and let Sarasa cover newly added copy between builds. */
+@font-face {
+  font-family:"RQ Profile Display";
+  src:url("/fonts/profile-display.woff2") format("woff2");
+  font-display:swap;
+  unicode-range:U+2E80-FFFF;
+}
+@font-face {
+  font-family:"RQ Profile Text";
+  src:url("/fonts/profile-text.woff2") format("woff2");
+  font-display:swap;
+  unicode-range:U+2E80-FFFF;
+}
+.rq-profile:lang(zh-CN) {
+  --album-display:"RQ Profile Display",var(--rq-mono);
+  --album-text:"RQ Profile Text",var(--rq-mono);
+}
+.rq-profile:lang(zh-CN) :is(.rq-bio,.rq-choice,.rq-origin) p {
+  font-family:var(--album-text);
+  letter-spacing:.015em;
+  line-height:1.78;
+  line-break:strict;
+  text-wrap:pretty;
+}
+.rq-profile:lang(zh-CN) .rq-bio {
+  max-width:25em;
+  font-size:clamp(1.2rem,1.42vw,1.45rem);
+}
+.rq-profile:lang(zh-CN) :is(.rq-bio strong,h2,.rq-photo-links a,.rq-profile-heading a,.rq-choice-action) {
+  font-family:var(--album-display);
+  font-weight:400;
+  letter-spacing:.055em;
+}
+.rq-profile:lang(zh-CN) .rq-bio strong {
+  display:inline-block;
+  font-size:clamp(1.55rem,2vw,2.05rem);
+  line-height:1.35;
+  color:var(--rq-text);
+}
+.rq-profile:lang(zh-CN) .rq-bio p + p { margin-top:.45rem; text-wrap:balance; }
+.rq-profile:lang(zh-CN) .rq-bio p span { white-space:nowrap; }
+.rq-profile:lang(zh-CN) h2 { font-size:clamp(1.65rem,2.2vw,2.25rem); }
+.rq-profile:lang(zh-CN) .rq-photo-links a { font-size:1.36rem; gap:.48em; }
+.rq-profile:lang(zh-CN) :is(.rq-profile-heading a,.rq-choice-action) { font-size:1.18rem; }
+html body #rq-main .rq-profile:lang(zh-CN) :is(.rq-choice,.rq-origin) p { font-size:1.18rem; }
+@media (max-width:880px) {
+  .rq-profile:lang(zh-CN) .rq-bio { max-width:none; }
+}
+@media (max-width:540px) {
+  .rq-profile:lang(zh-CN) .rq-bio,
+  html body #rq-main .rq-profile:lang(zh-CN) :is(.rq-choice,.rq-origin) p { font-size:max(17px,1.2rem); }
+  .rq-profile:lang(zh-CN) .rq-photo-links a { font-size:max(18px,1.27rem); }
+  .rq-profile:lang(zh-CN) h2 { font-size:clamp(1.36rem,6vw,1.6rem); }
+  .rq-profile:lang(zh-CN) .rq-profile-heading a { font-size:max(16px,1.08rem); }
 }
