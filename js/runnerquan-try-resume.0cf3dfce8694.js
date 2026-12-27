@@ -1,0 +1,1 @@
+!function(){"use strict";const e=document.querySelector(".rq-try-resume");if(!e)return;const t=e.querySelector("fieldset"),n=e.querySelector("ins");function r(){n.textContent=t.querySelector(":checked").value}t.addEventListener("change",r),r(),t.hidden=!1}();

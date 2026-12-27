@@ -103,7 +103,7 @@
   .rq-study .rq-deck-links { gap: .5rem; justify-content: space-between; margin: 0; font-size: min(4vw, 1rem); }
   .rq-study .rq-deck-links a { display: flex; align-items: center; min-height: 44px; }
   .rq-study .rq-return { color: var(--rq-text-2); }
-  .rq-home-page .rq-nav:not(.rq-menu-open) nav { visibility: hidden; }
+  .rq-nav:not(.rq-menu-open) nav { visibility: hidden; }
 
   .rq-home-page .rq-hero-copy {
     width: min(34rem, 92vw);
@@ -132,33 +132,6 @@
     right: -52vw;
     width: 120vw;
     opacity: 0.38;
-  }
-
-  .rq-orbit-footer {
-    grid-template-columns: 1fr;
-    align-content: center;
-    gap: 2rem;
-    min-height: 82svh;
-    padding-inline: 1.4rem;
-  }
-
-  .rq-footer-links,
-  .rq-footer-meta {
-    justify-self: start;
-    text-align: left;
-  }
-
-  .rq-orbit-footer::before {
-    left: 1.4rem;
-    right: 1.4rem;
-    white-space: normal;
-  }
-
-  .rq-footer-signal {
-    left: 1.4rem;
-    right: 1.4rem;
-    bottom: 8rem;
-    height: 5.2rem;
   }
 }
 
@@ -212,8 +185,7 @@
       "summary arrow";
   }
 
-  .rq-orbit-about-actions,
-  .rq-footer-links {
+  .rq-orbit-about-actions {
     flex-direction: column;
     align-items: stretch;
   }

@@ -10,6 +10,7 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const root = document.documentElement;
   const english = root.lang === 'en';
+  const detour = !!document.querySelector('.rq-detour-page');
   const text = (zh, en) => english ? en : zh;
   const state = { fields: [], frame: 0, observer: null, sections: null, reticle: null, pointer: null };
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
@@ -36,28 +37,83 @@
     document.querySelectorAll('.rq-menu-button').forEach(button => button.setAttribute('aria-expanded', 'false'));
   }
 
+  // Present the native dialog in the gesture itself so touch keyboards can open
+  // immediately. Download the index and matcher only on the first visit.
+  function openSearch() {
+    const dialog = document.querySelector('#rq-search');
+    if (!dialog || document.querySelector('dialog[open]')) return;
+    // A shortcut from a link must return to a visible control after the dialog.
+    if (document.activeElement?.closest?.('.rq-menu-open nav')) {
+      document.querySelector('.rq-menu-open .rq-menu-button')?.focus({ preventScroll: true });
+    }
+    closeMenu();
+    hideReticle();
+    const input = dialog.querySelector('input');
+    const retry = dialog.querySelector('[data-retry]');
+    const initializeSearch = async (attempt = 0) => {
+      dialog.querySelector('.rq-offline').hidden = true;
+      dialog.querySelector('.rq-total').hidden = false;
+      try {
+        const [, records] = await Promise.all([
+          import(dialog.dataset.runtime + (attempt ? '?retry=' + attempt : '')),
+          fetch(dialog.dataset.index).then(response => {
+            if (!response.ok) throw new Error('Search index unavailable');
+            return response.json();
+          })
+        ]);
+        window.RQSearch.attach(dialog, records);
+      } catch {
+        dialog.querySelector('.rq-total').hidden = true;
+        dialog.querySelector('.rq-offline').hidden = false;
+      }
+    };
+
+    if (!dialog.dataset.bound) {
+      dialog.dataset.bound = 'true';
+      dialog.querySelector('.rq-dismiss').onclick = () => dialog.close();
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !event.isComposing) {
+          event.preventDefault();
+          event.stopPropagation();
+          dialog.close();
+        }
+      });
+      let retries = 0;
+      retry.onclick = () => { input.focus(); initializeSearch(++retries); };
+      // On mobile a soft keyboard often shrinks the visual viewport only.
+      const viewport = window.visualViewport;
+      if (viewport) {
+        const fit = () => dialog.style.setProperty('--visible-height', viewport.height + 'px');
+        dialog.addEventListener('close', () => viewport.removeEventListener('resize', fit));
+        dialog.addEventListener('rq:open', () => {
+          fit();
+          viewport.addEventListener('resize', fit);
+        });
+      }
+      initializeSearch();
+    }
+    dialog.showModal();
+    dialog.dispatchEvent(new Event('rq:open'));
+    input.focus({ preventScroll: true });
+    input.select();
+  }
+
   function onKeydown(event) {
     if (event.key === 'Escape') {
+      const menuButton = document.querySelector('.rq-menu-open .rq-menu-button');
       closeMenu();
-      const overlay = document.querySelector('.search-pop-overlay.active');
-      if (overlay) {
-        overlay.classList.remove('active');
-        document.body.style.overflow = '';
-        document.querySelector('.rq-search-button')?.focus();
-      }
+      menuButton?.focus({ preventScroll: true });
+      return;
     }
-    const overlay = document.querySelector('.search-pop-overlay.active');
-    if (overlay && event.key === 'Tab') {
-      const items = [...overlay.querySelectorAll('input, button, a[href], [tabindex="0"]')];
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
-    }
-    if ((event.key === 'Enter' || event.key === ' ') && document.activeElement?.matches('.close-popup-btn')) {
-      event.preventDefault();
-      document.activeElement.click();
-    }
+    if (event.isComposing || event.defaultPrevented || event.altKey || event.shiftKey || event.repeat) return;
+    const shortcut = (event.ctrlKey || event.metaKey) ? event.key === 'k' : event.key === '/';
+    if (!shortcut || event.target?.closest?.('input, textarea, select, [contenteditable]') ||
+        document.querySelector('dialog[open]')) return;
+    event.preventDefault();
+    openSearch();
   }
 
   // A normal link still works without script. Resolve the visible panel at click
@@ -77,7 +133,13 @@
       // Headings have different IDs in translation. Match the current section
       // by its position, ignoring a title repeated at the start of the post.
       const headings = postHeadings();
-      const index = headings.findLastIndex(h => h.getBoundingClientRect().top <= 140);
+      // At the bottom several headings can share one scroll position. Follow
+      // the reader's selection, unless we're still above the first heading.
+      const selected = document.querySelector('.rq-outline a[aria-current="location"]');
+      const visible = headings.findLastIndex(h => h.getBoundingClientRect().top <= 129);
+      const active = selected?.hash && (visible >= 0 || current.hash === selected.hash)
+        ? headings.findIndex(h => '#' + encodeURIComponent(h.id) === selected.hash) : -1;
+      const index = active >= 0 ? active : visible;
       if (index >= 0) next.searchParams.set('section', index + 1);
       else if (!headings.length) next.hash = current.hash;
     }
@@ -94,9 +156,10 @@
     const url = new URL(document.URL);
     const step = Number(url.searchParams.get('step'));
     const section = Number(url.searchParams.get('section'));
-    if (step && url.hash) {
-      document.getElementById(url.hash.slice(1))?.querySelectorAll('.rq-steps button')[step - 1]?.click();
-      url.searchParams.delete('step');
+    if (url.searchParams.has('step')) {
+      const button = url.hash && document.getElementById(url.hash.slice(1))?.querySelectorAll('.rq-steps button')[step - 1];
+      if (button) button.click();
+      else url.searchParams.delete('step');
     }
     if (section) {
       const heading = postHeadings()[section - 1];
@@ -113,12 +176,11 @@
     if (!(event.target instanceof Element)) return;
     const button = event.target.closest('.rq-theme-button, .rq-menu-button, .rq-search-button, .rq-language-button');
     if (button?.classList.contains('rq-language-button')) {
-      switchLanguage(button);
+      if (!detour) switchLanguage(button);
       return;
     }
     if (button?.classList.contains('rq-search-button')) {
-      if (!document.querySelector('.search-pop-overlay')) window.location.assign(button.dataset.searchUrl);
-      else queueMicrotask(() => document.querySelector('.search-pop-overlay.active .search-input')?.focus());
+      openSearch();
       return;
     }
     if (button?.classList.contains('rq-theme-button')) {
@@ -129,11 +191,13 @@
       return;
     }
     if (button?.classList.contains('rq-menu-button')) {
-      const open = button.closest('.rq-nav').classList.toggle('rq-menu-open');
+      const nav = button.closest('.rq-nav');
+      const open = nav.classList.toggle('rq-menu-open');
       button.setAttribute('aria-expanded', String(open));
+      // The links precede the toggle in DOM order, so Tab would otherwise skip them.
+      if (open && event.detail === 0) nav.querySelector('nav a[href]')?.focus({ preventScroll: true });
       return;
     }
-    if (event.target.closest('.close-popup-btn')) queueMicrotask(() => document.querySelector('.rq-search-button')?.focus());
     if (event.target.closest('.rq-nav nav a') || !event.target.closest('.rq-nav')) closeMenu();
   }
 
@@ -310,6 +374,10 @@
   }
 
   function initialize() {
+    // Loopback hosts share public counters with unrelated local sites.
+    if (['localhost', '127.0.0.1', '[::1]'].includes(window.location?.hostname)) {
+      document.querySelector('.footer .count-info')?.remove();
+    }
     state.observer?.disconnect();
     state.fields = [...document.querySelectorAll('[data-rq-field]')].map(host => createField(host, host.dataset.rqField));
     if ('IntersectionObserver' in window) {
@@ -324,56 +392,7 @@
     }
     configureReticle();
     reveal();
-    // Original effects create stacking contexts around article content. Keep the
-    // search dialog at the body level so it can cover the header and mobile menu.
-    const overlay = document.querySelector('.search-pop-overlay');
-    if (overlay && overlay.parentElement !== document.body) document.body.append(overlay);
-    state.searchVisibility?.disconnect();
-    if (overlay && 'MutationObserver' in window) {
-      let wasOpen = false;
-      const synchronizeDialog = () => {
-        const open = overlay.classList.contains('active');
-        overlay.toggleAttribute('inert', !open);
-        overlay.setAttribute('aria-hidden', String(!open));
-        if (open !== wasOpen) {
-          wasOpen = open;
-          (open ? overlay.querySelector('.search-input') : document.querySelector('.rq-search-button'))?.focus();
-        }
-      };
-      state.searchVisibility = new MutationObserver(synchronizeDialog);
-      state.searchVisibility.observe(overlay, { attributes: true, attributeFilter: ['class'] });
-      synchronizeDialog();
-    }
-    const dialog = document.querySelector('.search-popup');
-    state.searchObserver?.disconnect();
-    if (dialog) {
-      dialog.setAttribute('role', 'dialog');
-      dialog.setAttribute('aria-modal', 'true');
-      dialog.setAttribute('aria-label', text('搜索文章', 'Search posts'));
-      const close = dialog.querySelector('.close-popup-btn');
-      close?.setAttribute('role', 'button');
-      close?.setAttribute('tabindex', '0');
-      close?.setAttribute('aria-label', text('关闭搜索', 'Close search'));
-      dialog.querySelector('.search-input')?.setAttribute('aria-label', text('搜索关键词', 'Search keywords'));
-      const result = dialog.querySelector('#search-result');
-      if (result && 'MutationObserver' in window) {
-        const describeEmptyResult = () => {
-          const empty = result.querySelector('#no-result');
-          if (!empty || empty.querySelector('.rq-search-empty')) return;
-          const message = document.createElement('p');
-          message.className = 'rq-search-empty';
-          message.textContent = dialog.querySelector('.search-input')?.value.trim()
-            ? text('没有找到相关文章，试试更短的关键词。', 'No matches. Try a shorter keyword.')
-            : text('输入关键词，搜索文章标题和内容。', 'Search post titles and content.');
-          empty.setAttribute('role', 'status');
-          empty.append(message);
-        };
-        state.searchObserver = new MutationObserver(describeEmptyResult);
-        state.searchObserver.observe(result, { childList: true, subtree: true });
-        describeEmptyResult();
-      }
-    }
-    if (document.querySelector('.post-content') && !document.querySelector('.rq-reading-progress')) {
+    if (document.querySelector('.post-content') && !document.querySelector('.rq-reader') && !document.querySelector('.rq-reading-progress')) {
       const progress = document.createElement('div');
       progress.className = 'rq-reading-progress';
       progress.setAttribute('aria-hidden', 'true');
@@ -386,6 +405,12 @@
   window.__RQ_SITE__ = { initialize };
   document.addEventListener('click', onClick);
   document.addEventListener('keydown', onKeydown);
+  document.addEventListener('focusin', event => {
+    if (document.querySelector('.rq-menu-open') && !event.target.closest('.rq-nav')) closeMenu();
+  });
+  // Don't restore a stale overlay after Back or a change to desktop layout.
+  window.addEventListener('pagehide', closeMenu);
+  matchMedia('(max-width: 980px)').addEventListener('change', closeMenu);
   // Only bind pointer work on devices that actually use it.
   document.documentElement.addEventListener('mouseleave', hideReticle);
   window.addEventListener('blur', hideReticle);
@@ -407,9 +432,15 @@
   else initialize();
   const openRequestedSearch = () => {
     theme();
+    // A stale URL must not open a dialog or rewrite its query on the error page.
+    if (detour) return;
     restorePosition();
-    if (new URL(document.URL).searchParams.get('search') === '1' && document.querySelector('.search-pop-overlay')) {
-      requestAnimationFrame(() => document.querySelector('.rq-search-button')?.click());
+    // Preserve old archive bookmarks without reopening on refresh or Back.
+    const url = new URL(document.URL);
+    if (url.searchParams.get('search') === '1') {
+      url.searchParams.delete('search');
+      window.history.replaceState(window.history.state, '', url);
+      openSearch();
     }
   };
   // Keep initializes on window's DOMContentLoaded. This script is injected last:

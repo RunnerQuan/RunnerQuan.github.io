@@ -1,0 +1,65 @@
+// The city is the default. The same choice survives a language switch.
+(() => {
+  const scene = document.querySelector('.rq-scenes');
+  if (!scene) return;
+  const root = document.documentElement;
+  const hero = document.querySelector('#home');
+  const controls = scene.querySelectorAll('[data-scenery]');
+  const freeze = scene.querySelector('.rq-freeze');
+  const runner = hero.querySelector('.rq-jump');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  // Desktop navigation selects the next chapter at the start of a scroll.
+  // Keep the runner moving until the last of the river actually leaves view.
+  if (typeof IntersectionObserver !== 'undefined') {
+    const city = hero.querySelector('.rq-city');
+    const visibility = new IntersectionObserver(([entry]) => {
+      // Adjacent sections can share an edge with zero visible pixels.
+      city.classList.toggle('in-view', entry.intersectionRatio >= .01);
+    }, { threshold: .01 });
+    visibility.observe(city);
+  }
+  let jumping;
+  function select(name) {
+    if (name === 'orbit') root.dataset.scene = name;
+    else delete root.dataset.scene;
+    for (const control of controls) {
+      control.setAttribute('aria-pressed', String(control.dataset.scenery === name));
+    }
+    jumping?.cancel();
+  }
+
+  function setPaused(paused) {
+    hero.style.setProperty('--rq-stride-state', paused ? 'paused' : 'running');
+    freeze.setAttribute('aria-pressed', String(paused));
+    syncMotion();
+  }
+  function syncMotion() {
+    runner.disabled = reduce.matches || freeze.getAttribute('aria-pressed') === 'true';
+    if (runner.disabled) jumping?.cancel();
+  }
+  for (const control of controls) {
+    control.addEventListener('click', () => {
+      select(control.dataset.scenery);
+      try { localStorage.setItem('rq-scene', control.dataset.scenery); } catch {}
+    });
+  }
+  freeze.addEventListener('click', () => {
+    const paused = freeze.getAttribute('aria-pressed') !== 'true';
+    setPaused(paused);
+    try { localStorage.setItem('rq-run-paused', String(paused)); } catch {}
+  });
+  runner.addEventListener('click', () => {
+    if (runner.disabled || jumping?.playState === 'running') return;
+    jumping = runner.querySelector('svg').animate([
+      { transform: 'translateY(0)', easing: 'ease-out' },
+      { transform: 'translateY(-56%) rotate(-5deg)', offset: .46, easing: 'ease-in' },
+      { transform: 'translateY(0) scaleY(.93)', offset: .9 },
+      { transform: 'translateY(0)' }
+    ], { duration: 590 });
+  });
+  select(root.dataset.scene || 'city');
+  try { setPaused(localStorage.getItem('rq-run-paused') === 'true'); } catch {}
+  syncMotion();
+  reduce.addEventListener('change', syncMotion);
+  scene.hidden = false;
+})();

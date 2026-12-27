@@ -1,0 +1,72 @@
+/* The link owns both the book and its caption. Its hit area stays still as
+   the front cover lifts away from the page block on hover or keyboard focus. */
+#blog .rq-blog-list {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 3vw;
+  border: 0;
+  margin-top: 1rem;
+}
+#blog .rq-blog-row {
+  grid-template: "cover cover" auto "date arrow" auto "title title" auto "summary summary" auto / 1fr auto;
+  gap: .4rem;
+  align-content: start;
+  width: min(100%, 35svh, 24rem);
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: var(--rq-text);
+  transform: none;
+}
+#blog .rq-blog-row::before { content: none; }
+#blog .rq-notebook {
+  grid-area: cover;
+  margin: 0 6px 1rem 0;
+  background: repeating-linear-gradient(to right, #ded2bd 0 1px, #fdf1d9 1px 2px);
+  border-radius: 5px 2px 2px 5px;
+  box-shadow: 3px 3px 0 #ded2bd, 5px 5px 0 #30281f, 9px 14px 28px #0005;
+}
+.rq-notebook svg {
+  display: block;
+  width: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+  transition: transform .4s var(--rq-ease);
+}
+.rq-blog-row:is(:hover,:focus-visible) .rq-notebook svg {
+  transform: perspective(750px) translateY(-5px) rotateY(-13deg);
+}
+#blog .rq-blog-row strong { line-height: 1.25; text-wrap: balance; }
+#blog .rq-blog-row em { line-height: 1.5; }
+@media (min-width: 741px) {
+  .rq-home-page #blog { padding-bottom: 4.5rem; }
+  #blog .rq-blog-row em {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+}
+@media (min-width: 741px) and (max-height: 770px) {
+  #blog .rq-blog-row { width: min(100%, 18rem); }
+  #blog .rq-notebook { width: min(100% - 6px, 30svh); justify-self: center; }
+  #blog .rq-blog-row strong { font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #blog .rq-notebook svg { transform: none; transition: none; }
+}
+
+@media (max-width: 740px) {
+  #blog .rq-blog-list { grid-auto-flow: row; gap: 1.4rem; }
+  #blog .rq-blog-row {
+    width: 100%;
+    grid-template: "cover date arrow" auto "cover title title" auto "cover summary summary" auto / 28% 1fr auto;
+    gap: .3rem .85rem;
+    align-self: center;
+  }
+  #blog .rq-notebook { margin-bottom: 0; }
+  #blog .rq-blog-row em { font-size: .85rem; }
+}

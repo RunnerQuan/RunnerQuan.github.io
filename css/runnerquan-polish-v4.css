@@ -47,9 +47,7 @@ body.rq-home-page { background: #030507 !important; }
 .rq-home-page .rq-card-index,
 .rq-home-page .rq-card-arrow,
 .rq-home-page .rq-orbit-eyebrow,
-.rq-home-page .rq-orbit-about-actions,
-.rq-home-page .rq-footer-links,
-.rq-home-page .rq-footer-meta {
+.rq-home-page .rq-orbit-about-actions {
   font-family: var(--rq-mono) !important;
 }
 

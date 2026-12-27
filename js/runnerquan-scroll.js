@@ -67,12 +67,16 @@
     function measure() {
       measureFrame = 0;
       measuredWidth = win.innerWidth;
+      // Fonts or content above a case can settle after a direct fragment jump.
+      const aligned = projects && desktop.matches && !running && active > 0 &&
+        Math.abs(win.scrollY - entries[active].top) < 2;
       entries = nodes.map(node => {
         const offset = home ? 0 : parseFloat(win.getComputedStyle(node).scrollMarginTop) || 104;
         const top = Math.max(0, Math.min(maxScroll(), topOf(node) - offset));
         return { node, top, end: Math.max(top, Math.min(maxScroll(), topOf(node) + node.offsetHeight - win.innerHeight + (home ? 0 : 48))) };
       });
       root.classList.toggle('rq-section-scroll', desktop.matches);
+      if (aligned && Math.abs(win.scrollY - entries[active].top) >= 2) go(active, true);
       sync();
     }
     function requestMeasure() {
@@ -91,13 +95,14 @@
         win.scrollTo({ top: to, behavior: 'instant' }); return;
       }
       const start = win.performance.now();
-      const duration = Math.min(680, Math.max(380, Math.abs(to - from) * .32));
+      const duration = Math.min(680, Math.max(420, Math.abs(to - from) * .39));
       running = true;
       root.classList.add('rq-scroll-moving');
       function animate(now) {
-        const progress = Math.min(1, (now - start) / duration);
-        const eased = progress < .5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
-        win.scrollTo({ top: from + (to - from) * eased, behavior: 'instant' });
+        // Keep the acceleration continuous through the midpoint of a page turn.
+        const progress = Math.max(0, Math.min(1, (now - start) / duration));
+        const eased = progress * progress * (3 - 2 * progress);
+        win.scrollTo({ top: from + (entries[index].top - from) * eased, behavior: 'instant' });
         if (progress < 1) frame = win.requestAnimationFrame(animate);
         else { frame = 0; running = false; root.classList.remove('rq-scroll-moving'); sync(); }
       }
@@ -105,7 +110,7 @@
     }
     function blocked(event) {
       return event.defaultPrevented || event.ctrlKey || event.metaKey || doc.hidden ||
-        doc.querySelector('dialog[open], .search-popup.active, .search-pop-overlay.active') ||
+        doc.querySelector('dialog[open]') ||
         event.target?.closest?.('input, textarea, select, [contenteditable="true"], [role="slider"]');
     }
     function nestedScroll(event, delta) {
@@ -143,14 +148,45 @@
     function click(event) {
       // Native fragment links retain the exact position of the originating
       // card in mobile history and allow a swipe to interrupt smooth scrolling.
-      if (!desktop.matches || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const link = event.target?.closest?.('a[href^="#"]');
       if (!link) return;
+      const returning = home && event.detail === 0 && link.closest('.rq-return');
+      const toStart = home && event.detail === 0 && link.closest('.rq-to-start');
+      if (!desktop.matches && !returning && !toStart) return;
       const index = entries.findIndex(e => `#${e.node.id}` === link.getAttribute('href'));
       if (index < 0) return;
       event.preventDefault();
-      win.history.pushState(null, '', link.getAttribute('href'));
+      let target = link.getAttribute('href');
+      if (home && win.location.search) {
+        const url = new URL(win.location.href);
+        url.searchParams.delete('step');
+        url.hash = target;
+        target = url.href;
+      }
+      win.history.pushState(null, '', target);
+      if (returning) {
+        const study = link.closest('.rq-study');
+        const origin = entries[index].node.querySelector(`.rq-demo-link[href="#${study.id}"]`);
+        origin?.focus({ preventScroll: true });
+        // On a tall, single-column list, the originating card may be far
+        // below the section heading. Keep the keyboard focus in view.
+        if (!desktop.matches && origin) {
+          origin.scrollIntoView({ block: 'center', behavior: 'instant' });
+          return;
+        }
+      }
       go(index);
+      // Replace native fragment focus for keyboard users without overriding the deck's step focus.
+      if (event.detail === 0 && (projects || toStart || link.closest('.rq-actions'))) {
+        const section = entries[index].node;
+        // Focus the whole case so Tab still reaches the screenshot before the links.
+        const destination = projects ? section : section.querySelector(toStart ? 'h1' : 'h2');
+        if (destination) {
+          destination.tabIndex = -1;
+          destination.focus({ preventScroll: true });
+        }
+      }
     }
     function key(event) {
       if (!desktop.matches || blocked(event) || event.altKey || event.shiftKey || event.target?.closest?.('button, a, [role="button"]')) return;
@@ -168,11 +204,12 @@
     on(doc, 'keydown', key);
     on(win, 'scroll', queueSync, { passive: true });
     on(win, 'resize', () => {
-      // Re-align an open diagram after rotating the phone. Toolbar changes
-      // only affect height and must leave native scrolling alone.
+      // Keep an aligned example or project below the nav on rotation.
+      // Toolbar height changes must leave native scrolling alone.
       const entry = entries[active];
-      const rotatedStudy = home && measuredWidth !== win.innerWidth && entry?.node.dataset?.studyName;
-      const aligned = (desktop.matches || rotatedStudy) && !running && entry && Math.abs(win.scrollY - entry.top) < 2;
+      const rotated = measuredWidth !== win.innerWidth &&
+        (projects ? active > 0 : entry?.node.dataset?.studyName);
+      const aligned = (desktop.matches || rotated) && !running && entry && Math.abs(win.scrollY - entry.top) < 2;
       const index = active;
       const initialY = win.scrollY;
       cancel();
@@ -180,7 +217,7 @@
       win.cancelAnimationFrame(measureFrame);
       measureFrame = win.requestAnimationFrame(() => {
         measure();
-        if (desktop.matches || win.scrollY === initialY) go(index, true);
+        if ((desktop.matches || win.scrollY === initialY) && win.scrollY !== entries[index].top) go(index, true);
       });
     }, { passive: true });
     function interrupt() {
@@ -190,7 +227,19 @@
     }
     on(win, 'touchstart', interrupt, { passive: true });
     on(win, 'popstate', interrupt);
-    on(win, 'hashchange', interrupt);
+    on(win, 'hashchange', event => {
+      interrupt();
+      // A native fragment jump on touch screens inherits the old query.
+      // Drop that step without changing the previous entry or scroll position.
+      if (!home || !win.location.search || !event.oldURL) return;
+      const url = new URL(win.location.href);
+      if (!url.searchParams.has('step')) return;
+      const previous = new URL(event.oldURL);
+      if (previous.hash !== url.hash && previous.search === url.search) {
+        url.searchParams.delete('step');
+        win.history.replaceState(win.history.state, '', url);
+      }
+    });
     on(doc, 'visibilitychange', () => {
       if (doc.hidden) { cancel(); win.cancelAnimationFrame(syncFrame); syncFrame = 0; win.cancelAnimationFrame(measureFrame); measureFrame = 0; }
       else requestMeasure();

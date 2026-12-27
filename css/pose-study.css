@@ -1,0 +1,5 @@
+.rq-pose .rq-pose-detail,
+.rq-study[data-step="1"] [data-view="side"],
+.rq-study[data-step="2"] [data-view="front"] {
+  opacity: 0;
+}

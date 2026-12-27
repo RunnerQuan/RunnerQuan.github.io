@@ -143,7 +143,7 @@
     }
     // Keep the window and the orbital markers on one composited layer.
     hero.addEventListener('pointermove', event => {
-      if (!motion.matches || document.hidden || event.pointerType === 'touch') return;
+      if (document.documentElement.dataset.scene !== 'orbit' || !motion.matches || document.hidden || event.pointerType === 'touch') return;
       x = event.clientX;
       y = event.clientY;
       if (frame) return;

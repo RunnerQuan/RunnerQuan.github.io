@@ -62,31 +62,20 @@
   <entry>
     <title>如何使用 Markdown 进行荧光高亮</title>
     <url>/zh/2025/03/21/how-to-highlight-in-markdown/</url>
-    <content><![CDATA[<p>在使用 Markdown 做笔记时，为了能让重点突出，我经常会使用本地的 Typora 编辑器支持双等号的高亮逻辑：<code>==想要高亮的文本==</code>。但是 Markdown 的基本语法不支持文字高亮，而且我将笔记上传到我的 Hexo 博客时发现并没有高亮显示出来，我便上网搜集到了解决方法。</p>
+    <content><![CDATA[<p>我在 Typora 里写下 <code>==记住这一句==</code>，看到的是 <mark>记住这一句</mark>。发到博客上，底色没了，等号倒是一个没少。</p>
+<p>输入一句话，挑个笔色，就能复制对应的代码。</p>
+
 <h1 id="修改渲染器让-hexo-博客支持等号高亮"><a class="markdownIt-Anchor" href="#修改渲染器让-hexo-博客支持等号高亮"></a> 修改渲染器让 Hexo 博客支持等号高亮</h1>
-<ol>
-<li>
-<p>将 Hexo 渲染器换成 hexo-renderer-markdown-it-plus，并且安装两个依赖 markdown-it 和 markdown-it-mark</p>
- <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm uninstall hexo-renderer-marked <span class="attr">--save</span></span><br><span class="line">npm install hexo-renderer-markdown-it-plus <span class="attr">--save</span></span><br><span class="line">npm install markdown-it <span class="attr">--save</span></span><br><span class="line">npm install markdown-it-mark <span class="attr">--save</span></span><br></pre></td></tr></table></figure>
-</li>
-<li>
-<p>在博客目录的 <code>_config.yml</code> 里启用这两个插件。</p>
- <figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="attr">markdown:</span></span><br><span class="line">  <span class="attr">plugins:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&quot;markdown-it&quot;</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&quot;markdown-it-mark&quot;</span></span><br></pre></td></tr></table></figure>
-</li>
-</ol>
+<p>我以前的笔记里有不少 <code>==重点==</code>，不想一篇篇改。要让 Hexo 也认得这对标记，得看它用哪个渲染器。</p>
+<p>打开博客根目录的 <code>package.json</code>。如果用的是 <code>hexo-renderer-marked</code>，可以在这个目录里运行下面两条命令。</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm uninstall hexo-renderer-marked</span><br><span class="line">npm install hexo-renderer-markdown-it-plus@1.0.6</span><br></pre></td></tr></table></figure>
+<p>本站用的 <a class="link"   href="https://github.com/CHENXCHEN/hexo-renderer-markdown-it-plus#advanced-options" >1.0.6 版渲染器<i class="fas fa-external-link-alt"></i></a> 默认启用了 <code>markdown-it-mark</code>。装好后重启 Hexo 就能试，不用另外安装插件，也不用往 <code>_config.yml</code> 里加一串插件名。</p>
+<p>如果还看得到等号，先检查空格。写成 <code>== 重点 ==</code> 会保留等号。把两端的空格删掉，<code>==重点==</code> 就会显示成 <mark>重点</mark>。</p>
 <h1 id="使用-html-实现高亮无需修改博客配置"><a class="markdownIt-Anchor" href="#使用-html-实现高亮无需修改博客配置"></a> 使用 HTML 实现高亮（无需修改博客配置）</h1>
-<ol>
-<li>
-<p>使用 HTML 标签  ：可以在标签中添加参数，指定高亮的颜色。</p>
-<p> </p>
-<p>上述代码的效果就是这样（绿底白字）：<mark style="background-color: green; color: white;">绿色高亮</mark></p>
-</li>
-<li>
-<p>使用   标签：</p>
-<p> </p>
-<p><span style="background-color: #FFFF00">高亮文本</span></p>
-</li>
-</ol>
+<p>只标一句时，我会直接写  。只要发布平台允许行内 HTML，就能用这个标签。默认底色由网站的样式决定。</p>
+<p>想把它改成薄荷绿，可以连底色和字色一起指定。</p>
+<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">mark</span> <span class="attr">style</span>=<span class="string">&quot;background-color: #84edc2; color: #151823;&quot;</span>&gt;</span>记住这一句<span class="tag">&lt;/<span class="name">mark</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<p>实际效果是 <mark style="background-color: #84edc2; color: #151823;">记住这一句</mark>。如果平台会过滤 <code>style</code>，自定义的颜色就不会保留。</p>
 ]]></content>
       <categories>
         <category>Hexo</category>

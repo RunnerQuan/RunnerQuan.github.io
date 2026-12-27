@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quan-RPC lets a Java client look up a service by name and call it directly over TCP. You can run it in Docker.">
+  <meta name="author" content="RunnerQuan">
+  <link rel="canonical" href="https://runnerquan.github.io/projects/quan-rpc/">
+  <link rel="alternate" hreflang="en" href="https://runnerquan.github.io/projects/quan-rpc/">
+  <link rel="alternate" hreflang="zh-CN" href="https://runnerquan.github.io/zh/projects/quan-rpc/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quan-RPC | RunnerQuan">
+  <meta property="og:description" content="Quan-RPC lets a Java client look up a service by name and call it directly over TCP. You can run it in Docker.">
+  <meta property="og:url" content="https://runnerquan.github.io/projects/quan-rpc/">
+  <meta property="og:image" content="https://runnerquan.github.io/images/tickets/quan-rpc-en.9137ef34fe94.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quan-RPC · Distributed systems · Java · pixel illustration">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:image" content="https://runnerquan.github.io/images/tickets/quan-rpc-en.9137ef34fe94.png">
+  <meta name="twitter:image:alt" content="Quan-RPC · Distributed systems · Java · pixel illustration">
+  <link rel="icon" type="image/svg+xml" href="/images/runnerquan-logo.svg">
+  <title>Quan-RPC | RunnerQuan</title>
+  <script>try{document.documentElement.dataset.rqTheme=localStorage.getItem('rq-theme-space')==='light'?'light':'dark';if(localStorage.getItem('rq-scene')==='orbit')document.documentElement.dataset.scene='orbit'}catch(e){document.documentElement.dataset.rqTheme='dark'}</script>
+  <link rel="preload" href="/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/share-tech-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/runnerquan-single.fd1b4f94e31f.css">
+  <link rel="stylesheet" href="/css/runnerquan-try-rpc.e0158ea7e096.css">
+</head>
+<body class="rq-inner-page rq-editorial rq-single">
+  <a class="rq-skip-link" href="#rq-main">Skip to content</a>
+  <header class="rq-nav rq-site-nav">
+      <a class="rq-brand" href="/" aria-label="RunnerQuan">
+        <span class="rq-brand-mark" aria-hidden="true"></span>
+        <span>RunnerQuan</span>
+      </a>
+      <nav id="rq-primary" aria-label="Primary">
+        <a href="/"><svg class="rq-nav-art" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#151823" d="M1 10H3V8H5V6H7V4H9V2H15V4H17V3H21V9H23V14H21V22H3V14H1Z"/><path fill="#fff3d9" d="M5 12H7V10H9V8H11V6H13V8H15V10H17V12H19V20H5ZM18 4H20V8H18Z"/><path fill="#ff7657" d="M2 11H4V9H6V7H8V5H10V3H14V5H16V7H18V9H20V11H22V13H19V11H17V9H15V7H13V5H11V7H9V9H7V11H5V13H2Z"/><path fill="#151823" d="M6 13H11V18H6ZM13 12H18V20H13Z"/><path fill="#ffcd59" d="M7 14H10V17H7Z"/><path fill="#91e2d7" d="M14 13H17V20H14Z"/></svg>Home<span class="rq-nav-tip" aria-hidden="true"></span></a><a href="/projects/" class="active" aria-current="page"><svg class="rq-nav-art" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#151823" d="M1 4H10V5H12V6H21V9H24V13H23V17H22V21H1Z"/><path fill="#ff7657" d="M2 5H9V6H11V7H20V9H6V12H5V15H4V18H2Z"/><path fill="#fff3d9" d="M4 8H19V9H6V11H4Z"/><path fill="#ffcd59" d="M7 10H22V13H21V16H20V19H4V16H5V13H6V11H7Z"/><path fill="#fff3d9" d="M7 10H21V11H7ZM6 11H7V13H6Z"/><path fill="#151823" d="M8 13H14V14H8ZM8 15H12V16H8Z"/></svg>Projects<span class="rq-nav-tip" aria-hidden="true"></span></a><a href="/archives/"><svg class="rq-nav-art" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#151823" d="M5 1H21V22H5V21H3V3H5Z"/><path fill="#91e2d7" d="M5 3H19V16H5Z"/><path fill="#151823" d="M7 3H8V16H7ZM10 6H18V11H10Z"/><path fill="#ffcd59" d="M3 5H6V7H3ZM3 12H6V14H3Z"/><path fill="#fff3d9" d="M11 7H17V10H11ZM5 18H19V20H5Z"/><path fill="#ff7657" d="M13 17H17V23H16V22H14V23H13Z"/></svg>Blog<span class="rq-nav-tip" aria-hidden="true"></span></a><a href="/about/"><svg class="rq-nav-art" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#151823" d="M1 13H2V7H6V9H9V7H11V5H14V8H16V10H18V12H21V13H23V19H20V20H2V19H1Z"/><path fill="#ff7657" d="M3 9H5V10H10V8H12V7H13V9H15V11H17V13H20V14H22V16H3Z"/><path fill="#fff3d9" d="M4 11H6V12H8V13H10V12H12V13H11V15H7V14H6V13H4ZM2 16H19V15H22V17H19V18H2Z"/><path fill="#151823" d="M12 10H14V11H12ZM14 12H16V13H14Z"/><path fill="#91e2d7" d="M2 14H5V15H2ZM12 17H17V18H12Z"/></svg>About<span class="rq-nav-tip" aria-hidden="true"></span></a><a href="/#rq-orbit-panel-8" class="rq-contact-link" aria-haspopup="dialog" aria-controls="rq-contact-dialog"><svg class="rq-nav-art" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#151823" d="M3 4H23V20H3V16H1V14H3V12H0V10H3Z"/><path fill="#fff3d9" d="M5 6H21V18H5Z"/><path fill="#151823" d="M5 7H7V8H9V9H11V11H9V10H7V9H5ZM21 7H19V8H17V9H15V11H17V10H19V9H21Z"/><path fill="#ffcd59" d="M5 16H7V15H9V14H10V16H8V17H5ZM21 16H19V15H17V14H16V16H18V17H21Z"/><path fill="#ff7657" d="M10 10H12V11H14V10H16V13H15V14H14V15H12V14H11V13H10Z"/><path fill="#91e2d7" d="M0 10H6V11H0ZM1 14H5V15H1Z"/></svg>Contact<span class="rq-nav-tip" aria-hidden="true"></span></a>
+      </nav>
+      <div class="rq-nav-tools">
+        <a class="rq-language-button" href="/zh/projects/quan-rpc/" hreflang="zh-CN" aria-label="Switch to Chinese" title="Switch to Chinese"><span lang="zh-CN">中文</span></a>
+        <button class="rq-search-button" type="button" aria-label="Search site" title="Search site (Ctrl / ⌘ K)" aria-haspopup="dialog" aria-controls="rq-search" aria-keyshortcuts="Control+k Meta+k /"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+        <button class="rq-theme-button" type="button" aria-label="Switch to light theme" aria-pressed="false">
+          <svg class="rq-sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+          <svg class="rq-moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20.4 14.5A9 9 0 0 1 9.5 3.6 9 9 0 1 0 20.4 14.5Z"/></svg>
+        </button>
+        <button class="rq-menu-button" type="button" aria-label="Toggle navigation" aria-controls="rq-primary" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </header>
+  <main id="rq-main" tabindex="-1">
+    <article class="rq-file" data-palette="2" aria-labelledby="project-title">
+      <div class="rq-file-top">
+        <a href="/projects/#quan-rpc">← All projects</a>
+        <a class="rq-share-project" href="/projects/quan-rpc/" data-title="Quan-RPC" data-cover="/images/tickets/quan-rpc-en.9137ef34fe94.png"
+      data-alt="Quan-RPC · Distributed systems · Java · pixel illustration" aria-label="Share Quan-RPC" aria-haspopup="dialog" aria-controls="rq-project-share">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/>
+      </svg>Share</a>
+      </div>
+      <div class="rq-file-hero rq-file-sample">
+        <header>
+          <div class="rq-file-index"><svg class="rq-project-icon" aria-hidden="true" viewBox="-1 -1 24 24" shape-rendering="crispEdges"><path fill="#151823" d="M6 0h10v1H6ZM5 1h1v4H5ZM16 1h1v4H16ZM11 2h1v2H11ZM6 5h10v1H6ZM9 6h1v1H9ZM12 6h1v1H12ZM4 7h5v1H4ZM13 7h5v1H13ZM3 8h1v3H3ZM18 8h1v3H18ZM6 9h10v1H6ZM6 10h1v1H6ZM15 10h1v1H15ZM0 11h10v1H0ZM12 11h10v1H12ZM0 12h1v3H0ZM9 12h1v3H9ZM12 12h1v3H12ZM21 12h1v3H21ZM6 13h1v1H6ZM18 13h1v1H18ZM0 15h10v1H0ZM12 15h10v1H12ZM0 16h1v3H0ZM9 16h1v3H9ZM12 16h1v3H12ZM21 16h1v3H21ZM6 17h1v1H6ZM18 17h1v1H18ZM0 19h10v1H0ZM12 19h10v1H12ZM2 20h2v1H2ZM6 20h2v1H6ZM14 20h2v1H14ZM18 20h2v1H18Z"/><path fill="#fff3d7" d="M6 2h1v2H6ZM12 2h1v2H12ZM1 13h1v1H1ZM13 13h1v1H13ZM1 16h7v1H1ZM13 16h7v1H13ZM1 17h1v1H1ZM13 17h1v1H13Z"/><path fill="var(--print)" d="M7 2h4v2H7ZM13 2h2v2H13ZM10 6h2v1H10ZM9 7h4v2H9ZM4 9h2v2H4ZM16 9h2v2H16ZM2 13h4v1H2ZM7 13h1v1H7ZM14 13h4v1H14ZM19 13h1v1H19ZM2 17h4v1H2ZM7 17h1v1H7ZM14 17h4v1H14ZM19 17h1v1H19Z"/><path fill="#8993ad" d="M15 2h1v2H15ZM6 4h10v1H6ZM8 13h1v1H8ZM20 13h1v1H20ZM1 14h8v1H1ZM13 14h8v1H13ZM8 16h1v2H8ZM20 16h1v2H20ZM1 18h8v1H1ZM13 18h8v1H13Z"/><path fill="#fff" d="M6 1h10v1H6ZM4 8h5v1H4ZM13 8h5v1H13ZM1 12h8v1H1ZM13 12h8v1H13Z"/></svg> <span>03 / RPC Framework · 2025</span></div>
+          <h1 id="project-title">Quan-RPC</h1>
+          <p>Quan-RPC lets a Java client look up a service by name and call it directly over TCP. You can run it in Docker.</p>
+          
+        </header>
+        <section class="rq-example" aria-labelledby="example-heading">
+          <h2 id="example-heading">Who receives the call?</h2>
+          <div class="rq-example-note">Follow the packet from the address lookup to the call.</div>
+          <div class="rq-try-rpc">
+    <svg viewBox="0 0 480 198" role="img" aria-label="The client looks up the address in the registry and calls the server directly over TCP." fill="none">
+      <g class="rq-wire" stroke-linejoin="round">
+        <path d="M60 88V54H204" stroke-dasharray="6 5"/>
+        <path d="M109 125H374"/>
+        <path d="M367 118L374 125L367 132"/>
+      </g>
+      <g class="rq-packets">
+        <path data-leg="lookup" pathLength="100" d="M60 88V54H204"/>
+        <path data-leg="address" pathLength="100" d="M204 54H60V88"/>
+        <path data-leg="call" pathLength="100" d="M109 125H374"/>
+      </g>
+      <g shape-rendering="crispEdges" stroke="#23253c" stroke-width="3">
+        <!-- Client terminal and keyboard -->
+        <path fill="#8896af" d="M18 152H100V161H18ZM51 134H67V153H51Z"/>
+        <rect x="20" y="90" width="78" height="53" rx="4" fill="#92e2d5"/>
+        <path fill="#fff7dd" stroke="none" d="M23 92H96V96H23ZM21 154H80V157H21Z"/>
+        <path fill="#202a43" d="M28 99H90V134H28Z"/>
+        <path stroke="#8eead8" stroke-width="4" d="M37 108L45 116L37 124M52 124H66"/>
+        <path stroke="#ffcf54" d="M86 139H92"/>
+        <!-- Registry card file -->
+        <path fill="#8d96bf" d="M212 31H268V82H212Z"/>
+        <path fill="#fff5d4" d="M212 31H268V54H212ZM212 55H268V78H212Z"/>
+        <path stroke="#f19b65" stroke-width="4" d="M218 36H229M218 60H229"/>
+        <path d="M230 40V46H250V40M230 64V70H250V64"/>
+        <!-- Service host -->
+        <path fill="#828cb6" d="M384 101L396 89H448L460 101V160H384Z"/>
+        <path fill="#ff996e" d="M384 102H460V120H384ZM384 120H460V138H384ZM384 138H460V156H384Z"/>
+        <path stroke="#fff1c5" d="M386 105H458M386 123H458M386 141H458"/>
+        <path stroke-width="5" d="M392 112H419M392 130H419M392 148H419"/>
+        <path stroke="#144b52" stroke-width="5" d="M440 112H445M449 112H454M440 130H445M449 130H454M440 148H445M449 148H454"/>
+      </g>
+      <g text-anchor="middle" fill="currentColor" font-family="var(--rq-mono)" font-size="22">
+        <text x="60" y="188">Client</text>
+        <text x="240" y="21">Registry</text>
+        <text x="422" y="188">Server</text>
+        <text x="240" y="113" fill="var(--tone)">add(2, 3)</text>
+        <text x="240" y="154" font-size="20">TCP</text>
+      </g>
+    </svg>
+    <div class="rq-trace-controls">
+      <button type="button" hidden data-replay="Replay">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 1L15 8L3 15Z" fill="currentColor"/></svg>
+        <span>Run call</span>
+      </button>
+      <span role="status" aria-atomic="true"
+        data-lookup="The client asks where the service runs."
+        data-address="The registry sends the address back."
+        data-call="The client sends add(2, 3) to the server."
+        data-done="The registry supplies the address. The call goes straight to the server.">The client looks up the address in the registry and calls the server directly over TCP.</span>
+    </div>
+  </div>
+        </section>
+        <div class="rq-file-resources">
+          <div class="rq-file-actions">
+    
+    <a href="/#rq-orbit-panel-4">Walkthrough ↗</a>
+    <a href="https://github.com/RunnerQuan/Quan-RPC-Framework" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+          <a class="rq-file-image" href="/images/projects/quan-rpc.webp" target="_blank" rel="noopener" aria-controls="rq-gallery" aria-haspopup="dialog" aria-label="Enlarge image · Quan-RPC">
+      <img src="/images/projects/quan-rpc.webp" alt="Quan-RPC framework architecture diagram" width="1738" height="1185" fetchpriority="high" decoding="async">
+      <span aria-hidden="true">View screenshot ↗</span>
+    </a>
+        </div>
+      </div>
+      <dl class="rq-file-facts">
+    <div><dt>My role</dt><dd>Backend engineer</dd></div>
+    <div><dt>The problem</dt><dd>How does a client find a service that’s still online?</dd></div>
+    <div><dt>My approach</dt><dd>I built a registry, heartbeat checks and a custom protocol over TCP.</dd></div>
+    <div><dt>Results</dt><dd>Source code · Architecture diagram</dd></div>
+  </dl>
+      <div class="rq-file-tags"><span>Java 11</span><span>TCP</span><span>RPC</span></div>
+      <footer>
+        <a class="rq-stub" data-palette="1" href="/projects/biasbreaker-career/" rel="prev">
+      <span class="rq-stub-art" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" shape-rendering="crispEdges"><path fill="#576496" d="M14 9H54V13H58V17H62V21H66V86H62V89H14V86H10V13H14Z"/><path fill="#fff0c9" d="M14 6H52V10H56V14H60V18H64V82H61V84H13V81H10V10H14Z"/><path fill="#fffff0" d="M14 6h38v3H14ZM10 10h3v69H10ZM13 9h2v2H13Z"/><path fill="#e1ad84" d="M48 8H53V13H58V18H64V26H52V24H48Z"/><path fill="#ffcc57" d="M50 6H54V10H58V14H62V18H65V22H50Z"/><path fill="#fffff0" d="M50 6h2v14H50ZM52 20h12v2H52Z"/><path fill="#28274e" d="M19 15h20v2h2v20h-2v2h-20v-2h-2v-20h2Z"/><path fill="#3dc8bc" d="M20 16h18v2h2v18h-2v2h-18v-2h-2v-18h2Z"/><path fill="#191831" d="M25 18h8v3h3v8h-3v3h-8v-3h-3v-8h3Z"/><path fill="#e1ad84" d="M26 22h6v2h2v7h-2v2h-6v-2h-2v-7h2Z"/><path fill="#fff0c9" d="M24 23H28V22H30V24H33V29H31V31H27V29H24Z"/><path fill="#614798" d="M20 38V35H23V33H27V34H31V33H35V35H38V38Z"/><path fill="#28274e" d="M44 29h14v3H44ZM44 34h10v2H44ZM18 44h30v3H18ZM18 51h18v2H18ZM18 57h14v2H18ZM18 63h23v2H18ZM18 72h35v2H18ZM18 77h19v2H18Z"/><path fill="#fb604b" d="M18 41h10v2H18ZM18 68h8v2H18Z"/><path fill="#191831" d="M67 62H75V65H79V69H83V73H87V77H91V85H88V89H84V91H77V87H73V83H69V79H65V75H62V68Z"/><path fill="#ad3746" d="M66 68H75V70H79V74H83V78H88V85H85V88H79V85H75V81H71V77H67V73H65Z"/><path fill="#fb604b" d="M71 70H76V72H79V75H82V78H86V83H83V85H79V82H76V79H73V76H71Z"/><path fill="#ffcc57" d="M75 73h3v3H75ZM78 76h3v3H78ZM81 79h3v3H81Z"/><path fill="#b5f7ff" d="M68 71h6v5H68ZM73 68h4v5H73Z"/><path fill="#191831" d="M31 53h50v1H31ZM31 52h50v1H31ZM31 54h50v1H31ZM31 51h50v1H31ZM31 55h50v1H31ZM31 50h50v1H31ZM31 56h50v1H31ZM31 49h50v1H31ZM31 57h50v1H31ZM31 48h50v1H31ZM32 58h48v1H32ZM32 47h48v1H32ZM32 59h48v1H32ZM32 46h48v1H32ZM32 60h48v1H32ZM32 45h48v1H32ZM32 61h48v1H32ZM32 44h48v1H32ZM33 62h46v1H33ZM33 43h46v1H33ZM33 63h46v1H33ZM33 42h46v1H33ZM34 64h44v1H34ZM34 41h44v1H34ZM34 65h44v1H34ZM34 40h44v1H34ZM35 66h42v1H35ZM35 39h42v1H35ZM36 67h40v1H36ZM36 38h40v1H36ZM36 68h40v1H36ZM36 37h40v1H36ZM37 69h38v1H37ZM37 36h38v1H37ZM38 70h36v1H38ZM38 35h36v1H38ZM39 71h34v1H39ZM39 34h34v1H39ZM40 72h32v1H40ZM40 33h32v1H40ZM42 73h28v1H42ZM42 32h28v1H42ZM43 74h26v1H43ZM43 31h26v1H43ZM45 75h22v1H45ZM45 30h22v1H45ZM47 76h18v1H47ZM47 29h18v1H47ZM51 77h10v1H51ZM51 28h10v1H51Z"/><path fill="#167895" d="M33 53h46v1H33ZM33 52h46v1H33ZM33 54h46v1H33ZM33 51h46v1H33ZM33 55h46v1H33ZM33 50h46v1H33ZM33 56h46v1H33ZM33 49h46v1H33ZM33 57h46v1H33ZM33 48h46v1H33ZM34 58h44v1H34ZM34 47h44v1H34ZM34 59h44v1H34ZM34 46h44v1H34ZM34 60h44v1H34ZM34 45h44v1H34ZM35 61h42v1H35ZM35 44h42v1H35ZM35 62h42v1H35ZM35 43h42v1H35ZM36 63h40v1H36ZM36 42h40v1H36ZM36 64h40v1H36ZM36 41h40v1H36ZM37 65h38v1H37ZM37 40h38v1H37ZM37 66h38v1H37ZM37 39h38v1H37ZM38 67h36v1H38ZM38 38h36v1H38ZM39 68h34v1H39ZM39 37h34v1H39ZM40 69h32v1H40ZM40 36h32v1H40ZM41 70h30v1H41ZM41 35h30v1H41ZM42 71h28v1H42ZM42 34h28v1H42ZM44 72h24v1H44ZM44 33h24v1H44ZM46 73h20v1H46ZM46 32h20v1H46ZM48 74h16v1H48ZM48 31h16v1H48ZM51 75h10v1H51ZM51 30h10v1H51Z"/><path fill="#83efcf" d="M34 51h44v1H34ZM34 50h44v1H34ZM34 52h44v1H34ZM34 49h44v1H34ZM34 53h44v1H34ZM34 48h44v1H34ZM34 54h44v1H34ZM34 47h44v1H34ZM34 55h44v1H34ZM34 46h44v1H34ZM35 56h42v1H35ZM35 45h42v1H35ZM35 57h42v1H35ZM35 44h42v1H35ZM35 58h42v1H35ZM35 43h42v1H35ZM36 59h40v1H36ZM36 42h40v1H36ZM36 60h40v1H36ZM36 41h40v1H36ZM37 61h38v1H37ZM37 40h38v1H37ZM37 62h38v1H37ZM37 39h38v1H37ZM38 63h36v1H38ZM38 38h36v1H38ZM39 64h34v1H39ZM39 37h34v1H39ZM39 65h34v1H39ZM39 36h34v1H39ZM40 66h32v1H40ZM40 35h32v1H40ZM41 67h30v1H41ZM41 34h30v1H41ZM43 68h26v1H43ZM43 33h26v1H43ZM44 69h24v1H44ZM44 32h24v1H44ZM46 70h20v1H46ZM46 31h20v1H46ZM48 71h16v1H48ZM48 30h16v1H48ZM51 72h10v1H51ZM51 29h10v1H51Z"/><path fill="#28274e" d="M37 52h38v1H37ZM37 51h38v1H37ZM37 53h38v1H37ZM37 50h38v1H37ZM37 54h38v1H37ZM37 49h38v1H37ZM37 55h38v1H37ZM37 48h38v1H37ZM38 56h36v1H38ZM38 47h36v1H38ZM38 57h36v1H38ZM38 46h36v1H38ZM38 58h36v1H38ZM38 45h36v1H38ZM39 59h34v1H39ZM39 44h34v1H39ZM39 60h34v1H39ZM39 43h34v1H39ZM40 61h32v1H40ZM40 42h32v1H40ZM40 62h32v1H40ZM40 41h32v1H40ZM41 63h30v1H41ZM41 40h30v1H41ZM42 64h28v1H42ZM42 39h28v1H42ZM43 65h26v1H43ZM43 38h26v1H43ZM44 66h24v1H44ZM44 37h24v1H44ZM45 67h22v1H45ZM45 36h22v1H45ZM47 68h18v1H47ZM47 35h18v1H47ZM49 69h14v1H49ZM49 34h14v1H49ZM52 70h8v1H52ZM52 33h8v1H52Z"/><path fill="#b5f7ff" d="M39 52h34v1H39ZM39 51h34v1H39ZM39 53h34v1H39ZM39 50h34v1H39ZM39 54h34v1H39ZM39 49h34v1H39ZM39 55h34v1H39ZM39 48h34v1H39ZM40 56h32v1H40ZM40 47h32v1H40ZM40 57h32v1H40ZM40 46h32v1H40ZM40 58h32v1H40ZM40 45h32v1H40ZM41 59h30v1H41ZM41 44h30v1H41ZM41 60h30v1H41ZM41 43h30v1H41ZM42 61h28v1H42ZM42 42h28v1H42ZM43 62h26v1H43ZM43 41h26v1H43ZM43 63h26v1H43ZM43 40h26v1H43ZM44 64h24v1H44ZM44 39h24v1H44ZM46 65h20v1H46ZM46 38h20v1H46ZM47 66h18v1H47ZM47 37h18v1H47ZM49 67h14v1H49ZM49 36h14v1H49ZM52 68h8v1H52ZM52 35h8v1H52Z"/><path fill="#68d4dc" d="M41 58H46V61H53V64H61V61H66V59H69V52H71V47H72V58H70V61H68V64H65V66H61V68H51V66H46V64H44V61H42Z"/><path fill="#28274e" d="M48 43h14v3H48ZM44 50h24v3H44ZM45 57h14v3H45Z"/><path fill="#ffcc57" d="M44 54h23v2H44Z"/><path fill="#fb604b" d="M54 50h12v3H54Z"/><path fill="#fffff0" d="M40 52V46H42V42H45V39H49V37H54V40H50V42H47V45H44V48H43V52Z"/><path fill="#fffff0" d="M42 54h3v3H42ZM64 62h3v2H64ZM67 59h2v3H67Z"/><g transform="translate(78 23)"><path fill="#ffcc57" d="M-1 -6H1V-3H2V-1H5V1H2V3H1V6H-1V3H-2V1H-5V-1H-2V-3H-1Z"/><path fill="#fffff0" d="M-1 -2h2v4H-1Z"/></g><g transform="translate(15 80)"><path fill="#83efcf" d="M-1 -6H1V-3H2V-1H5V1H2V3H1V6H-1V3H-2V1H-5V-1H-2V-3H-1Z"/><path fill="#fffff0" d="M-1 -2h2v4H-1Z"/></g></svg></span>
+      <span><small>← Previous project · 02</small><strong>BiasBreaker Career</strong>Responsible AI · Résumé review</span>
+    </a>
+        <a class="rq-stub" data-palette="0" href="/projects/talentflow/" rel="next">
+      <span class="rq-stub-art" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" shape-rendering="crispEdges"><path fill="#576496" d="M47 36V15H75V18H51V36H80V60H76V40H51V54H47ZM71 19H75V25H84V33H80V29H71Z"/><path fill="#b5f7ff" d="M50 15h23v1H50ZM73 21h1v5H73ZM55 36h21v1H55ZM76 36h1v14H76Z"/><g transform="translate(54 16)"><path fill="#191831" d="M-4 -6h8v2h2v8h-2v2h-8v-2h-2v-8h2Z"/><path fill="#ffcc57" d="M-3 -5h6v2h2v6h-2v2h-6v-2h-2v-6h2Z"/><path fill="#fffff0" d="M-3 -3h4v2H-3ZM-3 -1h2v2H-3Z"/></g><g transform="translate(73 16)"><path fill="#191831" d="M-4 -6h8v2h2v8h-2v2h-8v-2h-2v-8h2Z"/><path fill="#83efcf" d="M-3 -5h6v2h2v6h-2v2h-6v-2h-2v-6h2Z"/><path fill="#fffff0" d="M-3 -3h4v2H-3ZM-3 -1h2v2H-3Z"/></g><g transform="translate(81 36)"><path fill="#191831" d="M-4 -6h8v2h2v8h-2v2h-8v-2h-2v-8h2Z"/><path fill="#fb604b" d="M-3 -5h6v2h2v6h-2v2h-6v-2h-2v-6h2Z"/><path fill="#fffff0" d="M-3 -3h4v2H-3ZM-3 -1h2v2H-3Z"/></g><path fill="#614798" d="M13 19h44v4h4v58h-4v4h-44v-4h-4v-58h4Z"/><path fill="#9caadd" d="M11 18h44v4h4v56h-4v4h-44v-4h-4v-56h4Z"/><path fill="#fff0c9" d="M11 16h44v4h4v55h-4v4h-44v-4h-4v-55h4Z"/><path fill="#9a82e6" d="M12 19h42v2h2v53h-2v2h-42v-2h-2v-53h2Z"/><path fill="#28274e" d="M15 22h36v2h2v35h-2v2h-36v-2h-2v-35h2Z"/><path fill="#167895" d="M17 24h32v2h2v31h-2v2h-32v-2h-2v-31h2Z"/><path fill="#3dc8bc" d="M17 26h16v2H17ZM17 28h10v2H17ZM17 30h6v2H17ZM17 32h3v2H17Z"/><path fill="#191831" d="M23 43V36H25V33H28V30H37V32H41V35H43V44H41V48H37V50H41V51H44V54H47V59H19V54H22V52H26V50H29V48H25V43Z"/><path fill="#e1ad84" d="M25 39H29V37H33V36H35V38H38V39H41V43H39V46H36V51H30V46H27V43H25Z"/><path fill="#fff0c9" d="M26 39H29V38H33V37H35V39H38V44H36V46H29V44H26Z"/><path fill="#576496" d="M27 34h3v2H27ZM30 32h6v2H30Z"/><path fill="#191831" d="M29 40h2v2H29ZM35 40h2v2H35Z"/><path fill="#fb604b" d="M20 59V56H22V54H25V52H29V54H37V52H41V54H44V56H46V59Z"/><path fill="#fffff0" d="M28 51H31V52H35V51H38V53H36V55H34V57H32V55H30V53H28Z"/><path fill="#ef8839" d="M24 54h4v2H24ZM22 56h3v2H22Z"/><path fill="#fff0c9" d="M14 64h37v4H14ZM14 70h19v2H14Z"/><path fill="#614798" d="M36 70h9v2H36Z"/><path fill="#191831" d="M24 13h18v2h2v9h-2v2h-18v-2h-2v-9h2Z"/><path fill="#576496" d="M27 6h12v3h3v11h-3v3h-12v-3h-3v-11h3Z"/><path fill="#9caadd" d="M26 6h14v2h2v10h-2v2h-14v-2h-2v-10h2Z"/><path fill="#fffff0" d="M26 6h14v2H26ZM24 8h2v10H24Z"/><path fill="#28274e" d="M28 10h10v6H28Z"/><path fill="#b5f7ff" d="M28 16h10v1H28Z"/><path fill="#191831" d="M44 65h46v1H44ZM44 64h46v1H44ZM44 66h46v1H44ZM44 63h46v1H44ZM44 67h46v1H44ZM44 62h46v1H44ZM44 68h46v1H44ZM44 61h46v1H44ZM44 69h46v1H44ZM44 60h46v1H44ZM45 70h44v1H45ZM45 59h44v1H45ZM45 71h44v1H45ZM45 58h44v1H45ZM45 72h44v1H45ZM45 57h44v1H45ZM46 73h42v1H46ZM46 56h42v1H46ZM46 74h42v1H46ZM46 55h42v1H46ZM47 75h40v1H47ZM47 54h40v1H47ZM47 76h40v1H47ZM47 53h40v1H47ZM48 77h38v1H48ZM48 52h38v1H48ZM48 78h38v1H48ZM48 51h38v1H48ZM49 79h36v1H49ZM49 50h36v1H49ZM50 80h34v1H50ZM50 49h34v1H50ZM51 81h32v1H51ZM51 48h32v1H51ZM52 82h30v1H52ZM52 47h30v1H52ZM53 83h28v1H53ZM53 46h28v1H53ZM55 84h24v1H55ZM55 45h24v1H55ZM57 85h20v1H57ZM57 44h20v1H57ZM59 86h16v1H59ZM59 43h16v1H59ZM62 87h10v1H62ZM62 42h10v1H62Z"/><path fill="#167895" d="M46 65h42v1H46ZM46 64h42v1H46ZM46 66h42v1H46ZM46 63h42v1H46ZM46 67h42v1H46ZM46 62h42v1H46ZM46 68h42v1H46ZM46 61h42v1H46ZM46 69h42v1H46ZM46 60h42v1H46ZM47 70h40v1H47ZM47 59h40v1H47ZM47 71h40v1H47ZM47 58h40v1H47ZM47 72h40v1H47ZM47 57h40v1H47ZM48 73h38v1H48ZM48 56h38v1H48ZM48 74h38v1H48ZM48 55h38v1H48ZM49 75h36v1H49ZM49 54h36v1H49ZM49 76h36v1H49ZM49 53h36v1H49ZM50 77h34v1H50ZM50 52h34v1H50ZM51 78h32v1H51ZM51 51h32v1H51ZM52 79h30v1H52ZM52 50h30v1H52ZM53 80h28v1H53ZM53 49h28v1H53ZM54 81h26v1H54ZM54 48h26v1H54ZM55 82h24v1H55ZM55 47h24v1H55ZM57 83h20v1H57ZM57 46h20v1H57ZM59 84h16v1H59ZM59 45h16v1H59ZM62 85h10v1H62ZM62 44h10v1H62Z"/><path fill="#83efcf" d="M47 63h40v1H47ZM47 62h40v1H47ZM47 64h40v1H47ZM47 61h40v1H47ZM47 65h40v1H47ZM47 60h40v1H47ZM47 66h40v1H47ZM47 59h40v1H47ZM48 67h38v1H48ZM48 58h38v1H48ZM48 68h38v1H48ZM48 57h38v1H48ZM48 69h38v1H48ZM48 56h38v1H48ZM48 70h38v1H48ZM48 55h38v1H48ZM49 71h36v1H49ZM49 54h36v1H49ZM49 72h36v1H49ZM49 53h36v1H49ZM50 73h34v1H50ZM50 52h34v1H50ZM51 74h32v1H51ZM51 51h32v1H51ZM51 75h32v1H51ZM51 50h32v1H51ZM52 76h30v1H52ZM52 49h30v1H52ZM53 77h28v1H53ZM53 48h28v1H53ZM54 78h26v1H54ZM54 47h26v1H54ZM56 79h22v1H56ZM56 46h22v1H56ZM57 80h20v1H57ZM57 45h20v1H57ZM59 81h16v1H59ZM59 44h16v1H59ZM63 82h8v1H63ZM63 43h8v1H63Z"/><path fill="#3dc8bc" d="M50 64h34v1H50ZM50 63h34v1H50ZM50 65h34v1H50ZM50 62h34v1H50ZM50 66h34v1H50ZM50 61h34v1H50ZM50 67h34v1H50ZM50 60h34v1H50ZM51 68h32v1H51ZM51 59h32v1H51ZM51 69h32v1H51ZM51 58h32v1H51ZM51 70h32v1H51ZM51 57h32v1H51ZM52 71h30v1H52ZM52 56h30v1H52ZM52 72h30v1H52ZM52 55h30v1H52ZM53 73h28v1H53ZM53 54h28v1H53ZM54 74h26v1H54ZM54 53h26v1H54ZM54 75h26v1H54ZM54 52h26v1H54ZM55 76h24v1H55ZM55 51h24v1H55ZM57 77h20v1H57ZM57 50h20v1H57ZM58 78h18v1H58ZM58 49h18v1H58ZM60 79h14v1H60ZM60 48h14v1H60ZM63 80h8v1H63ZM63 47h8v1H63Z"/><path fill="#167895" d="M52 65h30v1H52ZM52 64h30v1H52ZM52 66h30v1H52ZM52 63h30v1H52ZM52 67h30v1H52ZM52 62h30v1H52ZM52 68h30v1H52ZM52 61h30v1H52ZM53 69h28v1H53ZM53 60h28v1H53ZM53 70h28v1H53ZM53 59h28v1H53ZM53 71h28v1H53ZM53 58h28v1H53ZM54 72h26v1H54ZM54 57h26v1H54ZM55 73h24v1H55ZM55 56h24v1H55ZM55 74h24v1H55ZM55 55h24v1H55ZM56 75h22v1H56ZM56 54h22v1H56ZM57 76h20v1H57ZM57 53h20v1H57ZM59 77h16v1H59ZM59 52h16v1H59ZM60 78h14v1H60ZM60 51h14v1H60ZM63 79h8v1H63ZM63 50h8v1H63Z"/><path fill="#fff0c9" d="M54 63H57V60H60V63H63V66H66V63H69V60H72V57H75V54H78V57H81V60H78V63H75V66H72V69H69V72H66V75H63V72H60V69H57V66H54Z"/><path fill="#fffff0" d="M50 54h2v6H50ZM52 51h3v4H52ZM55 49h4v3H55ZM59 47h4v2H59Z"/><g transform="translate(12 12)"><path fill="#ffcc57" d="M-1 -6H1V-3H2V-1H5V1H2V3H1V6H-1V3H-2V1H-5V-1H-2V-3H-1Z"/><path fill="#fffff0" d="M-1 -2h2v4H-1Z"/></g><g transform="translate(84 77)"><path fill="#ffcc57" d="M-1 -6H1V-3H2V-1H5V1H2V3H1V6H-1V3H-2V1H-5V-1H-2V-3H-1Z"/><path fill="#fffff0" d="M-1 -2h2v4H-1Z"/></g></svg></span>
+      <span><small>Next project → · 04</small><strong>TalentFlow</strong>AI agents · Skills matching</span>
+    </a>
+      </footer>
+    </article>
+  </main>
+  <dialog id="rq-gallery" aria-labelledby="rq-gallery-title">
+    <div class="rq-gallery-bar">
+      <span id="rq-gallery-title" aria-live="polite"></span>
+      <span class="rq-map-help" id="rq-map-help">Tap map to pan<small>Arrow keys to pan</small></span>
+      <button type="button" data-overview aria-labelledby="rq-map-help" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight"><img alt="" draggable="false"><i></i></button>
+      <button type="button" data-zoom aria-pressed="false" aria-label="Zoom image">+</button>
+      <button type="button" autofocus aria-label="Close preview"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <a class="rq-original" target="_blank" rel="noopener" aria-label="Open original image"></a>
+    
+  </dialog>
+  <dialog id="rq-project-share" aria-labelledby="rq-share-heading">
+    <div class="rq-share-box">
+      <div class="rq-share-head">
+        <h2 id="rq-share-heading">Share project</h2>
+        <button type="button" data-close autofocus aria-label="Close sharing">×</button>
+      </div>
+      <img width="1200" height="630" alt="">
+      <div class="rq-share-row">
+        <input type="text" readonly aria-label="Project link">
+        <button type="button" data-copy><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9z M5 15H3V3h11v2"/></svg>Copy link</button>
+      </div>
+      <div class="rq-share-foot">
+        <a data-download download><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Save PNG</a>
+        <a data-visit hidden><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h7v7m0-7L9 15m0-10H4v15h15v-5"/></svg>Open page</a>
+        <button type="button" data-share hidden><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M6 11H4v10h16V11h-2"/></svg>Share…</button>
+      </div>
+      <span role="status"></span>
+    </div>
+  </dialog>
+  <dialog id="rq-contact-dialog" aria-labelledby="rq-contact-heading"><div class="rq-card-mail">
+    <div class="rq-postprint" aria-hidden="true"></div>
+    <div class="rq-letter">
+      <div class="rq-postmark" aria-hidden="true">
+        <svg viewBox="0 0 110 66" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="77" cy="33" r="31"/><circle cx="77" cy="33" r="26"/>
+          <path d="M1 26q10 -6 22 0t23 0t19 0m-64 8q10 -6 22 0t23 0t19 0m-64 8q10 -6 22 0t23 0t19 0"/>
+          <path d="M73 31v-5h5v-5h10v5h5v10h-5v5H78v-5h-5z" fill="currentColor" stroke="none"/>
+          <path d="M66 40l31-15q8-2-2 5L75 40q-20 7-9 0Z"/>
+        </svg>
+      </div>
+      <span class="rq-recipient">To &nbsp;·&nbsp; Jiequan Zheng</span>
+      <h2 id="rq-contact-heading">Say hi<span>.</span></h2>
+      <p>Tried one of my projects? Found a great running route? I’d love to hear about it.</p>
+      <div class="rq-email" data-rq-contact>
+    <a class="rq-address" href="mailto:runnerquan@foxmail.com">runnerquan@foxmail.com</a>
+    <button hidden class="rq-copy-email" type="button" title="Copy email address" aria-label="Copy email address">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></g><path class="rq-copied-tick" d="m4 12 5 5L20 6"/></svg>
+    </button>
+    <span class="rq-copy-status" role="status"></span>
+  </div>
+      <div class="rq-mail-actions">
+        <a href="mailto:runnerquan@foxmail.com"><svg viewBox="0 0 22 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="2" width="20" height="14" rx="1"/><path d="m1 3 10 7 10-7"/></svg>Write an email</a>
+        <a href="https://github.com/RunnerQuan" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <button type="button" class="rq-contact-close" aria-label="Close contact"><svg viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8"><path d="M4 4l12 12M4 16 16 4"/></svg></button>
+  </div></dialog><dialog id="rq-search" aria-label="Search site" data-index="/search.json?v=768fcec29e8b" data-runtime="/js/runnerquan-search.93fbde103b83.js" data-icons="/images/search.db9f2a371d34.svg">
+    <div class="rq-finder">
+      <div class="rq-query">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges"><path fill-rule="evenodd" d="M6 2h8v2h2v2h2v8h-2v2h2v2h2v2h2v3h-3v-2h-2v-2h-2v-2h-2v1H6v-2H4v-2H2V6h2V4h2zM7 5v1H5v8h2v1h6v-1h2V6h-2V5zM7 7h4v2H9v2H7z"/></svg>
+        <input type="search" aria-label="Search site" placeholder="Search projects, guides, posts…" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" aria-controls="rq-matches" autofocus>
+        <button type="button" class="rq-clear" aria-label="Clear search" hidden>×</button>
+        <button type="button" class="rq-dismiss" aria-label="Close search"><span>Esc</span><span>Close</span></button>
+      </div>
+      <div class="rq-kinds" role="group" aria-label="Filter results"><button type="button" data-kind="all" aria-pressed="true" disabled>All</button><button type="button" data-kind="project" aria-pressed="false" disabled>Projects</button><button type="button" data-kind="study" aria-pressed="false" disabled>Guides</button><button type="button" data-kind="post" aria-pressed="false" disabled>Posts</button><button type="button" data-kind="page" aria-pressed="false" disabled>Pages</button></div>
+      <div class="rq-results">
+        <div class="rq-total" role="status" aria-live="polite" aria-atomic="true">Loading…</div>
+        <div id="rq-matches"></div>
+        <div class="rq-miss" hidden>
+          <svg class="rq-search-art" viewBox="0 0 168 112" aria-hidden="true"><use/></svg>
+          <strong>No matches</strong>
+          <div>Try another search</div>
+          <div><button type="button" data-try="PostureFit">PostureFit</button><button type="button" data-try="RPC">RPC</button><button type="button" data-try="Hexo">Hexo</button></div>
+        </div>
+        <div class="rq-offline" role="alert" hidden>
+          <strong>Search couldn’t load</strong>
+          <button type="button" data-retry>Retry</button>
+          <a href="/archives/">Browse posts ↗</a>
+        </div>
+      </div>
+      <div class="rq-keys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> Move</span><span><kbd>Enter</kbd> Open</span><span><kbd>Ctrl</kbd> / <kbd>⌘</kbd> <kbd>K</kbd> Search site</span></div>
+    </div>
+  </dialog>
+  <script src="/js/runnerquan-single.219b6a20fef0.js" defer></script>
+  <script src="/js/runnerquan-try-rpc.c673847770a2.js" defer></script>
+</body>
+</html>

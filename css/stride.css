@@ -1,0 +1,12 @@
+/* The first pose is visible even with scripts or motion disabled. */
+@media (prefers-reduced-motion: no-preference) {
+  .rq-stride > g {
+    animation: rq-stride var(--rq-stride-period, .68s) step-end infinite;
+    animation-delay: calc(var(--rq-stride-period, .68s) * var(--cel) / 12);
+    animation-play-state: var(--rq-play, paused);
+  }
+}
+@keyframes rq-stride {
+  0% { visibility: visible; }
+  8.333333%, 100% { visibility: hidden; }
+}

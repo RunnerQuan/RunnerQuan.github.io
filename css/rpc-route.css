@@ -1,0 +1,12 @@
+.rq-rpc [data-phase] { opacity:0; transition:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .is-active-panel .rpc-pulse {
+    transform-box:fill-box;
+    transform-origin:center;
+    animation:rpc-listen 1.8s ease-out infinite var(--rq-flow,paused);
+  }
+  @keyframes rpc-listen { to { transform:scale(6); opacity:0; } }
+  .is-active-panel .rq-rpc .rq-transit { animation-duration:1.7s; }
+  .is-active-panel .rq-rpc [data-phase="2"] .rq-transit { animation-duration:2.8s; }
+  .is-active-panel .rq-rpc .rpc-return { animation-delay:-1.4s; }
+}

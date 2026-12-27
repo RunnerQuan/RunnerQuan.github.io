@@ -1,0 +1,52 @@
+/* Leave the last panel in the same scroll order as the other seven. */
+.rq-home-page .rq-orbit-footer {
+  position:relative; display:grid; grid-template-rows:1fr auto; gap:2rem;
+  padding:clamp(6.5rem,13svh,10rem) max(7vw,3rem) 4rem;
+  background:radial-gradient(ellipse at 33% 52%,#3e3a732e,transparent 67%),var(--shade,var(--rq-bg));
+}
+.rq-finish { width:min(100%,74rem); align-self:center; justify-self:center; }
+.rq-signature {
+  display:flex; align-items:center; justify-self:center; gap:2rem; width:min(100%,74rem);
+  border-top:1px solid var(--rq-line); padding-top:1rem; color:var(--rq-text-2);
+  font:1rem/1.45 var(--rq-mono);
+}
+.rq-signature a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none; }
+.rq-signature a:hover,.rq-signature a:focus-visible { text-decoration:underline; text-underline-offset:5px; }
+.rq-footer-signal {
+  display:flex; flex:1; gap:4px; height:26px; align-items:end;
+  color:var(--signal,var(--rq-accent));
+}
+.rq-footer-signal span { width:4px; height:40%; background:currentColor; transform-origin:bottom; }
+.rq-footer-signal span:nth-child(2n) { height:68%; }
+.rq-footer-signal span:nth-child(3) { height:100%; }
+.rq-footer-signal span:last-child { height:24%; }
+@media(max-width:800px) {
+  .rq-home-page .rq-orbit-footer { padding:5.5rem 1.1rem 3.5rem; gap:1rem; }
+  .rq-signature { width:min(100%,28rem); gap:.7rem; justify-content:space-between; padding-top:.5rem; font-size:.93rem; }
+  .rq-footer-signal { display:none; }
+}
+@media(max-width:360px) {
+  .rq-home-page .rq-orbit-footer { padding-inline:.68rem; }
+  .rq-signature { font-size:.82rem; }
+}
+@media(max-width:800px) and (max-height:750px) {
+  .rq-home-page .rq-orbit-footer { gap:.55rem; padding-block:4.5rem 1rem; }
+  .rq-home-page .rq-finish .rq-card-mail { gap:10px; padding:18px; }
+  .rq-home-page .rq-finish .rq-postprint { max-width:calc((100svh - 27rem)*1.5); min-width:160px; margin:auto; }
+  .rq-finish .rq-letter h2 { margin-block:.3rem; }
+  .rq-signature { padding-top:.2rem; }
+}
+/* Make both email actions visible at the fragment landing in landscape. */
+@media(min-width:600px) and (max-width:980px) and (max-height:550px) {
+  .rq-home-page .rq-orbit-footer { padding:4.5rem 1.15rem 2.8rem; gap:.6rem; }
+  .rq-home-page .rq-finish .rq-card-mail { grid-template-columns:1fr 1.1fr; padding:16px; gap:16px; width:min(100%,49rem); margin:auto; }
+  .rq-home-page .rq-finish .rq-postprint { width:100%; max-width:clamp(190px,87svh,22rem); margin:auto; }
+  .rq-finish .rq-recipient,.rq-finish .rq-postmark { display:none; }
+  .rq-finish .rq-letter { padding:0; }
+  .rq-finish .rq-letter h2,html:lang(zh-CN) .rq-finish .rq-letter h2 { font-size:1.6rem; margin:0 0 .3rem; }
+  .rq-finish .rq-letter p { font-size:.96rem; line-height:1.35; }
+  .rq-finish .rq-email { margin:.2rem 0 1.45rem; gap:2px; }
+  .rq-finish .rq-letter .rq-address,.rq-finish .rq-mail-actions a { font-size:1rem; }
+  .rq-finish .rq-mail-actions { gap:1rem; }
+  .rq-signature { width:min(100%,49rem); padding:0; }
+}

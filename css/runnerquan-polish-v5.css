@@ -333,8 +333,7 @@ button:focus-visible,
   background: rgba(143, 231, 255, 0.08) !important;
 }
 
-.rq-about-page .rq-about-actions a,
-.rq-footer-links a {
+.rq-about-page .rq-about-actions a {
   min-height: 44px;
 }
 

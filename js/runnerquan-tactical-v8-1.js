@@ -13,7 +13,7 @@
   const zh = document.documentElement.lang === 'zh-CN';
   const moduleNames = zh
     ? { home: '首页', projects: '项目', blog: '博客', about: '关于我', footer: '联系我' }
-    : { home: 'HOME', projects: 'PROJECTS', blog: 'TRANSMISSION', about: 'OPERATOR', footer: 'SIGNAL' };
+    : { home: 'HOME', projects: 'PROJECTS', blog: 'TRANSMISSION', about: 'OPERATOR', footer: 'CONTACT' };
   const ready = zh ? '系统就绪' : 'SYSTEM / READY';
   const routeNames = { archives: '归档', about: '关于我', projects: '项目', tags: '标签', categories: '分类' };
 

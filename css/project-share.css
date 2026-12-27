@@ -1,0 +1,76 @@
+.rq-project-card-meta .rq-share-project { margin-block:-.55rem; }
+.rq-projects-page .rq-case-title h3 a { text-decoration:none; color:inherit; }
+.rq-projects-page .rq-case-title h3 a:hover { text-decoration:underline; text-underline-offset:.16em; }
+html body .rq-share-project {
+  display:inline-flex; align-items:center; gap:.45rem; margin-left:auto; min-height:44px;
+  color:var(--tone)!important; font:1rem var(--rq-mono); text-decoration:none; letter-spacing:0; text-transform:none;
+}
+html body .rq-share-project:hover { text-decoration:underline; text-underline-offset:.2em; }
+html:has(#rq-project-share[open]) { overflow:hidden; }
+body:has(#rq-project-share[open]) .rq-reticle { visibility:hidden; }
+html body > #rq-project-share {
+  position:fixed!important; inset:0; margin:auto; padding:0;
+  width:min(38rem,100% - 1.5rem); max-width:none; max-height:calc(100dvh - 2rem); overflow:auto; overscroll-behavior:contain;
+  font:1rem/1.4 var(--rq-mono); color:var(--rq-text); background:var(--rq-paper);
+  border:1px solid var(--rq-line); border-radius:14px; box-shadow:0 18px 70px #08091645;
+}
+#rq-project-share::backdrop { background:#070821ae; }
+#rq-project-share [hidden] { display:none; }
+.rq-share-box { padding:.6rem 1.25rem .4rem; }
+.rq-share-head,.rq-share-row,.rq-share-foot { display:flex; align-items:center; gap:.7rem; }
+.rq-share-head { margin-bottom:.65rem; justify-content:space-between; }
+.rq-share-head h2 { margin:0; font:1.35rem var(--rq-mono); }
+.rq-share-box img { width:100%; height:auto; display:block; border-radius:6px; }
+.rq-share-box :is(button,input,a) { font:inherit; color:inherit; }
+.rq-share-box :is(button,a) {
+  display:inline-flex; justify-content:center; align-items:center; min-height:44px; min-width:44px;
+  border:none; background:none; padding:0; text-decoration:none; cursor:pointer;
+}
+.rq-share-box [data-close] { font-size:1.8rem; margin-right:-.6rem; }
+.rq-share-row { margin-top:1rem; gap:.5rem; }
+.rq-share-box svg { flex:none; }
+.rq-share-box [data-copy] { gap:.4rem; }
+.rq-share-row input { flex:1; min-width:0; height:44px; border:1px solid var(--rq-line); background:var(--rq-bg); border-radius:6px; padding:0 .75rem; }
+.rq-share-box [data-copy] { padding:0 .85rem; color:var(--rq-bg); background:var(--rq-accent); border-radius:6px; }
+.rq-share-foot { margin-top:.65rem; gap:.5rem; }
+.rq-share-foot :is(a,button) {
+  flex:1; gap:.5rem; border:1px solid var(--rq-line);
+  border-radius:6px; padding:.4rem .1rem; text-align:center;
+}
+.rq-share-foot svg { color:var(--rq-accent); }
+.rq-share-foot :is(a,button):hover { border-color:var(--rq-accent); }
+.rq-share-box [role=status] { display:block; color:var(--rq-accent); min-height:1.4em; }
+.rq-share-box :is(a,button):hover { text-decoration:underline; text-underline-offset:4px; }
+#rq-project-share :focus-visible, .rq-share-project:focus-visible { outline:2px solid var(--rq-accent); outline-offset:3px; }
+@media(max-width:520px) {
+  .rq-share-box { padding:.45rem .9rem; }
+  .rq-share-foot { gap:.4rem; font-size:.94rem; }
+  .rq-project-card-meta .rq-share-project { font-size:.85rem; gap:.25rem; }
+}
+@media(max-width:380px) {
+  .rq-share-foot { font-size:.87rem; }
+  .rq-projects-page .rq-project-card-meta {
+    display:grid; grid-template-columns:auto minmax(0,1fr) auto 44px;
+    gap:.35rem; letter-spacing:0; overflow-wrap:anywhere;
+  }
+  .rq-project-card-meta .rq-share-project { font-size:0; width:44px; justify-content:center; gap:0; }
+}
+@media (max-width:520px), (max-height:560px) {
+  .rq-share-foot :is(a,button) { flex-direction:column; gap:.2rem; font-size:.92em; }
+  .rq-share-box [data-copy] { padding-inline:.6rem; }
+}
+@media (max-height:560px) and (min-width:440px) {
+  .rq-share-box {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(15rem,1.15fr);
+    gap:0 .85rem; padding:.5rem .85rem 0;
+  }
+  .rq-share-box img { grid-area:1/1/5/2; align-self:center; margin-bottom:.5rem; }
+  .rq-share-head,.rq-share-row { margin:0 0 .4rem; gap:.4rem; }
+  .rq-share-foot { margin:0; gap:.35rem; font-size:.94rem; }
+  .rq-share-head h2 { font-size:1.18rem; }
+}
+@media (max-height:560px) and (max-width:439px) {
+  .rq-share-box img { max-height:max(64px,calc(100dvh - 16rem)); object-fit:contain; }
+  .rq-share-row { margin-top:.5rem; }
+}
+@media(prefers-reduced-motion:no-preference) { #rq-project-share[open] { animation:rqDeckEnter .18s ease-out; } }

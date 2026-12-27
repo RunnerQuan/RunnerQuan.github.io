@@ -1,0 +1,373 @@
+/* Projects. Use the same three inks as the project tickets and walkthroughs. */
+.rq-projects-page {
+  --print:#ff8065;
+  --tone:var(--print);
+  --sky:url(/images/run-dusk.png);
+  --paper:#0e1224;
+  --base:#060818;
+  --rq-bg:var(--base);
+  --rq-paper:var(--paper);
+  --rq-accent:var(--tone);
+  --rq-text:#fff6e6;
+  --rq-text-2:#d3d6e5;
+  --rq-text-3:#afb6ce;
+  --rq-line:#ffffff30;
+}
+html[data-rq-theme=light] .rq-projects-page {
+  --base:#faf6ed;
+  --paper:#fffcf5;
+  --sky:url(/images/run-dawn.png);
+  --rq-text:#211f2a;
+  --rq-text-2:#464454;
+  --rq-text-3:#5d5864;
+  --rq-line:#332a2438;
+}
+.rq-projects-page :is(.rq-collection a,.rq-project-showcase,.rq-sources a,.rq-project-index a) {
+  --print:#ff8065;
+  --tone:var(--print);
+  --rq-accent:var(--tone);
+}
+/* The first rail link points back to the index, not to a project. */
+.rq-projects-page :is(.rq-collection a,.rq-project-showcase,.rq-sources a):nth-of-type(3n+2),
+.rq-projects-page .rq-project-index a:nth-of-type(3n) { --print:#7dd8c9; }
+.rq-projects-page :is(.rq-collection a,.rq-project-showcase,.rq-sources a):nth-of-type(3n),
+.rq-projects-page .rq-project-index a:nth-of-type(3n+4) { --print:#ffcd59; }
+html[data-rq-theme=light] :is(.rq-projects-page,.rq-collection a,.rq-project-showcase,.rq-sources a,.rq-project-index a) { --tone:#ac381f; }
+html[data-rq-theme=light] :is(.rq-collection a,.rq-project-showcase,.rq-sources a):nth-of-type(3n+2),
+html[data-rq-theme=light] .rq-project-index a:nth-of-type(3n) { --tone:#006757; }
+html[data-rq-theme=light] :is(.rq-collection a,.rq-project-showcase,.rq-sources a):nth-of-type(3n),
+html[data-rq-theme=light] .rq-project-index a:nth-of-type(3n+4) { --tone:#805000; }
+html body.rq-inner-page.rq-projects-page { background:var(--base)!important; }
+html:not([data-scene=orbit]) .rq-projects-page :is(.rq-system-grid,.rq-tactical-hud,.rq-panel-code,.rq-panel-corners),
+#project-overview :is(.rq-panel-code,.rq-panel-corners),
+.rq-projects-page .rq-media-scan { display:none; }
+.rq-projects-page .rq-projects-main { padding-bottom:5rem; }
+.rq-projects-page #project-overview {
+  max-width:none!important;
+  padding:0!important;
+  margin:0!important;
+  text-align:left;
+  overflow:visible;
+}
+#project-overview::before,#project-overview::after { content:none!important; }
+.rq-collection-cover {
+  position:relative;
+  isolation:isolate;
+  min-height:clamp(14rem,34svh,23rem);
+  display:grid;
+  justify-items:start;
+  align-content:center;
+}
+.rq-collection-cover::before {
+  content:"";
+  position:absolute;
+  inset:0 0 0 30%;
+  z-index:-1;
+  background:var(--sky) right 36% / 100% auto no-repeat;
+  image-rendering:pixelated;
+  mask-image:linear-gradient(90deg,transparent,black 28% 95%,transparent),
+    linear-gradient(transparent,black 11% 85%,transparent);
+  mask-composite:intersect;
+}
+html[data-scene=orbit] .rq-collection-cover::before {
+  background-image:url(/images/runnerquan-cockpit-1064.webp);
+  background-size:contain;
+  background-position:70% center;
+}
+html[data-scene=orbit][data-rq-theme=light] .rq-collection-cover::before {
+  background-image:url(/images/runnerquan-moon-detail.webp);
+  background-size:auto 125%;
+  mix-blend-mode:multiply;
+  filter:invert(1);
+}
+#project-overview h1 {
+  font-size:clamp(2rem,4.35vw,4.25rem)!important;
+  margin:0;
+  text-shadow:0 4px 0 color-mix(in srgb,var(--tone) 52%,transparent);
+}
+#project-overview .rq-collection-cover p {
+  color:var(--rq-text-2);
+  font:clamp(.95rem,1.28vw,1.2rem)/1.5 var(--rq-sans);
+  margin:1.15rem 0 .5rem;
+}
+/* Keep the screens and drawer labels aligned with the 600 × 240 desk. */
+.rq-workbench {
+  container-type:inline-size;
+  display:flex;
+  position:absolute;
+  right:2%;
+  bottom:0;
+  width:min(53%,clamp(30rem,66svh,42rem));
+  aspect-ratio:5/2;
+  justify-content:center;
+  gap:6.333%;
+}
+.rq-workbench:has(a:nth-of-type(2):last-child) { gap:34.666%; }
+.rq-workbench-art { position:absolute; width:100%; inset:0; pointer-events:none; }
+.rq-workbench a {
+  position:relative;
+  top:19.1667%;
+  height:76%;
+  width:22%;
+  text-decoration:none;
+  text-align:center;
+  --screen:#ff8065;
+}
+.rq-workbench a:nth-of-type(2) { --screen:#7dd8c9; }
+.rq-workbench a:nth-of-type(3) { --screen:#ffcd59; }
+.rq-workbench a:focus-visible { outline:3px solid #fff; box-shadow:0 0 0 5px #171b33; outline-offset:0; }
+.rq-workbench a svg { display:block; width:100%; color:var(--screen); }
+#project-overview .rq-workbench a span {
+  display:block;
+  position:absolute;
+  top:89%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;
+  font:clamp(.72rem,3cqw,1.12rem)/1 var(--rq-mono);
+  color:#fff4d2!important;
+}
+.rq-workbench a:is(:focus-visible,:hover) svg { filter:drop-shadow(0 0 5px var(--screen)); }
+#project-overview .rq-workbench a:is(:focus-visible,:hover) span { color:var(--screen)!important; }
+@media (prefers-reduced-motion:no-preference) {
+  .rq-workbench a svg { transition:transform .18s ease; }
+  .rq-workbench a:is(:focus-visible,:hover) svg { transform:translateY(-4%); }
+  .rq-mug-steam { animation:rq-steam 3s steps(7) infinite; }
+  @keyframes rq-steam { 0% { opacity:0; } 30% { opacity:1; } 100% { opacity:0; transform:translateY(-9px); } }
+}
+html .rq-projects-page .rq-collection-info a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  color:var(--rq-accent)!important;
+  text-underline-offset:5px;
+}
+.rq-collection-info,.rq-collection-info h2 { display:flex; align-items:center; gap:.8rem; }
+.rq-collection-info {
+  margin-top:clamp(1rem,4svh,3rem);
+  justify-content:space-between;
+  color:var(--rq-text-2);
+  font:1rem/1.4 var(--rq-mono);
+  padding-bottom:1rem;
+}
+.rq-collection-info h2 { margin:0; font:1.4rem/1.3 var(--rq-mono); }
+.rq-collection-info h2::before {
+  content:"";
+  width:1.1em;
+  height:.73em;
+  background:linear-gradient(90deg,#ff8065 25%,transparent 25% 37%,#7dd8c9 37% 63%,transparent 63% 75%,#ffcd59 75%);
+  transform:skew(-16deg);
+}
+.rq-collection-info small { font:.85rem var(--rq-mono); color:var(--rq-text-3); }
+.rq-collection { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 clamp(1rem,2vw,2.5rem); }
+.rq-collection a {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  min-height:clamp(7rem,16svh,10.5rem);
+  gap:clamp(.65rem,1.25vw,1.2rem);
+  padding:.65rem .2rem;
+  text-decoration:none;
+  color:var(--rq-text);
+  border-top:1px solid var(--rq-line);
+}
+.rq-collection a:is(:hover,:focus-visible),.rq-sources a:is(:hover,:focus-visible) {
+  border-color:var(--tone);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--tone) 12%,transparent),transparent);
+}
+.rq-project-icon { width:clamp(3rem,5.25vw,5rem); height:auto; }
+.rq-collection a span { display:grid; gap:.4rem; }
+.rq-collection strong { font:clamp(1rem,1.55vw,1.55rem)/1.14 var(--rq-mono); overflow-wrap:anywhere; }
+html .rq-projects-page .rq-collection em { font:normal clamp(.85rem,1.02vw,1rem)/1.3 var(--rq-mono); color:var(--rq-text-3)!important; }
+.rq-collection small,.rq-sources small { font:.67rem/1.4 var(--rq-pixel); color:var(--tone); }
+.rq-collection i,.rq-sources i { font:normal 1.2rem var(--rq-mono); color:var(--tone); }
+@media(prefers-reduced-motion:no-preference) {
+  .rq-collection a:is(:hover,:focus-visible) svg { animation:rq-pick .36s steps(5); }
+  @keyframes rq-pick { 45% { transform:translateY(-8px) rotate(-6deg); } 80% { transform:translateY(1px); } }
+}
+/* Let the artwork breathe. The flow is the caption, outside the image. */
+.rq-projects-page.rq-motion-ready .rq-project-showcase:target {
+  transform:none;
+  transition-property:opacity,border-color,background;
+}
+.rq-projects-page .rq-projects-section { margin-top:clamp(2rem,11svh,8rem)!important; }
+html .rq-projects-page :is(.rq-project-showcase,.rq-project-atlas) {
+  background:var(--paper)!important;
+  box-shadow:none;
+  border-radius:6px!important;
+  border-color:var(--rq-line)!important;
+}
+.rq-projects-page :is(.rq-project-shot,.rq-project-showcase,.rq-project-atlas)::before,
+.rq-projects-page .rq-project-shot::after { content:none; }
+html .rq-projects-page .rq-project-shot {
+  align-content:center;
+  gap:1.3rem;
+  padding:clamp(.9rem,2.1vw,2rem);
+  background:radial-gradient(color-mix(in srgb,var(--tone) 26%,transparent) .85px,transparent 1px) center/8px 8px,
+    color-mix(in srgb,var(--print) 10%,var(--paper))!important;
+}
+.rq-project-shot a[data-preview] { position:relative; }
+.rq-projects-page .rq-project-shot a[data-preview] img {
+  filter:none!important;
+  box-shadow:0 0 0 1px #18152636,0 5px 0 color-mix(in srgb,var(--print) 60%,transparent);
+}
+.rq-project-shot a[data-preview] span {
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  justify-content:flex-end;
+  margin:1.1rem 0 0;
+  font:.9rem var(--rq-mono);
+  color:var(--tone);
+}
+.rq-project-shot a[data-preview] { text-decoration:none; }
+.rq-project-shot a[data-preview]:hover span { text-decoration:underline; text-underline-offset:4px; }
+html .rq-projects-page .rq-project-flow { justify-content:center; gap:.55rem; margin:0; }
+html .rq-projects-page .rq-project-flow span {
+  min-height:0;
+  padding:0;
+  opacity:1;
+  animation:none;
+  font:.9rem/1.4 var(--rq-mono);
+  border:0;
+  color:var(--rq-text-2);
+  background:none;
+}
+html .rq-projects-page .rq-project-flow span + span::before { content:"→"; margin-right:.55rem; color:var(--tone); }
+.rq-projects-page .rq-project-card-meta { font-size:.8rem; align-items:center; letter-spacing:.07em; }
+.rq-projects-page .rq-project-card-meta span:first-child {
+  color:#151823!important;
+  font:.72rem/1 var(--rq-pixel);
+  padding:6px;
+  background:var(--print);
+}
+.rq-projects-page .rq-project-showcase-copy h3 { line-height:1.32; text-wrap:balance; }
+.rq-projects-page .rq-project-showcase-copy p { color:var(--rq-text-2); }
+.rq-projects-page .rq-project-evidence { background:var(--rq-line); border:0; border-radius:0; border-block:1px solid var(--rq-line); }
+.rq-projects-page .rq-project-evidence div { background:var(--paper); }
+.rq-projects-page .rq-project-evidence dt { font-size:.8rem; letter-spacing:.05em; }
+.rq-projects-page .rq-project-evidence dd { font-size:.92rem; color:var(--rq-text-2); }
+.rq-projects-page .rq-tags span { background:none; border-color:var(--rq-line); }
+html .rq-projects-page .rq-project-links a:first-child {
+  color:#151823!important;
+  background:var(--print)!important;
+  border-color:var(--print)!important;
+}
+.rq-projects-page .rq-project-links a { min-height:44px; padding-inline:.65rem; }
+.rq-projects-page .rq-project-links { gap:.5rem; }
+.rq-projects-page .rq-project-showcase-copy > .rq-project-links { order:1; }
+.rq-projects-page main [tabindex="-1"]:focus-visible { outline:2px solid var(--tone); outline-offset:4px; }
+html .rq-projects-page .rq-project-index a.is-current {
+  background:var(--tone)!important;
+  border-color:var(--tone)!important;
+  box-shadow:none;
+}
+html .rq-projects-page .rq-project-index a.is-current :is(b,em) { color:var(--base)!important; }
+.rq-project-index a:not(.is-current) :is(b,em) { color:var(--rq-text-2); }
+.rq-project-index a:first-child b { font:1.3rem/1 var(--rq-mono); }
+.rq-project-index a:first-child.is-current { visibility:hidden; }
+.rq-projects-page .rq-project-atlas { align-items:center; scroll-margin-top:10rem; }
+.rq-sources a {
+  display:flex;
+  align-items:center;
+  padding:.65rem;
+  min-height:48px;
+  gap:1rem;
+  text-decoration:none;
+  font:1.1rem var(--rq-mono);
+  color:var(--rq-text);
+  border-top:1px solid var(--rq-line);
+}
+.rq-sources a:last-child { border-bottom:1px solid var(--rq-line); }
+.rq-sources i { margin-left:auto; }
+@media (max-width:1380px) {
+  .rq-projects-page .rq-project-index { margin:0 auto; position:fixed; inset:5rem 0 auto; padding:4px; }
+  .rq-projects-page .rq-projects-shell::before { height:5rem; }
+  html[data-rq-panel=project-overview] .rq-projects-page .rq-project-index:not(:focus-within) { visibility:hidden; }
+  .rq-projects-page .rq-project-index a { min-height:44px; }
+  .rq-projects-page .rq-project-index a em { font-size:.85rem; }
+}
+@media (min-width:981px) and (max-width:1380px) {
+  .rq-projects-page .rq-project-index { justify-content:safe center; gap:4px; }
+  .rq-collection-cover { min-height:clamp(13rem,35svh,21rem); }
+  .rq-project-showcase .rq-project-links:has(a:nth-child(4)) a { flex:1 1 44%; justify-content:center; }
+  .rq-projects-page .rq-projects-main { padding-top:1.1rem!important; }
+  .rq-projects-page .rq-project-showcase { scroll-margin-top:156px; }
+}
+@media (max-width:980px) {
+  .rq-projects-page .rq-projects-shell { padding-top:4rem; }
+  .rq-projects-page .rq-projects-shell::before,.rq-projects-page .rq-nav { height:4rem; }
+  .rq-projects-page .rq-nav nav { top:4rem; max-height:calc(100dvh - 4.5rem); overflow:auto; }
+  .rq-projects-page .rq-project-index { top:4rem; gap:2px; justify-content:safe center; }
+  .rq-projects-page .rq-project-index a:is(:link,:visited) { display:grid; grid-template-columns:1fr; flex:1 0 34px; max-width:4rem; }
+  .rq-projects-page .rq-project-index a em { display:none; }
+  .rq-projects-page .rq-project-showcase { scroll-margin-top:8rem; }
+  .rq-collection { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .rq-collection-cover { min-height:clamp(10rem,27vw,16rem); }
+  .rq-collection a { min-height:6.5rem; }
+  .rq-collection strong { font-size:1.2rem; }
+  .rq-projects-page .rq-project-showcase-copy { display:contents; }
+  .rq-projects-page .rq-project-showcase { grid-template-columns:minmax(0,1fr); gap:1rem; padding:1.2rem; }
+  .rq-case-title { order:-1; }
+  .rq-projects-page .rq-project-showcase-copy h3 { font-size:clamp(1.25rem,4.85vw,2rem); }
+  .rq-projects-page .rq-project-meta-line { margin-top:.4rem; }
+  .rq-projects-page .rq-project-card-meta { margin-bottom:.7rem; }
+  .rq-projects-page .rq-project-showcase-copy p { margin:0; line-height:1.6; }
+  .rq-projects-page .rq-project-links { margin:0!important; gap:.6rem; }
+  .rq-projects-page .rq-project-showcase-copy > .rq-project-links { order:0; }
+  .rq-projects-page .rq-project-links a { padding-inline:.65rem; }
+  .rq-projects-page .rq-project-evidence { margin:0; }
+  .rq-projects-page .rq-project-evidence div { padding:.75rem; }
+  html .rq-projects-page .rq-project-shot { gap:.7rem; padding:.8rem; }
+  .rq-project-shot a[data-preview] span { margin:.9rem 0 0; }
+  .rq-projects-page .rq-project-atlas { gap:1.4rem; margin-top:2rem; }
+  .rq-project-atlas .rq-project-links { padding-top:1rem; }
+}
+@media (max-width:660px) {
+  .rq-projects-page .rq-projects-main { width:calc(100% - 2rem); }
+  .rq-collection { grid-template-columns:1fr; }
+  .rq-collection-cover {
+    min-height:0;
+    grid-template-columns:auto 1fr;
+    align-items:center;
+    row-gap:.7rem;
+  }
+  .rq-workbench { grid-column:1/-1; position:relative; right:0; width:100%; }
+  .rq-collection-cover::before {
+    inset:19% -3% 0;
+    background-size:cover;
+    background-position:60% 24%;
+    mask-image:linear-gradient(90deg,transparent,black 9% 91%,transparent),
+      linear-gradient(transparent,black 17% 70%,transparent);
+  }
+  #project-overview h1 { font-size:clamp(1.18rem,5.65vw,2.15rem)!important; }
+  #project-overview:lang(zh-CN) h1 { font-size:2.1rem!important; }
+  #project-overview .rq-collection-cover p { margin:0; justify-self:end; font-size:clamp(.78rem,3.5vw,1rem); }
+  .rq-collection-info { margin-top:.45rem; font-size:.9rem; padding-bottom:.15rem; }
+  .rq-collection-info h2 { font-size:1.08rem; gap:.45rem; }
+  .rq-collection-info small { display:none; }
+  .rq-collection a { min-height:clamp(4.85rem,10svh,6rem); gap:.8rem; }
+  .rq-collection a span { grid-template-columns:auto 1fr; align-items:center; gap:.3rem .65rem; }
+  .rq-collection small { font-size:.55rem; }
+  .rq-collection strong { font-size:clamp(.98rem,4.5vw,1.2rem); }
+  .rq-collection em { grid-column:1/-1; }
+  .rq-project-icon { width:46px; }
+  .rq-projects-page .rq-project-showcase { padding:1rem; }
+  .rq-projects-page .rq-projects-main .rq-project-flow { display:none; }
+  .rq-projects-page .rq-project-shot { margin-inline:-1rem; }
+  .rq-projects-page .rq-project-links a { flex:1 1 auto; justify-content:center; padding-inline:.4rem; font-size:.86rem; }
+  .rq-project-showcase .rq-project-links a { flex-basis:44%; text-align:center; text-wrap:balance; }
+  .rq-projects-page .rq-project-evidence div { display:grid; grid-template-columns:24% 1fr; gap:.65rem; padding:.75rem 0; }
+  .rq-projects-page .rq-project-evidence dt { line-height:1.4; }
+  .rq-projects-page .rq-project-atlas { padding:1.25rem; }
+  .rq-sources a { padding-inline:0; font-size:1rem; }
+}
+@media (max-width:380px) {
+  .rq-collection-info { flex-wrap:wrap; gap:.4rem; }
+  .rq-projects-page .rq-project-showcase .rq-project-links a { padding-inline:.15rem; font-size:.81rem; }
+  .rq-collection-info h2 { white-space:nowrap; }
+  .rq-collection a { gap:.55rem; }
+  .rq-collection a i { display:none; }
+  .rq-projects-page .rq-project-evidence div { grid-template-columns:4.1rem 1fr; }
+  .rq-projects-page .rq-project-evidence dt { letter-spacing:0; }
+}

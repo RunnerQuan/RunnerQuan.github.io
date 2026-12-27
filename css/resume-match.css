@@ -1,0 +1,5 @@
+/* The four notes occupy one space. Keep only the current annotation visible. */
+svg.rq-resume > [data-phase] {
+  opacity: 0;
+  transition: none;
+}

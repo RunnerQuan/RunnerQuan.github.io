@@ -1,0 +1,93 @@
+/* The three lanes share the inks from the notebook covers. */
+html:not([data-scene=orbit]) .rq-home-page #projects {
+  --ink: #151823;
+  background: var(--shade) !important;
+}
+html:not([data-scene=orbit]) #projects .rq-section-head h2::before {
+  content: "";
+  display: inline-block;
+  width: .94em;
+  height: .72em;
+  margin-right: .45em;
+  transform: skew(-18deg);
+  background: linear-gradient(90deg,#ff7657 26%,transparent 26% 37%,#7dd8c9 37% 63%,transparent 63% 74%,#ffcd59 74%);
+}
+html:not([data-scene=orbit]) #projects .rq-project-card {
+  --print: #ff8065;
+  --stock: #ffefdf;
+  --rq-text: var(--ink);
+  --rq-text-2: #374052;
+  --rq-text-3: #505565;
+  --rq-accent: var(--ink);
+  color: var(--ink);
+  background: var(--stock) !important;
+  border-color: var(--ink) !important;
+  border-radius: 5px !important;
+  box-shadow: 0 3px var(--print) !important;
+}
+html:not([data-scene=orbit]) #projects .rq-project-card:nth-child(3n+2) {
+  --print: #7dd8c9;
+  --stock: #e1f4ed;
+}
+html:not([data-scene=orbit]) #projects .rq-project-card:nth-child(3n) {
+  --print: #ffcd59;
+  --stock: #fff2ce;
+}
+/* Leave the bright paper for daylight. At night the lettering and edges carry the color. */
+html:not([data-scene=orbit]):not([data-rq-theme=light]) #projects .rq-project-card {
+  --ink: #fff6e6;
+  --stock: color-mix(in srgb,var(--print) 5%,#101225);
+  --rq-text-2: #d3d6e5;
+  --rq-text-3: #b3b7cb;
+  --rq-accent: var(--print);
+  border-color: color-mix(in srgb,var(--print) 48%,#101225) !important;
+}
+html:not([data-scene=orbit]):not([data-rq-theme=light]) #projects .rq-project-card-visual {
+  border-color: #ffffff55;
+  background: radial-gradient(#fff5e72b .7px,transparent .9px) center/6px 6px,
+    color-mix(in srgb,var(--print) 16%,var(--stock));
+}
+html:not([data-scene=orbit]) #projects .rq-project-card:is(:hover,:focus-within) {
+  box-shadow: 0 6px var(--print) !important;
+}
+html:not([data-scene=orbit]) #projects .rq-project-card:has(:focus-visible) {
+  outline-color: var(--signal);
+}
+html:not([data-scene=orbit]) #projects .rq-project-card-visual {
+  border-bottom-style: dashed;
+  border-color: #15182377;
+  background: radial-gradient(#1518232e .7px,transparent .9px) center/6px 6px,
+    color-mix(in srgb,var(--print) 32%,var(--stock));
+}
+@media (max-width:640px), (max-width:980px) and (max-height:540px) {
+  html:not([data-scene=orbit]) #projects .rq-project-card-visual { border-right-style: dashed; }
+}
+@media (max-width:400px) {
+  html:not([data-scene=orbit]) #projects .rq-section-head h2::before { content: none; }
+}
+html:not([data-scene=orbit]) #projects .rq-project-card-visual img {
+  filter: drop-shadow(0 1px 2px #15182336);
+}
+html:not([data-scene=orbit]) #projects .rq-card-heading { column-gap: 7px; }
+html:not([data-scene=orbit]) #projects .rq-card-index {
+  padding: 5px 4px 4px;
+  font: .64rem/1 var(--rq-pixel) !important;
+  border: 0;
+  color: #151823 !important;
+  background: var(--print);
+}
+html:not([data-scene=orbit]) #projects .rq-case-link { color: var(--ink) !important; }
+html:not([data-scene=orbit]) #projects .rq-tags span {
+  clip-path: none;
+  background: transparent !important;
+  border-color: color-mix(in srgb,var(--ink) 25%,transparent) !important;
+  color: var(--rq-text-2) !important;
+}
+html:not([data-scene=orbit]) #projects .rq-demo-link {
+  color: var(--ink) !important;
+  text-decoration: underline var(--print) 3px;
+  text-underline-offset: 3px;
+}
+html:not([data-scene=orbit]) #projects .rq-demo-link:is(:hover,:focus-visible) {
+  text-decoration-color: currentColor;
+}

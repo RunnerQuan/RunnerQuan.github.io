@@ -1,0 +1,235 @@
+/* One landscape for each theme. Keep the road surface aligned with the sprite. */
+html[data-scene=orbit] :is(.rq-city,.rq-freeze),
+html:not([data-scene=orbit]) #home :is(.rq-window,.rq-deck-trigger) { display:none; }
+html:not([data-scene=orbit]) .rq-home-page {
+  --river:url(/images/run-dusk.png);
+  --track:url(/images/run-track-dusk.png);
+  --shade:#050717;
+  --signal:#ff7959;
+  --lane:#ffce8b;
+  --finish:#050717dd;
+}
+html[data-rq-theme=light]:not([data-scene=orbit]) .rq-home-page {
+  --river:url(/images/run-dawn.png);
+  --track:url(/images/run-track-dawn.png);
+  --shade:#faf6ed;
+  --signal:#b64123;
+  --lane:#fff8cc;
+  --finish:#faf6edeb;
+}
+.rq-landmark,
+html:not([data-scene=orbit]) #home:has(.rq-signpost:not([hidden])) .rq-intro { display:none; }
+html:not([data-scene=orbit]) #home:has(.rq-signpost:not([hidden])) .rq-landmark { display:inline; }
+.rq-city {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  background:var(--shade);
+}
+.rq-river {
+  position:absolute;
+  inset:0;
+  image-rendering:pixelated;
+  container-type:size;
+  --runner-cqh:34;
+  --runner-limit:26cqw;
+  --runner-size:min(calc(var(--runner-cqh) * 1cqh),var(--runner-limit));
+  --rq-play:paused;
+}
+.is-active-panel .rq-river,.rq-city.in-view .rq-river { --rq-play:var(--rq-stride-state,running); }
+.rq-skyline {
+  position:absolute;
+  inset:0;
+  background:var(--river) 74% center / cover;
+}
+.rq-ferry {
+  position:absolute;
+  top:58.6%;
+  left:45%;
+  width:18cqh;
+}
+.rq-track {
+  position:absolute;
+  inset:65% auto 0 0;
+  /* One extra repeat, always at the same scale as the 640 × 360 skyline. */
+  --tile:calc(100cqh * 292 / 360);
+  width:calc(100% + var(--tile));
+  background:var(--track) 0 bottom / var(--tile) 100% repeat-x;
+}
+.rq-city::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,var(--shade) 2%,var(--finish) 39%,transparent 65%),
+    linear-gradient(var(--finish), transparent 22% 79%,var(--finish) 100%);
+}
+.rq-river::after {
+  /* Keep the 24cqh repeat proportional to the runner on narrow screens. */
+  --lane-ratio:calc(24 / var(--runner-cqh));
+  --lane-repeat:calc(var(--runner-size) * var(--lane-ratio));
+  content:"";
+  position:absolute;
+  width:calc(100% + var(--lane-repeat));
+  height:max(2px,.48cqh);
+  top:85.5%;
+  background:linear-gradient(to right,var(--lane) 34%,transparent 34%) 0 0 / var(--lane-repeat) 100%;
+}
+.rq-jump {
+  position:absolute;
+  bottom:16.5%;
+  left:74%;
+  transform:translateX(-50%);
+  width:var(--runner-size);
+  background:none;
+  padding:0;
+  border:0;
+  cursor:pointer;
+  color:inherit;
+}
+.rq-jump:disabled { pointer-events:none; }
+.rq-stride { display:block; width:100%; transform-origin:bottom; }
+.rq-scenes button:focus-visible,.rq-jump:focus-visible { outline:2px solid var(--rq-accent); outline-offset:4px; }
+.rq-jump::before {
+  content:"";
+  position:absolute;
+  inset:93% 10% 1%;
+  background:#070b1d99;
+  border-radius:50%;
+}
+.rq-scenes:not([hidden]) { display:flex; align-items:center; gap:1.25rem; margin-top:2rem; }
+.rq-scenes button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.55rem;
+  min-height:44px;
+  background:none;
+  padding:0;
+  border:0;
+  font:inherit;
+  font-size:.96rem;
+  color:var(--rq-text-2);
+  cursor:pointer;
+  transition:color .2s;
+}
+.rq-scenes svg { width:1.25rem; fill:none; stroke:currentColor; stroke-width:1.45; }
+.rq-scenes button:hover, .rq-scenes [data-scenery][aria-pressed=true] { color:var(--rq-accent); }
+.rq-scenes [data-scenery][aria-pressed=true] { text-decoration:underline; text-underline-offset:7px; }
+.rq-scenes .rq-freeze { width:44px; margin-left:-.65rem; }
+.rq-freeze::before { content:""; width:4px; height:12px; border-inline:3px solid currentColor; box-sizing:content-box; }
+.rq-freeze[aria-pressed=true]::before { width:0; height:0; border:7px solid transparent; border-left:11px solid currentColor; translate:4px; }
+#home .rq-kicker { letter-spacing:.07em!important; color:var(--rq-text-2)!important; margin-bottom:1.3rem; }
+#home h1 { white-space:nowrap; text-shadow:none!important; }
+#home h1 span { display:inline-block; }
+html:not([data-scene=orbit]) .rq-home-page :is(.rq-nav,#home,#projects,#blog,#about,.rq-orbit-progress,.rq-reticle) {
+  --rq-accent:var(--signal);
+  --rq-accent-line:color-mix(in srgb,var(--signal) 36%,transparent);
+  --rq-accent-soft:color-mix(in srgb,var(--signal) 13%,transparent);
+}
+html:not([data-scene=orbit]) #home h1 span:nth-child(n+7) { color:var(--signal); }
+html:not([data-scene=orbit]) #home h1 { font-size:min(4.68vw,5.4rem)!important; }
+#home .rq-hero-cn { color:var(--rq-text-2)!important; text-wrap:pretty; }
+html:not([data-scene=orbit]) #home .rq-actions a { border-radius:5px!important; }
+html:not([data-scene=orbit]) #home .rq-actions a:not(:first-child) {
+  background:transparent!important;
+  border-color:transparent!important;
+  padding-inline:.55rem;
+}
+html:not([data-scene=orbit]) #home .rq-actions a:not(:first-child):hover { color:var(--signal)!important; }
+html:not([data-scene=orbit])[data-rq-panel=orbit-home] :is(.rq-tactical-hud,.rq-orbit-progress) { visibility:hidden; }
+html:not([data-scene=orbit])[data-rq-panel=orbit-home] .rq-nav:not(.rq-menu-open):not(.rq-nav-scrolled) {
+  background:none!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+html:not([data-scene=orbit])[data-rq-panel=orbit-home] .rq-nav::before { content:none; }
+@media(min-aspect-ratio:16/9) and (min-width:981px) {
+  .rq-river { left:auto; width:177.78svh; mask-image:linear-gradient(90deg,transparent,#000 36%); }
+}
+@media(max-width:1180px) and (min-width:981px) {
+  #home .rq-actions { gap:.6rem; }
+  html:not([data-scene=orbit]) #home .rq-actions a { padding-inline:.65rem; }
+}
+@media(max-width:980px) {
+  /* The floating lunar readout otherwise lands on the project launcher. */
+  html[data-rq-panel=orbit-home] .rq-home-page .rq-tactical-hud { visibility:hidden; }
+  html:not([data-scene=orbit]) #home {
+    justify-content:flex-start;
+    align-items:flex-start;
+    padding:clamp(5.5rem,13svh,10rem) 0 0;
+    gap:0;
+  }
+  html:not([data-scene=orbit]) #home .rq-hero-copy { width:88%!important; align-self:center; }
+  html:not([data-scene=orbit]) #orbit-home #home { background:var(--shade); }
+  html:not([data-scene=orbit]) #home::before { display:none; }
+  html:not([data-scene=orbit]) #home h1 { font-size:min(8.55vw,3.8rem)!important; }
+  .rq-city { position:relative; margin-top:-.75rem; width:100%; flex:1 0 max(16rem,42svh,56.25vw); }
+  .rq-skyline { background-position:81% center; }
+  .rq-city::after { background:linear-gradient(var(--shade),transparent 21% 85%,var(--shade)); }
+  .rq-river { --runner-cqh:39; --runner-limit:50cqw; }
+  .rq-jump { left:54%; }
+  #home .rq-kicker { margin-bottom:1rem; }
+  .rq-scenes:not([hidden]) { margin-top:.7rem; }
+  html:not([data-scene=orbit]) #home .rq-actions a:not(:first-child) { padding-inline:.35rem; }
+}
+@media(max-width:375px) {
+  .rq-scenes:not([hidden]) { gap:.8rem; }
+  .rq-scenes button { font-size:.86rem; gap:.35rem; white-space:nowrap; }
+  .rq-scenes svg { width:1.1rem; }
+  #home .rq-kicker { font-size:.8rem; letter-spacing:.025em!important; }
+  #home .rq-actions { gap:.22rem; }
+  #home .rq-hero-cn { font-size:.94rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #home h1 span { transition:transform 400ms cubic-bezier(.15,1.9,.43,1); }
+  #home h1 span:hover { transform:translateY(-.21em) rotate(-6deg); }
+  #home h1 span:hover + span,#home h1 span:has(+span:hover) { transform:translateY(-.08em); }
+  /* One stride covers 12 × 6 units in the 80-unit viewBox. */
+  .rq-river::after {
+    animation:rq-lane calc(var(--rq-stride-period,.68s) * var(--lane-ratio) * 80 / 72) linear infinite;
+  }
+  .rq-track { animation:rq-pass 2.45s linear infinite; }
+  .rq-ferry { animation:rq-cross 54s linear -29s infinite; }
+  .rq-track,.rq-river::after,.rq-ferry { animation-play-state:var(--rq-play); }
+  @keyframes rq-lane { to { transform:translateX(calc(-1 * var(--lane-repeat))); } }
+  @keyframes rq-pass { to { transform:translateX(calc(-1 * var(--tile))); } }
+  @keyframes rq-cross { from { transform:translateX(calc(-45cqw - 100%)); } to { transform:translateX(55cqw); } }
+  /* Zoom about the waterline. The quayside stays behind the rail even on phones. */
+  @supports (animation-timeline:scroll(root)) {
+    #home:not(:has(.rq-freeze[aria-pressed=true])) .rq-skyline {
+      transform-origin:65% 62%;
+      animation:rq-distance linear both;
+      animation-timeline:scroll(root);
+      animation-range:0 100svh;
+    }
+    @keyframes rq-distance { to { transform:translateY(4%) scale(1.08); } }
+  }
+}
+@media(prefers-reduced-motion:reduce) { .rq-scenes .rq-freeze { display:none; } }
+
+/* The city keeps the section shortcuts, with a quiet reading progress line. */
+html:not([data-scene=orbit]) .rq-home-page :is(.rq-orbit-progress b,.rq-system-grid,.rq-panel-corners,.rq-hud-status,.rq-hud-data,.rq-orbit-about-moon),
+html:not([data-scene=orbit]) .rq-home-page .rq-hud-track::after { display:none; }
+html:not([data-scene=orbit]) .rq-home-page .rq-tactical-hud {
+  inset:auto 0 0;
+  min-height:0;
+  pointer-events:none;
+  display:block;
+  clip-path:none;
+  border:none;
+  background:none!important;
+  box-shadow:none;
+}
+html:not([data-scene=orbit]) .rq-home-page .rq-hud-track {
+  display:block;
+  height:3px;
+  border:0;
+  background:none;
+}
+html:not([data-scene=orbit]) .rq-home-page .rq-hud-track::before {
+  height:3px;
+  top:0;
+  background:var(--signal);
+  box-shadow:none;
+}
