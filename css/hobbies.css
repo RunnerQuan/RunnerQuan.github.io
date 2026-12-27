@@ -93,6 +93,8 @@ html[data-scene=orbit] .rq-kit a span {
   background:var(--album-ink) var(--photo) center / cover;
   box-shadow:0 0 0 5px var(--rq-bg),0 0 0 6px color-mix(in srgb,var(--album-accent) 60%,transparent);
 }
+/* Keep the incoming shuttle in the round crop alongside the racket. */
+html[data-scene=orbit] .rq-kit [data-hobby=badminton] span { background-position:69% center; }
 html[data-scene=orbit] .rq-kit b { bottom:-.85em; --tab:var(--album-paper); }
 html[data-scene=orbit] .rq-kit a:is(:hover,:focus-visible) span { border-color:var(--tab); }
 @media (prefers-reduced-motion:no-preference) {
