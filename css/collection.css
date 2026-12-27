@@ -27,15 +27,19 @@ html[data-rq-theme=light] .rq-projects-page {
   --tone:var(--print);
   --rq-accent:var(--tone);
 }
-/* The first rail link points back to the index, not to a project. */
-.rq-projects-page :is(.rq-collection a,.rq-project-showcase,.rq-sources a):nth-of-type(3n+2),
+/* The rail starts with the index. Public repositories keep their original project colors. */
+.rq-projects-page :is(.rq-collection a,.rq-project-showcase):nth-of-type(3n+2),
+.rq-projects-page .rq-sources a[data-palette="1"],
 .rq-projects-page .rq-project-index a:nth-of-type(3n) { --print:#7dd8c9; }
-.rq-projects-page :is(.rq-collection a,.rq-project-showcase,.rq-sources a):nth-of-type(3n),
+.rq-projects-page :is(.rq-collection a,.rq-project-showcase):nth-of-type(3n),
+.rq-projects-page .rq-sources a[data-palette="2"],
 .rq-projects-page .rq-project-index a:nth-of-type(3n+4) { --print:#ffcd59; }
 html[data-rq-theme=light] :is(.rq-projects-page,.rq-collection a,.rq-project-showcase,.rq-sources a,.rq-project-index a) { --tone:#ac381f; }
-html[data-rq-theme=light] :is(.rq-collection a,.rq-project-showcase,.rq-sources a):nth-of-type(3n+2),
+html[data-rq-theme=light] :is(.rq-collection a,.rq-project-showcase):nth-of-type(3n+2),
+html[data-rq-theme=light] .rq-sources a[data-palette="1"],
 html[data-rq-theme=light] .rq-project-index a:nth-of-type(3n) { --tone:#006757; }
-html[data-rq-theme=light] :is(.rq-collection a,.rq-project-showcase,.rq-sources a):nth-of-type(3n),
+html[data-rq-theme=light] :is(.rq-collection a,.rq-project-showcase):nth-of-type(3n),
+html[data-rq-theme=light] .rq-sources a[data-palette="2"],
 html[data-rq-theme=light] .rq-project-index a:nth-of-type(3n+4) { --tone:#805000; }
 html body.rq-inner-page.rq-projects-page { background:var(--base)!important; }
 html:not([data-scene=orbit]) .rq-projects-page :is(.rq-system-grid,.rq-tactical-hud,.rq-panel-code,.rq-panel-corners),

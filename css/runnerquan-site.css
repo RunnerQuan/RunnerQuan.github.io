@@ -60,7 +60,7 @@ html[data-rq-theme='dark'] .rq-theme-button .rq-moon-icon { display: block; }
 /* Isolated moving layers: no inherited page-wide variables or live blur. */
 
 .rq-warp-edge { position: fixed !important; inset: 0; z-index: 110 !important; pointer-events: none; opacity: 0; contain: strict; will-change: opacity; background: radial-gradient(ellipse at 50% 48%, transparent 48%, rgba(143,231,255,.06) 82%, rgba(143,231,255,.13)); box-shadow: inset 0 0 5rem rgba(143,231,255,.1); }
-.rq-inner-page :is(.rq-nav, .rq-tactical-hud), .rq-inner-page .rq-nav nav { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background-color: rgba(5,9,12,.96); }
+.rq-inner-page .rq-tactical-hud { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background-color: rgba(5,9,12,.96); }
 .rq-inner-page .rq-hyperlane-progress, .rq-inner-page .rq-hyperlane-node { filter: none; }
 .rq-inner-page .rq-parallax-node { transition: opacity 500ms var(--rq-ease), filter 500ms var(--rq-ease) !important; }
 .rq-inner-page .rq-focus-surface.is-rq-focused { will-change: transform; }
@@ -95,7 +95,6 @@ html[data-rq-theme='light'] .rq-projects-page { background: var(--rq-bg) !import
 html[data-rq-theme='light'] :is(.rq-nav, .rq-project-card, .rq-proof-rail, .rq-project-shot, .rq-project-showcase-copy, .rq-tactical-hud, .rq-orbit-progress) { background: var(--rq-paper) !important; border-color: var(--rq-line) !important; box-shadow: none !important; }
 html[data-rq-theme='light'] :is(.rq-home-page, .rq-inner-page) :is(h1, h2, h3, p, a, strong, em, b, .rq-tags span, .rq-card-index, .rq-project-meta):not(:where(.rq-card-mail *, .rq-flight-deck *, .rq-file *)) { color: var(--rq-text-2) !important; }
 html[data-rq-theme='light'] body:is(.rq-home-page, .rq-inner-page) :is(h1, h2, h3, strong, .rq-brand):not(:where(.rq-card-mail *)) { color: var(--rq-text) !important; }
-html[data-rq-theme='light'] .rq-inner-page .rq-nav nav { background: var(--rq-paper) !important; }
 html[data-rq-theme='light'] .rq-home-page .rq-cockpit { display: none !important; }
 /* Day mode is drawn in ink on paper, instead of a negative of the night photo. */
 html[data-rq-theme='light'] .rq-day-orbit { display: block; position: absolute; z-index: 1; width: 46%; aspect-ratio: 1; left: 66.17%; top: 38.72%; transform: translate(-50%,-50%); color: var(--rq-accent); pointer-events: none; }
@@ -266,7 +265,7 @@ html .rq-home-page .rq-actions a:first-child:is(:hover,:focus-visible) { box-sha
   html[data-rq-theme='light'] .rq-deck-trigger { right: 12%; }
 }
 /* The currently selected case is readable before hover; narrow screens get a swipeable index. */
-.rq-projects-page .rq-nav { position:fixed; inset:0 0 auto; background-color:var(--rq-paper); }
+.rq-projects-page .rq-nav { position:fixed; inset:0 0 auto; }
 .rq-projects-shell { padding-top:5rem; }
 .rq-projects-shell::before {
   content:"";
@@ -289,7 +288,6 @@ html[data-rq-theme='light'] .rq-project-shot::after { box-shadow:none; }
 html[data-rq-theme='light'] .rq-project-links a { background:var(--rq-soft); border-color:var(--rq-line); }
 html[data-rq-theme='light'] .rq-projects-page .rq-project-links a:is(:hover,:focus-visible) { color:var(--rq-paper) !important; background:var(--rq-accent) !important; }
 @media (min-width:981px) {
-  .rq-projects-page .rq-nav nav { background:transparent; }
   .rq-projects-page .rq-projects-main { padding-top:clamp(1.5rem,5svh,4rem) !important; }
   .rq-projects-page .rq-projects-hero { scroll-margin-top: 10rem; }
   .rq-projects-page .rq-project-showcase { grid-template-columns:repeat(2,minmax(0,1fr)); }

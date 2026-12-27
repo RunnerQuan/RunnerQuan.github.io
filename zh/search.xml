@@ -1,6 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
+    <title>如何使用 Markdown 进行荧光高亮</title>
+    <url>/zh/2025/03/21/how-to-highlight-in-markdown/</url>
+    <content><![CDATA[<p>我在 Typora 里写下 <code>==记住这一句==</code>，看到的是 <mark>记住这一句</mark>。发到博客上，底色没了，等号倒是一个没少。</p>
+<p>输入一句话，挑个笔色，就能复制对应的代码。</p>
+
+<h1 id="修改渲染器让-hexo-博客支持等号高亮"><a class="markdownIt-Anchor" href="#修改渲染器让-hexo-博客支持等号高亮"></a> 修改渲染器让 Hexo 博客支持等号高亮</h1>
+<p>我以前的笔记里有不少 <code>==重点==</code>，不想一篇篇改。要让 Hexo 也认得这对标记，得看它用哪个渲染器。</p>
+<p>打开博客根目录的 <code>package.json</code>。如果用的是 <code>hexo-renderer-marked</code>，可以在这个目录里运行下面两条命令。</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm uninstall hexo-renderer-marked</span><br><span class="line">npm install hexo-renderer-markdown-it-plus@1.0.6</span><br></pre></td></tr></table></figure>
+<p>本站用的 <a class="link"   href="https://github.com/CHENXCHEN/hexo-renderer-markdown-it-plus#advanced-options" >1.0.6 版渲染器<i class="fas fa-external-link-alt"></i></a> 默认启用了 <code>markdown-it-mark</code>。装好后重启 Hexo 就能试，不用另外安装插件，也不用往 <code>_config.yml</code> 里加一串插件名。</p>
+<p>如果还看得到等号，先检查空格。写成 <code>== 重点 ==</code> 会保留等号。把两端的空格删掉，<code>==重点==</code> 就会显示成 <mark>重点</mark>。</p>
+<h1 id="使用-html-实现高亮无需修改博客配置"><a class="markdownIt-Anchor" href="#使用-html-实现高亮无需修改博客配置"></a> 使用 HTML 实现高亮（无需修改博客配置）</h1>
+<p>只标一句时，我会直接写  。只要发布平台允许行内 HTML，就能用这个标签。默认底色由网站的样式决定。</p>
+<p>想把它改成薄荷绿，可以连底色和字色一起指定。</p>
+<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">mark</span> <span class="attr">style</span>=<span class="string">&quot;background-color: #84edc2; color: #151823;&quot;</span>&gt;</span>记住这一句<span class="tag">&lt;/<span class="name">mark</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<p>实际效果是 <mark style="background-color: #84edc2; color: #151823;">记住这一句</mark>。如果平台会过滤 <code>style</code>，自定义的颜色就不会保留。</p>
+]]></content>
+      <categories>
+        <category>Hexo</category>
+      </categories>
+      <tags>
+        <tag>Hexo</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>从零开始搭建一个博客</title>
     <url>/zh/2025/03/08/build-a-blog-from-scratch/</url>
     <content><![CDATA[<h1 id="从零开始搭建一个博客"><a class="markdownIt-Anchor" href="#从零开始搭建一个博客"></a> 从零开始搭建一个博客</h1>
@@ -51,31 +76,6 @@
 <p>这一步我也是按照下面这篇博文的流程进行的</p>
 <p><a class="link"   href="https://blog.laoda.de/archives/hexo-building" >将Hexo部署到阿里云轻量服务器（保姆级教程）<i class="fas fa-external-link-alt"></i></a></p>
 <p>最后，我的博客就搭建完成啦！</p>
-]]></content>
-      <categories>
-        <category>Hexo</category>
-      </categories>
-      <tags>
-        <tag>Hexo</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>如何使用 Markdown 进行荧光高亮</title>
-    <url>/zh/2025/03/21/how-to-highlight-in-markdown/</url>
-    <content><![CDATA[<p>我在 Typora 里写下 <code>==记住这一句==</code>，看到的是 <mark>记住这一句</mark>。发到博客上，底色没了，等号倒是一个没少。</p>
-<p>输入一句话，挑个笔色，就能复制对应的代码。</p>
-
-<h1 id="修改渲染器让-hexo-博客支持等号高亮"><a class="markdownIt-Anchor" href="#修改渲染器让-hexo-博客支持等号高亮"></a> 修改渲染器让 Hexo 博客支持等号高亮</h1>
-<p>我以前的笔记里有不少 <code>==重点==</code>，不想一篇篇改。要让 Hexo 也认得这对标记，得看它用哪个渲染器。</p>
-<p>打开博客根目录的 <code>package.json</code>。如果用的是 <code>hexo-renderer-marked</code>，可以在这个目录里运行下面两条命令。</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm uninstall hexo-renderer-marked</span><br><span class="line">npm install hexo-renderer-markdown-it-plus@1.0.6</span><br></pre></td></tr></table></figure>
-<p>本站用的 <a class="link"   href="https://github.com/CHENXCHEN/hexo-renderer-markdown-it-plus#advanced-options" >1.0.6 版渲染器<i class="fas fa-external-link-alt"></i></a> 默认启用了 <code>markdown-it-mark</code>。装好后重启 Hexo 就能试，不用另外安装插件，也不用往 <code>_config.yml</code> 里加一串插件名。</p>
-<p>如果还看得到等号，先检查空格。写成 <code>== 重点 ==</code> 会保留等号。把两端的空格删掉，<code>==重点==</code> 就会显示成 <mark>重点</mark>。</p>
-<h1 id="使用-html-实现高亮无需修改博客配置"><a class="markdownIt-Anchor" href="#使用-html-实现高亮无需修改博客配置"></a> 使用 HTML 实现高亮（无需修改博客配置）</h1>
-<p>只标一句时，我会直接写  。只要发布平台允许行内 HTML，就能用这个标签。默认底色由网站的样式决定。</p>
-<p>想把它改成薄荷绿，可以连底色和字色一起指定。</p>
-<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">mark</span> <span class="attr">style</span>=<span class="string">&quot;background-color: #84edc2; color: #151823;&quot;</span>&gt;</span>记住这一句<span class="tag">&lt;/<span class="name">mark</span>&gt;</span></span><br></pre></td></tr></table></figure>
-<p>实际效果是 <mark style="background-color: #84edc2; color: #151823;">记住这一句</mark>。如果平台会过滤 <code>style</code>，自定义的颜色就不会保留。</p>
 ]]></content>
       <categories>
         <category>Hexo</category>

@@ -1,0 +1,65 @@
+/* Only Han characters and CJK punctuation come from the two local subsets.
+   Keep Latin glyphs, digits and their metrics in the original font stacks. */
+@font-face {
+  font-family:'RQ Display SC';
+  src:url('/fonts/zh-display.woff2') format('woff2');
+  font-weight:100 900;
+  font-display:swap;
+  unicode-range:U+2E80-FFFF;
+}
+@font-face {
+  font-family:'RQ Text SC';
+  src:url('/fonts/zh-text.woff2') format('woff2');
+  font-display:swap;
+  unicode-range:U+2E80-FFFF;
+}
+html:lang(zh) {
+  --rq-display:'Share Tech Mono','RQ Display SC','RQ CJK',Consolas,var(--rq-cjk-fallback);
+  --rq-pixel:'Press Start 2P','RQ Display SC','RQ CJK',var(--rq-cjk-fallback);
+  --rq-mono:'Share Tech Mono','RQ Text SC','RQ CJK',Consolas,var(--rq-cjk-fallback);
+  --rq-sans:var(--rq-mono);
+  --rq-cjk-code:var(--rq-mono);
+  line-break:strict;
+}
+
+/* The headings in the reader, project layouts and SVGs use different
+   shorthands. Switch the family locally without resetting their sizes. */
+html:lang(zh) :is(h1,h2,h3,h4,h5,h6,.rq-blog-row strong,.post-nav strong,
+  .rq-section-head,.rq-nav nav,.rq-workbench,.rq-steps,.rq-deck-links,
+  .rq-study-art,.rq-signpost,.rq-actions,.rq-orbit-about-actions,
+  .rq-mail-actions,.rq-project-links,.rq-orbit-eyebrow,.rq-album-label,
+  .rq-kit,.rq-notebook,#rq-matches strong) {
+  --rq-mono:var(--rq-display);
+  --rq-sans:var(--rq-display);
+  --rq-cjk-code:var(--rq-display);
+}
+html:lang(zh) :is(.rq-collection-info a,.rq-demo-link,.rq-scenes button,
+  .rq-card-arrow,.rq-signature a,.rq-topics a,.rq-all-posts,.rq-file-top a,
+  .rq-file-actions a,.rq-share-project,.rq-gallery-case,.rq-example button,
+  .rq-file dt,.rq-project-evidence dt,.rq-branches a,summary),
+html:lang(zh) #rq-search .rq-kinds button {
+  font-family:var(--rq-display);
+}
+html:lang(zh) #rq-primary a { font-size:1.15rem; letter-spacing:.075em; }
+html:lang(zh) :is(.rq-collection-info,.rq-library-head,.rq-entry,.rq-section-head) :is(h1,h2) {
+  letter-spacing:.045em;
+}
+html:lang(zh) :is(.rq-collection em,.rq-card-copy p,.rq-study-intro p,.rq-note,.rq-entry p) {
+  letter-spacing:.015em;
+  text-wrap:pretty;
+}
+/* Leave enough room for WenKai's finer strokes on narrow screens. */
+html:lang(zh) .rq-projects-page .rq-collection em { font-size:clamp(.95rem,1.05vw,1.05rem); line-height:1.45; }
+html:lang(zh) .rq-project-evidence dt { font-size:.88rem; }
+html:lang(zh) .rq-project-evidence dd { font-size:.98rem; }
+html:lang(zh) .rq-work-count { font-size:.8rem; }
+@media (max-width:740px) {
+  html:lang(zh) #blog .rq-blog-row em,
+  html:lang(zh) .rq-entry p { font-size:max(15px,.95rem); line-height:1.6; }
+  html:lang(zh) .rq-home-page .rq-project-card p { font-size:.95rem; }
+  html:lang(zh) .rq-blog-page #rq-main .rq-reader .post-content { font-size:max(17px,1.12rem)!important; }
+}
+html:lang(zh) :is(pre,code,kbd,samp,.highlight,[data-code]) {
+  --rq-mono:'Share Tech Mono','RQ CJK',Consolas,var(--rq-cjk-fallback);
+  font-family:var(--rq-mono);
+}

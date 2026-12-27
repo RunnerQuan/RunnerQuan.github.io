@@ -131,26 +131,9 @@ html body #rq-main .rq-choice p { font-size:1.11rem; color:var(--rq-text-2)!impo
   .rq-intro { gap:1.8rem; }
 }
 
-/* Chinese album typography. Keep Latin names and numbers in the site's
-   original faces and let Sarasa cover newly added copy between builds. */
-@font-face {
-  font-family:"RQ Profile Display";
-  src:url("/fonts/profile-display.woff2") format("woff2");
-  font-display:swap;
-  unicode-range:U+2E80-FFFF;
-}
-@font-face {
-  font-family:"RQ Profile Text";
-  src:url("/fonts/profile-text.woff2") format("woff2");
-  font-display:swap;
-  unicode-range:U+2E80-FFFF;
-}
-.rq-profile:lang(zh-CN) {
-  --album-display:"RQ Profile Display",var(--rq-mono);
-  --album-text:"RQ Profile Text",var(--rq-mono);
-}
+/* The album keeps its larger, more open captions. */
 .rq-profile:lang(zh-CN) :is(.rq-bio,.rq-choice,.rq-origin) p {
-  font-family:var(--album-text);
+  font-family:var(--rq-mono);
   letter-spacing:.015em;
   line-height:1.78;
   line-break:strict;
@@ -161,7 +144,7 @@ html body #rq-main .rq-choice p { font-size:1.11rem; color:var(--rq-text-2)!impo
   font-size:clamp(1.2rem,1.42vw,1.45rem);
 }
 .rq-profile:lang(zh-CN) :is(.rq-bio strong,h2,.rq-photo-links a,.rq-profile-heading a,.rq-choice-action) {
-  font-family:var(--album-display);
+  font-family:var(--rq-display);
   font-weight:400;
   letter-spacing:.055em;
 }

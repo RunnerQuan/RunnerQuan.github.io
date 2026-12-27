@@ -257,10 +257,12 @@
       study.dataset.bound = 'true';
       const steps = [...study.querySelectorAll('.rq-steps button')];
       const notes = study.querySelectorAll('.rq-note span');
+      const demos = study.querySelectorAll('[data-step-demo]');
       const updateLink = shareStep(study);
       steps.forEach((step, i) => step.addEventListener('click', () => {
         study.dataset.step = String(i);
         updateLink?.(i);
+        demos.forEach((demo, j) => { demo.hidden = j !== i; });
         steps.forEach((other, j) => {
           other.setAttribute('aria-pressed', String(j === i));
           notes[j].hidden = j !== i;

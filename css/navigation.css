@@ -1,8 +1,34 @@
+/* Each inner page defines its own background on body. Let it paint the canvas
+   as well, including the scrollbar gutter and the space below short pages. */
+html:has(> body.rq-inner-page) { background: transparent !important; }
+body.rq-inner-page::before { content: none; }
+
+/* Keep the fixed project header and sticky reading header opaque edge to edge.
+   The padding preserves the desktop link width without clipping the menu. */
+body.rq-inner-page .rq-nav {
+  width: 100%;
+  padding-inline: max(4rem, (100% - var(--rq-wide)) / 2);
+  background: var(--rq-bg) !important;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: none;
+}
+body.rq-inner-page .rq-nav::before,
+body.rq-inner-page .rq-nav::after,
+body.rq-inner-page .rq-nav nav a.active::before { content: none; }
+.rq-inner-page .rq-nav nav a::after { bottom: 0; }
+.rq-inner-page #rq-primary { background: var(--rq-bg) !important; }
+
 /* Keep the compact desktop links. The mobile panel belongs to the header
    so it follows both the sticky reader and the fixed home navigation. */
 #rq-primary :is(.rq-nav-art, .rq-nav-tip) { display: none; }
 
 @media (max-width: 980px) {
+  body.rq-inner-page .rq-nav { padding-inline: 1rem; }
+  .rq-inner-page #rq-primary { right: 1rem; max-width: calc(100% - 2rem); }
   .rq-nav .rq-menu-button { gap: 6px; }
   .rq-nav .rq-menu-button span { margin: 0; height: 2px; }
   .rq-menu-button[aria-expanded=true] span:first-child { transform: translateY(4px) rotate(45deg); }
