@@ -173,7 +173,7 @@
   }
 
   function schedule() {
-    if (!state.frame && !document.hidden && !reducedMotion.matches &&
+    if (!state.frame && !state.covered && !document.hidden && !reducedMotion.matches &&
         (state.context || state.velocity || state.energy)) {
       state.frame = window.requestAnimationFrame(drawFrame);
     }
@@ -288,6 +288,10 @@
     window.addEventListener('resize', resize, { passive: true });
     document.addEventListener('pointermove', onPointerMove, { passive: true });
     document.addEventListener('visibilitychange', onVisibilityChange);
+    document.addEventListener('rq:inside', event => {
+      state.covered = event.detail;
+      onVisibilityChange();
+    });
     reducedMotion.addEventListener?.('change', initWarp);
     document.addEventListener('pjax:complete', initWarp);
     document.addEventListener('pjax:success', initWarp);

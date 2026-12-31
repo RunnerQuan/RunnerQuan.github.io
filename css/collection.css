@@ -328,6 +328,7 @@ html .rq-projects-page .rq-project-index a.is-current :is(b,em) { color:var(--ba
   .rq-project-atlas .rq-project-links { padding-top:1rem; }
 }
 @media (max-width:660px) {
+  #project-overview .rq-launch {grid-column:1/-1;grid-row:3;margin:0;justify-self:center}
   .rq-projects-page .rq-projects-main { width:calc(100% - 2rem); }
   .rq-collection { grid-template-columns:1fr; }
   .rq-collection-cover {

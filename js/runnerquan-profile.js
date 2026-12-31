@@ -52,7 +52,7 @@
     const two = n => String(n).padStart(2, '0');
     const scenes = new Map();
     let animations = [], frames, duration, marks, continuous, raf, previous, activePanel, current = 0;
-    let paused = false, visible = true;
+    let paused = false, visible = true, covered = false;
     const stoppedAt = new Map();
     function paint(frame) {
       if (previous === frame) return;
@@ -74,7 +74,7 @@
       win.cancelAnimationFrame(raf);
       if (!animations.length) return;
       const still = paused || motion.matches;
-      const playing = !still && visible;
+      const playing = !still && visible && !covered;
       toggle.hidden = motion.matches;
       toggle.setAttribute('aria-label', paused ? (zh ? '播放动画' : 'Play animation') : (zh ? '暂停动画' : 'Pause animation'));
       bar.toggleAttribute('data-still', still);
@@ -106,6 +106,7 @@
     }, {signal});
     range.addEventListener('change', () => locate(activePanel, previous), {signal});
     motion.addEventListener('change', () => sync(), {signal});
+    doc.addEventListener('rq:inside', e => { covered = e.detail; sync(); }, {signal});
     if (win.IntersectionObserver) {
       const observer = new win.IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
@@ -116,12 +117,14 @@
     }
     signal.addEventListener('abort', () => {
       win.cancelAnimationFrame(raf);
+      figure.capture = null;
       bar.hidden = true;
     });
     return async (panel, requested) => {
       const request = ++current;
       win.cancelAnimationFrame(raf);
       activePanel = panel;
+      figure.capture = null;
       animations = [];
       bar.hidden = false;
       bar.setAttribute('aria-busy', 'true');
@@ -137,6 +140,8 @@
         return;
       }
       ({ frames, duration, marks, continuous } = JSON.parse(panel.dataset.reel));
+      // Sample the clock on the click, before loading the print view.
+      figure.capture = () => [panel, art.svg, frameAtPlayhead(), animations[0].currentTime];
       previous = -1;
       range.max = frames - 1;
       cues.replaceChildren(...marks.map(([frame, label]) => {
