@@ -27,8 +27,7 @@
     lastHudAt: 0,
     width: 0,
     height: 0,
-    dpr: 1,
-    hidden: document.hidden
+    dpr: 1
   };
 
   window.__RQ_WARP_V9__ = state;
@@ -126,12 +125,13 @@
     state.lastScrollY = window.scrollY;
     state.lastScrollAt = now;
 
+    if (!state.context) return schedule();
     const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     state.scrollProgress = clamp(window.scrollY / scrollable, 0, 1);
   }
 
   function onPointerMove(event) {
-    if (coarsePointer.matches) return;
+    if (!state.context || coarsePointer.matches) return;
     state.pointerX = clamp(event.clientX / Math.max(1, state.width), 0.25, 0.75);
     state.pointerY = clamp(event.clientY / Math.max(1, state.height), 0.28, 0.72);
   }
@@ -172,13 +172,17 @@
     ctx.restore();
   }
 
+  function schedule() {
+    if (!state.frame && !document.hidden && !reducedMotion.matches &&
+        (state.context || state.velocity || state.energy)) {
+      state.frame = window.requestAnimationFrame(drawFrame);
+    }
+  }
+
   function drawFrame(now) {
     state.frame = 0;
-    if (state.hidden || reducedMotion.matches || !state.context || !state.canvas) return;
-    state.frame = window.requestAnimationFrame(drawFrame);
-
     const minFrame = coarsePointer.matches ? 32 : 15;
-    if (now - state.lastFrame < minFrame) return;
+    if (now - state.lastFrame < minFrame) return schedule();
     const dt = clamp(now - (state.lastFrame || now), 8, 34);
     state.lastFrame = now;
 
@@ -186,7 +190,14 @@
     if (timeSinceScroll > 48) state.velocity *= Math.pow(0.9, dt / 16.67);
     const targetEnergy = clamp(Math.abs(state.velocity) / 3.2, 0, 1);
     state.energy = mix(state.energy, targetEnergy, targetEnergy > state.energy ? 0.2 : 0.065);
+    if (state.context) drawField(dt);
+    // Stop once both the glow and the two-decimal readout are imperceptible.
+    else if (targetEnergy < 0.004 && state.energy < 0.004) state.energy = state.velocity = 0;
+    updateMeter(now);
+    schedule();
+  }
 
+  function drawField(dt) {
     const ctx = state.context;
     const width = state.width;
     const height = state.height;
@@ -245,11 +256,13 @@
     });
 
     ctx.restore();
+  }
 
+  function updateMeter(now) {
     // Keep inherited variables out of the document root. The edge has a static
-    // painted glow; only its compositor opacity changes while stars are moving.
+    // painted glow; only its compositor opacity changes while scrolling.
     if (state.edge) state.edge.style.opacity = String(state.energy * 0.34);
-    if (now - state.lastHudAt >= 100) {
+    if (!now || (!state.context && !state.energy) || now - state.lastHudAt >= 100) {
       state.lastHudAt = now;
       const energy = state.energy.toFixed(2);
       if (state.hud && state.hudEnergy !== energy) {
@@ -262,14 +275,10 @@
   }
 
   function onVisibilityChange() {
-    state.hidden = document.hidden;
-    if (state.hidden) {
-      window.cancelAnimationFrame(state.frame);
-      state.frame = 0;
-    } else if (!reducedMotion.matches && state.context && !state.frame) {
-      state.lastFrame = performance.now();
-      state.frame = window.requestAnimationFrame(drawFrame);
-    }
+    window.cancelAnimationFrame(state.frame);
+    state.frame = 0;
+    state.lastFrame = performance.now();
+    schedule();
   }
 
   function bindEvents() {
@@ -279,6 +288,7 @@
     window.addEventListener('resize', resize, { passive: true });
     document.addEventListener('pointermove', onPointerMove, { passive: true });
     document.addEventListener('visibilitychange', onVisibilityChange);
+    reducedMotion.addEventListener?.('change', initWarp);
     document.addEventListener('pjax:complete', initWarp);
     document.addEventListener('pjax:success', initWarp);
   }
@@ -287,16 +297,22 @@
     document.documentElement.classList.add('rq-interface-v9');
     ensureMeter();
     bindEvents();
-    onScroll();
-
-    if (reducedMotion.matches) {
+    // Both home scenes have an opaque shell above the starfield. Only the
+    // edge and HUD sit above the shell. Release any earlier PJAX canvas.
+    if (reducedMotion.matches || document.body.classList?.contains('rq-home-page')) {
       document.querySelector('.rq-warp-field')?.remove();
-      return;
+      state.canvas = state.context = null;
+      state.stars.length = state.rings.length = 0;
+    } else {
+      ensureCanvas();
     }
-
-    ensureCanvas();
-    ensureEdge();
-    if (!state.frame) state.frame = window.requestAnimationFrame(drawFrame);
+    if (!reducedMotion.matches) ensureEdge();
+    state.hudEnergy = null;
+    state.velocity = state.energy = 0;
+    state.lastScrollY = window.scrollY;
+    onScroll();
+    updateMeter(0);
+    onVisibilityChange();
   }
 
   if (document.readyState === 'loading') {

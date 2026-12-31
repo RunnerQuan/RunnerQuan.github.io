@@ -18,14 +18,24 @@
     }, { threshold: .01 });
     visibility.observe(city);
   }
+  const duration = 680;
+  hero.style.setProperty('--jump-time', duration + 'ms');
   let jumping;
+  function land() {
+    delete runner.dataset.air;
+    jumping = null;
+  }
+  function stopJump() {
+    jumping?.cancel();
+    land();
+  }
   function select(name) {
     if (name === 'orbit') root.dataset.scene = name;
     else delete root.dataset.scene;
     for (const control of controls) {
       control.setAttribute('aria-pressed', String(control.dataset.scenery === name));
     }
-    jumping?.cancel();
+    stopJump();
   }
 
   function setPaused(paused) {
@@ -35,7 +45,7 @@
   }
   function syncMotion() {
     runner.disabled = reduce.matches || freeze.getAttribute('aria-pressed') === 'true';
-    if (runner.disabled) jumping?.cancel();
+    if (runner.disabled) stopJump();
   }
   for (const control of controls) {
     control.addEventListener('click', () => {
@@ -49,14 +59,21 @@
     try { localStorage.setItem('rq-run-paused', String(paused)); } catch {}
   });
   runner.addEventListener('click', () => {
-    if (runner.disabled || jumping?.playState === 'running') return;
-    jumping = runner.querySelector('svg').animate([
-      { transform: 'translateY(0)', easing: 'ease-out' },
-      { transform: 'translateY(-56%) rotate(-5deg)', offset: .46, easing: 'ease-in' },
-      { transform: 'translateY(0) scaleY(.93)', offset: .9 },
-      { transform: 'translateY(0)' }
-    ], { duration: 590 });
+    if (runner.disabled || jumping || root.dataset.scene === 'orbit') return;
+    const flight = runner.querySelector('.rq-stride').animate([
+      { transform: 'none' },
+      { transform: 'scaleY(.91)', offset: .1, easing: 'ease-out' },
+      { transform: 'translateY(-49%) rotate(-4deg)', offset: .5, easing: 'ease-in' },
+      { transform: 'scaleY(.9)', offset: .9 },
+      { transform: 'none' }
+    ], { duration });
+    jumping = flight;
+    runner.dataset.air = '';
+    flight.onfinish = flight.oncancel = () => { if (jumping === flight) land(); };
+    runner.dataset.jumped = '';
+    try { sessionStorage.setItem('rq-jumped', '1'); } catch {}
   });
+  try { if (sessionStorage.getItem('rq-jumped')) runner.dataset.jumped = ''; } catch {}
   select(root.dataset.scene || 'city');
   try { setPaused(localStorage.getItem('rq-run-paused') === 'true'); } catch {}
   syncMotion();

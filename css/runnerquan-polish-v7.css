@@ -6,7 +6,7 @@
 }
 
 .rq-orbit-progress a::before {
-  content: attr(data-label);
+  content: attr(aria-label);
   position: absolute;
   right: 1rem;
   top: 50%;

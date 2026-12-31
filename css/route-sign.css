@@ -1,4 +1,3 @@
-.rq-signpost[hidden] { display:none; }
 .rq-signpost {
   position:absolute;
   z-index:1;
@@ -23,23 +22,26 @@
   height:6px;
   box-shadow:0 4px #151931,0 6px 0 1px #090d2466;
 }
-.rq-river:has(.rq-signpost:not([hidden])) .rq-jump { left:min(71%,calc(82% - 148px)); }
-.rq-signpost button {
+.rq-signpost a {
   position:relative;
-  display:block;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  text-decoration:none;
   width:100%;
   height:clamp(44px,5.2cqh,54px);
   border:0;
   padding:0;
   background:none;
-  color:#ff9873;
+  --plate:#ff9873;
   pointer-events:auto;
   cursor:pointer;
   font:700 clamp(15px,1.25cqw,20px)/1 var(--rq-mono);
 }
-.rq-signpost button:nth-child(2) { color:#8de4c5; }
-.rq-signpost button:nth-child(3) { color:#ffda76; }
+.rq-signpost a:nth-child(2) { --plate:#8de4c5; }
+.rq-signpost a:nth-child(3) { --plate:#ffda76; }
 .rq-signpost svg {
+  color:var(--plate);
   position:absolute;
   inset:6% 0;
   width:100%;
@@ -55,11 +57,11 @@
   white-space:nowrap;
   text-overflow:ellipsis;
 }
-.rq-signpost button:is(:hover,:focus-visible) { color:#fff7d7; }
-.rq-signpost button:focus-visible { outline:2px solid #151931; box-shadow:0 0 0 4px white; }
+.rq-signpost a:is(:hover,:focus-visible) { --plate:#fff7d7; }
+.rq-signpost a:focus-visible { outline:2px solid #151931; box-shadow:0 0 0 4px white; }
 @media(prefers-reduced-motion:no-preference) {
-  .rq-signpost button { transition:translate .15s; }
-  .rq-signpost button:is(:hover,:focus-visible) { translate:5px; }
+  .rq-signpost a { transition:translate .15s; }
+  .rq-signpost a:is(:hover,:focus-visible) { translate:5px; }
 }
 @media(max-width:980px) {
   .rq-signpost {
@@ -67,7 +69,5 @@
     width:clamp(130px,38cqw,172px);
     padding-bottom:6cqh;
   }
-  .rq-signpost button { font-size:clamp(14px,4cqw,17px); }
-  .rq-river:has(.rq-signpost:not([hidden])) { --runner-limit:44cqw; }
-  .rq-river:has(.rq-signpost:not([hidden])) .rq-jump { left:calc(45% - clamp(65px,19cqw,86px)); }
+  .rq-signpost a { font-size:clamp(14px,4cqw,17px); }
 }

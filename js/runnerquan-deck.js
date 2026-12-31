@@ -57,7 +57,8 @@
   const modified = event => event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
 
   function bindGallery(dialog) {
-    const original = dialog.querySelector('a');
+    const original = dialog.querySelector('.rq-original');
+    const example = dialog.querySelector('.rq-frame-try');
     const title = dialog.querySelector('#rq-gallery-title');
     const zoom = dialog.querySelector('[data-zoom]');
     const map = dialog.querySelector('[data-overview]');
@@ -104,6 +105,14 @@
       const name = (article?.querySelector('.rq-case-link') || article?.querySelector('h3') || article?.querySelector('h1'))?.textContent.trim() || image.alt;
       title.textContent = (current + 1) + ' / ' + previews.length + ' · ' + name;
       if (detail) detail.href = source.dataset.case;
+      if (example) {
+        const { tryHref, prompt, action } = frames[current]?.dataset || {};
+        example.hidden = !tryHref;
+        if (tryHref) example.href = tryHref;
+        else example.removeAttribute('href');
+        example.firstChild.textContent = prompt || '';
+        example.lastChild.textContent = action || '';
+      }
       frames.forEach((frame, i) => {
         if (!frame) return;
         frame.setAttribute('aria-current', String(i === current));
@@ -259,9 +268,15 @@
       const notes = study.querySelectorAll('.rq-note span');
       const demos = study.querySelectorAll('[data-step-demo]');
       const updateLink = shareStep(study);
+      const caseLink = study.querySelector('[data-case-link]');
+      const base = caseLink?.href, label = caseLink?.textContent;
       steps.forEach((step, i) => step.addEventListener('click', () => {
         study.dataset.step = String(i);
         updateLink?.(i);
+        if (caseLink) {
+          caseLink.href = step.dataset.exampleHref || base;
+          caseLink.textContent = step.dataset.exampleLabel || label;
+        }
         demos.forEach((demo, j) => { demo.hidden = j !== i; });
         steps.forEach((other, j) => {
           other.setAttribute('aria-pressed', String(j === i));
@@ -287,8 +302,13 @@
     const panels = terminal.querySelectorAll('[data-deck-panel]');
     const count = terminal.querySelector('[data-deck-count]');
     const signpost = document.querySelector('.rq-signpost');
-    const signs = [...(signpost?.querySelectorAll('button[data-open-deck]') || [])];
     const selection = source => buttons.find(button => button.dataset.deckSelect === source.dataset.openDeck);
+    // Keep real project links until their corresponding preview is available.
+    const signs = [...(signpost?.querySelectorAll('a[data-open-deck]') || [])].filter(selection);
+    for (const sign of signs) {
+      sign.setAttribute('aria-haspopup', 'dialog');
+      sign.setAttribute('aria-controls', terminal.id);
+    }
     const number = value => String(value).padStart(2, '0');
     function highlight(index) {
       pins.forEach((pin, i) => pin.classList.toggle('is-selected', i === index));
@@ -302,12 +322,14 @@
     });
     highlight(0);
     for (const source of [trigger, ...pins, ...signs]) {
-      source.addEventListener('click', () => {
+      source.addEventListener('click', event => {
+        if (source.href && (modified(event) || event.button)) return;
         const selected = selection(source);
         if (!selected || terminal.open) return;
         if (document.activeElement !== source) source.focus({ preventScroll: true });
         selected.click();
         terminal.showModal();
+        if (source.href) event.preventDefault();
         terminal.scrollTop = 0;
         selected.focus({ preventScroll: true });
       });
@@ -336,7 +358,6 @@
         next.focus({ preventScroll: true });
       });
     });
-    if (signs.length && signs.every(selection)) signpost.hidden = false;
     document.querySelectorAll('.rq-flight-deck a, .rq-demo-link').forEach(link => link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       // Restore focus before the section controller animates the jump.

@@ -93,8 +93,8 @@ html[data-rq-theme='light'] body,
 html[data-rq-theme='light'] .rq-orbit-panel,
 html[data-rq-theme='light'] .rq-projects-page { background: var(--rq-bg) !important; }
 html[data-rq-theme='light'] :is(.rq-nav, .rq-project-card, .rq-proof-rail, .rq-project-shot, .rq-project-showcase-copy, .rq-tactical-hud, .rq-orbit-progress) { background: var(--rq-paper) !important; border-color: var(--rq-line) !important; box-shadow: none !important; }
-html[data-rq-theme='light'] :is(.rq-home-page, .rq-inner-page) :is(h1, h2, h3, p, a, strong, em, b, .rq-tags span, .rq-card-index, .rq-project-meta):not(:where(.rq-card-mail *, .rq-flight-deck *, .rq-file *)) { color: var(--rq-text-2) !important; }
-html[data-rq-theme='light'] body:is(.rq-home-page, .rq-inner-page) :is(h1, h2, h3, strong, .rq-brand):not(:where(.rq-card-mail *)) { color: var(--rq-text) !important; }
+html[data-rq-theme='light'] :is(.rq-home-page, .rq-inner-page) :is(h1, h2, h3, p, a, strong, em, b, .rq-tags span, .rq-card-index, .rq-project-meta):not(:where(.rq-card-mail *, .rq-flight-deck *, .rq-file *, #rq-search *)) { color: var(--rq-text-2) !important; }
+html[data-rq-theme='light'] body:is(.rq-home-page, .rq-inner-page) :is(h1, h2, h3, strong, .rq-brand):not(:where(.rq-card-mail *, #rq-search *)) { color: var(--rq-text) !important; }
 html[data-rq-theme='light'] .rq-home-page .rq-cockpit { display: none !important; }
 /* Day mode is drawn in ink on paper, instead of a negative of the night photo. */
 html[data-rq-theme='light'] .rq-day-orbit { display: block; position: absolute; z-index: 1; width: 46%; aspect-ratio: 1; left: 66.17%; top: 38.72%; transform: translate(-50%,-50%); color: var(--rq-accent); pointer-events: none; }

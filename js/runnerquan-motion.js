@@ -84,23 +84,9 @@
 
     document.documentElement.classList.add('rq-home-orbit');
 
-    const panels = [...document.querySelectorAll('main [data-orbit-section]')];
-
-    panels.forEach((panel, index) => {
+    document.querySelectorAll('main [data-orbit-section]').forEach(panel => {
       panel.classList.add('rq-orbit-panel');
-      panel.id = panel.id || `rq-orbit-panel-${index + 1}`;
     });
-
-    document.querySelector('.rq-orbit-progress')?.remove();
-    const progress = document.createElement('aside');
-    progress.className = 'rq-orbit-progress';
-    progress.setAttribute('aria-label', zh ? '首页章节导航' : 'Homepage sections');
-    progress.innerHTML =
-      `<b>${zh ? '轨道' : 'ORBIT'}</b>` +
-      panels.map((panel, index) => `<a href="#${panel.id}" data-panel="${index}" aria-label="${zh ? '章节' : 'Section'} ${index + 1}"></a>`).join('');
-    document.body.append(progress);
-
-    // Active dots and panels are updated by the shared scroll controller.
   }
 
   function setupReveal() {

@@ -1,31 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
-    <title>How to Highlight Text in Markdown</title>
-    <url>/2025/03/21/how-to-highlight-in-markdown/</url>
-    <content><![CDATA[<p>I typed <code>==Keep this line==</code> in Typora and saw <mark>Keep this line</mark>. On my blog, I got all four equals signs back.</p>
-<p>Type a phrase and pick a color to get the code.</p>
-
-<h1 id="switch-renderers-to-enable-double-equals-signs-in-hexo"><a class="markdownIt-Anchor" href="#switch-renderers-to-enable-double-equals-signs-in-hexo"></a> Switch renderers to enable double equals signs in Hexo</h1>
-<p>I had a stack of notes full of <code>==highlights==</code>. Getting Hexo to read them seemed easier than editing every note.</p>
-<p>Check the renderer in your blog’s <code>package.json</code>. If it lists <code>hexo-renderer-marked</code>, run these two commands in the same directory.</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm uninstall hexo-renderer-marked</span><br><span class="line">npm install hexo-renderer-markdown-it-plus@1.0.6</span><br></pre></td></tr></table></figure>
-<p><a class="link"   href="https://github.com/CHENXCHEN/hexo-renderer-markdown-it-plus#advanced-options" >Version 1.0.6 of the renderer<i class="fas fa-external-link-alt"></i></a> ships with <code>markdown-it-mark</code> enabled. Restart Hexo to try it. You can skip the separate plugin install and leave <code>_config.yml</code> alone.</p>
-<p>Still seeing the equals signs? Check the spaces. With <code>== Keep this line ==</code>, the marks stay visible. Remove the spaces next to the equals signs and <code>==Keep this line==</code> becomes <mark>Keep this line</mark>.</p>
-<h1 id="highlight-text-with-html-without-changing-your-blog-settings"><a class="markdownIt-Anchor" href="#highlight-text-with-html-without-changing-your-blog-settings"></a> Highlight text with HTML without changing your blog settings</h1>
-<p>For a single phrase, I use  . It works in editors that allow inline HTML. The site’s stylesheet sets the default color.</p>
-<p>For mint green, set both the background and the text color.</p>
-<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">mark</span> <span class="attr">style</span>=<span class="string">&quot;background-color: #84edc2; color: #151823;&quot;</span>&gt;</span>Keep this line<span class="tag">&lt;/<span class="name">mark</span>&gt;</span></span><br></pre></td></tr></table></figure>
-<p>On this blog I get <mark style="background-color: #84edc2; color: #151823;">Keep this line</mark>. If the site strips the <code>style</code> attribute, the custom colors won’t come through.</p>
-]]></content>
-      <categories>
-        <category>Hexo</category>
-      </categories>
-      <tags>
-        <tag>Hexo</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>Building a Blog from Scratch</title>
     <url>/2025/03/08/build-a-blog-from-scratch/</url>
     <content><![CDATA[<h2 id="how-i-got-started"><a class="markdownIt-Anchor" href="#how-i-got-started"></a> How I got started</h2>
@@ -70,6 +45,31 @@
 <h2 id="deploying-hexo-to-a-cloud-server"><a class="markdownIt-Anchor" href="#deploying-hexo-to-a-cloud-server"></a> Deploying Hexo to a cloud server</h2>
 <p>For the last step, I followed <a class="link"   href="https://blog.laoda.de/archives/hexo-building" >this guide to deploying Hexo on an Alibaba Cloud Simple Application Server<i class="fas fa-external-link-alt"></i></a>.</p>
 <p>That’s how I ended up with a blog of my own.</p>
+]]></content>
+      <categories>
+        <category>Hexo</category>
+      </categories>
+      <tags>
+        <tag>Hexo</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>How to Highlight Text in Markdown</title>
+    <url>/2025/03/21/how-to-highlight-in-markdown/</url>
+    <content><![CDATA[<p>I typed <code>==Keep this line==</code> in Typora and saw <mark>Keep this line</mark>. On my blog, I got all four equals signs back.</p>
+<p>Type a phrase and pick a color to get the code.</p>
+
+<h1 id="switch-renderers-to-enable-double-equals-signs-in-hexo"><a class="markdownIt-Anchor" href="#switch-renderers-to-enable-double-equals-signs-in-hexo"></a> Switch renderers to enable double equals signs in Hexo</h1>
+<p>I had a stack of notes full of <code>==highlights==</code>. Getting Hexo to read them seemed easier than editing every note.</p>
+<p>Check the renderer in your blog’s <code>package.json</code>. If it lists <code>hexo-renderer-marked</code>, run these two commands in the same directory.</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm uninstall hexo-renderer-marked</span><br><span class="line">npm install hexo-renderer-markdown-it-plus@1.0.6</span><br></pre></td></tr></table></figure>
+<p><a class="link"   href="https://github.com/CHENXCHEN/hexo-renderer-markdown-it-plus#advanced-options" >Version 1.0.6 of the renderer<i class="fas fa-external-link-alt"></i></a> ships with <code>markdown-it-mark</code> enabled. Restart Hexo to try it. You can skip the separate plugin install and leave <code>_config.yml</code> alone.</p>
+<p>Still seeing the equals signs? Check the spaces. With <code>== Keep this line ==</code>, the marks stay visible. Remove the spaces next to the equals signs and <code>==Keep this line==</code> becomes <mark>Keep this line</mark>.</p>
+<h1 id="highlight-text-with-html-without-changing-your-blog-settings"><a class="markdownIt-Anchor" href="#highlight-text-with-html-without-changing-your-blog-settings"></a> Highlight text with HTML without changing your blog settings</h1>
+<p>For a single phrase, I use  . It works in editors that allow inline HTML. The site’s stylesheet sets the default color.</p>
+<p>For mint green, set both the background and the text color.</p>
+<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">mark</span> <span class="attr">style</span>=<span class="string">&quot;background-color: #84edc2; color: #151823;&quot;</span>&gt;</span>Keep this line<span class="tag">&lt;/<span class="name">mark</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<p>On this blog I get <mark style="background-color: #84edc2; color: #151823;">Keep this line</mark>. If the site strips the <code>style</code> attribute, the custom colors won’t come through.</p>
 ]]></content>
       <categories>
         <category>Hexo</category>

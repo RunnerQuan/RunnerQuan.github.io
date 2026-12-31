@@ -196,12 +196,12 @@
 
   function renderScrollState() {
     state.frame = 0;
-    const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    state.progress = clamp(window.scrollY / scrollable, 0, 1);
     // Complete geometry reads before writing SVG or CSS styles.
     const parallax = measureParallax();
-    updateHyperlane();
     if (state.scan) {
+      const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      state.progress = clamp(window.scrollY / scrollable, 0, 1);
+      updateHyperlane();
       state.scan.style.transform = `translate3d(0,${(window.innerHeight * (0.12 + state.progress * 0.76) - 44).toFixed(1)}px,0)`;
       state.scan.style.opacity = String(0.08 + state.speed * 0.28);
     }
@@ -213,11 +213,13 @@
   }
 
   function queueRender() {
-    if (state.frame || document.hidden) return;
+    if (state.frame || document.hidden || reducedMotion.matches) return;
     state.frame = requestAnimationFrame(renderScrollState);
   }
 
   function onScroll() {
+    queueRender();
+    if (!state.scan) return;
     const now = performance.now();
     const delta = window.scrollY - state.lastScrollY;
     const elapsed = clamp(now - state.lastScrollAt, 12, 80);
@@ -226,8 +228,6 @@
     state.speed = Math.max(impulse, state.speed * 0.78);
     state.lastScrollY = window.scrollY;
     state.lastScrollAt = now;
-    queueRender();
-
     window.clearTimeout(state.decayTimer);
     state.decayTimer = window.setTimeout(decaySpeed, 90);
   }
@@ -302,24 +302,43 @@
       state.focusSample = null;
       window.clearTimeout(state.decayTimer);
     });
+    reducedMotion.addEventListener?.('change', syncMotion);
     document.addEventListener('pjax:complete', initDynamics);
     document.addEventListener('pjax:success', initDynamics);
   }
 
-  function initDynamics() {
-    document.documentElement.classList.add('rq-interface-v10');
-    runBootSequence();
-    bindEvents();
-    decorateNodes();
-
-    if (!reducedMotion.matches) {
+  function syncMotion() {
+    const home = document.body.classList.contains('rq-home-page');
+    if (reducedMotion.matches) {
+      document.querySelector('.rq-boot-sequence')?.remove();
+      if (state.focusSample) clearFocus({ target:state.focusSample.surface });
+      cancelAnimationFrame(state.frame);
+      state.frame = 0;
+    }
+    // The full-height, opaque home shell sits above both orbital layers.
+    // Keep visible parallax, but skip the hidden SVG, scan and speed decay.
+    if (!home && !reducedMotion.matches) {
       ensureHyperlane();
       ensurePhaseScan();
+    } else {
+      window.clearTimeout(state.decayTimer);
+      document.querySelector('.rq-hyperlane')?.remove();
+      document.querySelector('.rq-phase-scan')?.remove();
+      state.path = state.tracer = state.scan = null;
+      state.speed = 0;
     }
 
     observeNodes();
-    document.documentElement.classList.add('rq-v10-ready');
     onScroll();
+  }
+
+  function initDynamics() {
+    document.documentElement.classList.add('rq-interface-v10');
+    if (!document.body.classList.contains('rq-home-page') || document.documentElement.dataset.scene === 'orbit') runBootSequence();
+    bindEvents();
+    decorateNodes();
+    syncMotion();
+    document.documentElement.classList.add('rq-v10-ready');
   }
 
   if (document.readyState === 'loading') {

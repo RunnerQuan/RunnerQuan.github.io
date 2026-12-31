@@ -18,8 +18,8 @@ html[data-rq-theme=light]:not([data-scene=orbit]) .rq-home-page {
   --finish:#faf6edeb;
 }
 .rq-landmark,
-html:not([data-scene=orbit]) #home:has(.rq-signpost:not([hidden])) .rq-intro { display:none; }
-html:not([data-scene=orbit]) #home:has(.rq-signpost:not([hidden])) .rq-landmark { display:inline; }
+html:not([data-scene=orbit]) #home .rq-intro { display:none; }
+html:not([data-scene=orbit]) #home .rq-landmark { display:inline; }
 .rq-city {
   position:absolute;
   inset:0;
@@ -78,7 +78,7 @@ html:not([data-scene=orbit]) #home:has(.rq-signpost:not([hidden])) .rq-landmark 
 .rq-jump {
   position:absolute;
   bottom:16.5%;
-  left:74%;
+  left:min(71%,calc(82% - 148px));
   transform:translateX(-50%);
   width:var(--runner-size);
   background:none;
@@ -88,6 +88,42 @@ html:not([data-scene=orbit]) #home:has(.rq-signpost:not([hidden])) .rq-landmark 
   color:inherit;
 }
 .rq-jump:disabled { pointer-events:none; }
+.rq-jump-cue {
+  position:absolute;
+  bottom:calc(100% + 12px);
+  left:57%;
+  translate:-50%;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 10px;
+  font:700 clamp(15px,1.2cqw,19px)/1.15 var(--rq-mono);
+  white-space:nowrap;
+  background:#fff4ce;
+  color:#151931;
+  box-shadow:0 3px #151931,0 -3px #151931,3px 0 #151931,-3px 0 #151931;
+}
+.rq-jump-cue::after {
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  left:45%;
+  width:8px;
+  height:6px;
+  background:inherit;
+  box-shadow:3px 0 #151931,-3px 0 #151931,0 3px #151931;
+}
+.rq-jump:is(:disabled,[data-jumped]) .rq-jump-cue { display:none; }
+/* Plant the foot, extend, tuck, then reverse on landing. Keep the shadow on the track. */
+.rq-jump[data-air] .rq-stride > g { animation:none; visibility:hidden; }
+.rq-jump[data-air] .rq-stride > g:nth-of-type(9) { animation:rq-plant var(--jump-time) step-end; }
+.rq-jump[data-air] .rq-stride > g:nth-of-type(7) { animation:rq-extend var(--jump-time) step-end; }
+.rq-jump[data-air] .rq-stride > use { animation:rq-tuck var(--jump-time) step-end; }
+.rq-jump[data-air]::before { animation:rq-shadow var(--jump-time); }
+@keyframes rq-plant { 0%,90%,100% { visibility:visible; } 10% { visibility:hidden; } }
+@keyframes rq-extend { 10%,77% { visibility:visible; } 0%,23%,90%,100% { visibility:hidden; } }
+@keyframes rq-tuck { 23% { visibility:visible; } 0%,77%,100% { visibility:hidden; } }
+@keyframes rq-shadow { 50% { transform:scale(.52); opacity:.45; } }
 .rq-stride { display:block; width:100%; transform-origin:bottom; }
 .rq-scenes button:focus-visible,.rq-jump:focus-visible { outline:2px solid var(--rq-accent); outline-offset:4px; }
 .rq-jump::before {
@@ -97,7 +133,9 @@ html:not([data-scene=orbit]) #home:has(.rq-signpost:not([hidden])) .rq-landmark 
   background:#070b1d99;
   border-radius:50%;
 }
-.rq-scenes:not([hidden]) { display:flex; align-items:center; gap:1.25rem; margin-top:2rem; }
+/* Keep the signpost and runner still while the scene controls initialise. */
+.rq-scenes[hidden] { visibility:hidden; }
+.rq-scenes { display:flex; align-items:center; gap:1.25rem; margin-top:2rem; }
 .rq-scenes button {
   display:inline-flex;
   align-items:center;
@@ -167,14 +205,14 @@ html:not([data-scene=orbit])[data-rq-panel=orbit-home] .rq-nav::before { content
   .rq-city { position:relative; margin-top:-.75rem; width:100%; flex:1 0 max(16rem,42svh,56.25vw); }
   .rq-skyline { background-position:81% center; }
   .rq-city::after { background:linear-gradient(var(--shade),transparent 21% 85%,var(--shade)); }
-  .rq-river { --runner-cqh:39; --runner-limit:50cqw; }
-  .rq-jump { left:54%; }
+  .rq-river { --runner-cqh:39; --runner-limit:44cqw; }
+  .rq-jump { left:calc(45% - clamp(65px,19cqw,86px)); }
   #home .rq-kicker { margin-bottom:1rem; }
-  .rq-scenes:not([hidden]) { margin-top:.7rem; }
+  .rq-scenes { margin-top:.7rem; }
   html:not([data-scene=orbit]) #home .rq-actions a:not(:first-child) { padding-inline:.35rem; }
 }
 @media(max-width:375px) {
-  .rq-scenes:not([hidden]) { gap:.8rem; }
+  .rq-scenes { gap:.8rem; }
   .rq-scenes button { font-size:.86rem; gap:.35rem; white-space:nowrap; }
   .rq-scenes svg { width:1.1rem; }
   #home .rq-kicker { font-size:.8rem; letter-spacing:.025em!important; }

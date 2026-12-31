@@ -27,7 +27,7 @@
   slider.addEventListener('input', redraw);
   level.addEventListener('click', () => {
     slider.value = '0';
-    redraw();
+    slider.dispatchEvent(new Event('input', { bubbles:true }));
   });
   level.hidden = slider.hidden = false;
   redraw();

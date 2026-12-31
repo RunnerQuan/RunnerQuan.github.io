@@ -10,24 +10,7 @@ window.rqBookmark = function (reader, signal) {
   const fragment = id => '#' + encodeURIComponent(id);
   const box = reader?.querySelector('.rq-bookmark[data-post]');
   if (!box) {
-    const entries = document.querySelectorAll('.rq-entry[data-post]');
-    function restore(event) {
-      for (const entry of entries) {
-        const { post, chapters } = entry.dataset;
-        if (event?.key != null && event.key !== key(post)) continue;
-        const resume = entry.querySelector('.rq-resume');
-        if (!resume) continue;
-        const id = read(post);
-        let label;
-        try { if (id) label = new Map(JSON.parse(chapters)).get(id); }
-        catch { /* An old or incomplete index still links to the article. */ }
-        resume.hidden = !label;
-        resume.querySelector('b').textContent = label || '';
-        entry.href = post + (label ? fragment(id) : '');
-      }
-    }
-    restore();
-    if (entries.length) window.addEventListener('storage', restore, { signal });
+    window.rqResume?.(signal);
     return () => {};
   }
 

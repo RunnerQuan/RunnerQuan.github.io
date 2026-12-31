@@ -18,6 +18,17 @@
         if (doc.activeElement !== tool) tool.focus({ preventScroll:true });
       }, { signal });
     }
+    for (const [name, cn, en] of [
+      ['font-adjust-plus', '放大字号', 'Increase text size'],
+      ['font-adjust-minus', '缩小字号', 'Decrease text size'],
+      ['toggle-show', '阅读工具', 'Reading tools'],
+      ['scroll-to-bottom', '前往页尾', 'Go to bottom'],
+      ['scroll-to-top', '回到顶部', 'Back to top']
+    ]) {
+      const tool = doc.querySelector('.side-tools .tool-' + name);
+      if (tool) button(tool, zh ? cn : en);
+    }
+    if (!body) return;
     for (const fold of body.querySelectorAll('.code-tools-box .tool.fold')) {
       const box = fold.closest('.code-tools-box');
       const sync = () => {
@@ -66,16 +77,6 @@
         }, { signal });
       }
     }
-    for (const [name, cn, en] of [
-      ['font-adjust-plus', '放大字号', 'Increase text size'],
-      ['font-adjust-minus', '缩小字号', 'Decrease text size'],
-      ['toggle-show', '阅读工具', 'Reading tools'],
-      ['scroll-to-bottom', '前往页尾', 'Go to bottom'],
-      ['scroll-to-top', '回到顶部', 'Back to top']
-    ]) {
-      const tool = doc.querySelector('.side-tools .tool-' + name);
-      if (tool) button(tool, zh ? cn : en);
-    }
     const screen = doc.querySelector('.post-tools .full-screen');
     if (screen) {
       button(screen, zh ? '全屏阅读' : 'Full screen');
@@ -92,6 +93,7 @@
     const bookmark = win.rqBookmark?.(reader, controller.signal);
     const body = reader?.querySelector('.keep-markdown-body');
     if (!body) {
+      if (doc.querySelector('.rq-library')) enableTools(null, controller.signal);
       dispose = () => controller.abort();
       return;
     }

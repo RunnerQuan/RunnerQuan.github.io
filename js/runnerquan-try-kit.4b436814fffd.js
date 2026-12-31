@@ -1,0 +1,1 @@
+(()=>{const e=document.querySelector(".rq-try-kit");if(!e)return;const t=e.querySelector("fieldset"),r=e.querySelectorAll(".rq-kit-file");function c(){const e=Number(t.querySelector(":checked").value);r.forEach((t,r)=>t.toggleAttribute("inert",r!==e))}t.addEventListener("change",c),c(),t.hidden=!1})();
