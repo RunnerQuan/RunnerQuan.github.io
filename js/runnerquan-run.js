@@ -4,6 +4,31 @@
   if (!scene) return;
   const root = document.documentElement;
   const hero = document.querySelector('#home');
+  const trip = hero.querySelector('.rq-trip-open');
+  if (trip) {
+    let ready;
+    trip.onclick = async () => {
+      trip.setAttribute('aria-busy', 'true');
+      try {
+        ready ??= Promise.all([import(trip.dataset.runtime), new Promise((resolve, reject) => {
+          const sheet = document.createElement('link');
+          sheet.rel = 'stylesheet';
+          sheet.onload = resolve;
+          sheet.onerror = reject;
+          sheet.href = trip.dataset.css;
+          document.head.append(sheet);
+        })]);
+        await ready;
+        if (!document.querySelector('dialog[open]')) window.rqRiverRun();
+      } catch {
+        ready = null;
+        document.querySelector('.rq-actions a[href="#projects"]').click();
+      } finally {
+        trip.removeAttribute('aria-busy');
+      }
+    };
+    if (history.state?.rqRun) trip.click();
+  }
   const controls = scene.querySelectorAll('[data-scenery]');
   const freeze = scene.querySelector('.rq-freeze');
   const runner = hero.querySelector('.rq-jump');

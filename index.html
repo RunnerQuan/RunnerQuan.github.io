@@ -29,7 +29,7 @@
   }</script>
   <link rel="preload" href="/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/share-tech-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/runnerquan-home.464f9daa4409.css">
+  <link rel="stylesheet" href="/css/runnerquan-home.66fc485451ba.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"RunnerQuan","alternateName":"Jiequan Zheng","url":"https://runnerquan.github.io","email":"mailto:runnerquan@foxmail.com","sameAs":["https://github.com/RunnerQuan"]}</script>
 </head>
 <body class="rq-home-page">
@@ -77,6 +77,10 @@
               <button type="button" data-scenery="orbit" aria-pressed="false">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><ellipse cx="10" cy="10" rx="10" ry="2.6" transform="rotate(-30 10 10)"/></svg>
                 Lunar orbit
+              </button>
+              <button type="button" class="rq-trip-open" aria-haspopup="dialog" aria-controls="rq-trip" data-css="/css/runnerquan-trip.2ca37586693a.css" data-runtime="/js/runnerquan-trip.df491e31b0c2.js" aria-label="3D map · River run">
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m1 6 9-5 9 5v9l-9 4-9-4zM1 6l9 4 9-4m-9 4v9" fill="currentColor" fill-opacity=".17"/><path d="m1 6 9-5 9 5-9 4z" fill="currentColor"/></svg>
+                3D map
               </button>
               <button type="button" class="rq-freeze" aria-label="Pause running animation" aria-pressed="false"></button>
             </div>
@@ -1166,6 +1170,61 @@
     <b aria-hidden="true">ORBIT</b>
     <a href="#orbit-home" aria-label="Home"></a><a href="#projects" aria-label="Projects"></a><a href="#orbit-mission" aria-label="PostureFit"></a><a href="#gymguide-replay" aria-label="GymGuide TV"></a><a href="#rq-orbit-panel-5" aria-label="BiasBreaker Career"></a><a href="#rq-orbit-panel-4" aria-label="Quan-RPC"></a><a href="#blog" aria-label="Field notes"></a><a href="#about" aria-label="About"></a><a href="#rq-orbit-panel-8" aria-label="Contact me"></a>
   </nav>
+  <dialog id="rq-trip" aria-labelledby="rq-trip-title" aria-describedby="rq-trip-hint">
+    <div class="rq-trip-shell">
+      <header>
+        <h2 id="rq-trip-title">River run</h2>
+        <button type="button" aria-label="Close route" data-close autofocus>×</button>
+      </header>
+      <div class="rq-trip-map" role="group" aria-label="Choose a project stop">
+        <canvas width="400" height="290" aria-hidden="true"></canvas>
+        <div class="rq-trip-pins"></div>
+        <span class="rq-trip-athlete" aria-hidden="true"></span>
+      </div>
+      <div id="rq-trip-hint">
+        <span>Drag to rotate. Tap a stop.</span>
+        <a href="/about/#running" hidden>Lap complete! My morning run ↗</a>
+      </div>
+      <div class="rq-trip-guide">
+        <div class="rq-trip-nav">
+          <button type="button" data-shift="-1" aria-label="Previous stop">←</button>
+          <span role="status" aria-atomic="true"></span>
+          <button type="button" data-shift="1" aria-label="Next stop">→</button>
+        </div>
+        <div class="rq-trip-stories"><a class="rq-trip-stop" href="/projects/posturefit/#example-heading">
+      <small>Computer vision · Posture checks</small>
+      <strong>PostureFit</strong>
+      <span>A score can’t tell me which shoulder is higher. I joined the two points BlazePose found in the photo and drew a level line for comparison.</span>
+      <b>Level shoulders <span aria-hidden="true">↗</span></b>
+    </a><a class="rq-trip-stop" href="/projects/gymguide-tv/#example-heading" hidden>
+      <small>Fitness · Video search</small>
+      <strong>GymGuide TV</strong>
+      <span>I’d lose most of a rest break scrubbing through a video. I marked the lifts in Tan Chengyi’s lessons so a tap on “Underhand” takes me straight to 09:02.</span>
+      <b>Compare grips <span aria-hidden="true">↗</span></b>
+    </a><a class="rq-trip-stop" href="/projects/biasbreaker-career/#example-heading" hidden>
+      <small>Responsible AI · Résumé review</small>
+      <strong>BiasBreaker Career</strong>
+      <span>The résumé mentions surveys and interviews. What was the research about? I left “[topic to confirm]” in the rewrite for the applicant to fill in.</span>
+      <b>Edit a résumé <span aria-hidden="true">↗</span></b>
+    </a><a class="rq-trip-stop" href="/projects/quan-rpc/#example-heading" hidden>
+      <small>Distributed systems · Java</small>
+      <strong>Quan-RPC</strong>
+      <span>The last arrow in my diagram skips the registry. Once the client has the address, it sends the Java method name and arguments straight to the server over TCP.</span>
+      <b>Trace a call <span aria-hidden="true">↗</span></b>
+    </a><a class="rq-trip-stop" href="/projects/talentflow/#example-heading" hidden>
+      <small>AI agents · Skills matching</small>
+      <strong>TalentFlow</strong>
+      <span>I linked skills to résumé passages for reviewers to check.</span>
+      <b>Find evidence <span aria-hidden="true">↗</span></b>
+    </a><a class="rq-trip-stop" href="/projects/ai-writing-saas-skill/#example-heading" hidden>
+      <small>Developer tools · SaaS template</small>
+      <strong>AI Writing SaaS Skill</strong>
+      <span>I bundled a React site, a chat endpoint and a mock checkout with the deployment config.</span>
+      <b>Browse files <span aria-hidden="true">↗</span></b>
+    </a></div>
+      </div>
+    </div>
+  </dialog>
   <dialog id="rq-flight-deck" class="rq-flight-deck" aria-labelledby="deck-title">
     <div class="rq-deck-head"><h2 id="deck-title">Featured projects</h2><span data-deck-count>01 / 03</span><button type="button" data-close-deck aria-label="Close preview"><span>Close</span> ×</button></div>
     <div class="rq-deck-switch" role="group" aria-label="Choose a featured project">
@@ -1309,6 +1368,6 @@
       <div class="rq-keys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> Move</span><span><kbd>Enter</kbd> Open</span><span><kbd>Ctrl</kbd> / <kbd>⌘</kbd> <kbd>K</kbd> Search site</span></div>
     </div>
   </dialog>
-  <script src="/js/runnerquan-home.54c22442c1b3.js" defer></script>
+  <script src="/js/runnerquan-home.b78663801a69.js" defer></script>
 </body>
 </html>

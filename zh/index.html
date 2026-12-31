@@ -29,7 +29,7 @@
   }</script>
   <link rel="preload" href="/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/share-tech-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/runnerquan-home.464f9daa4409.css">
+  <link rel="stylesheet" href="/css/runnerquan-home.66fc485451ba.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"RunnerQuan","alternateName":"Jiequan Zheng","url":"https://runnerquan.github.io","email":"mailto:runnerquan@foxmail.com","sameAs":["https://github.com/RunnerQuan"]}</script>
 </head>
 <body class="rq-home-page">
@@ -77,6 +77,10 @@
               <button type="button" data-scenery="orbit" aria-pressed="false">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><ellipse cx="10" cy="10" rx="10" ry="2.6" transform="rotate(-30 10 10)"/></svg>
                 月球驾驶舱
+              </button>
+              <button type="button" class="rq-trip-open" aria-haspopup="dialog" aria-controls="rq-trip" data-css="/css/runnerquan-trip.2ca37586693a.css" data-runtime="/js/runnerquan-trip.df491e31b0c2.js" aria-label="3D 路线 · 沿江跑一圈">
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m1 6 9-5 9 5v9l-9 4-9-4zM1 6l9 4 9-4m-9 4v9" fill="currentColor" fill-opacity=".17"/><path d="m1 6 9-5 9 5-9 4z" fill="currentColor"/></svg>
+                3D 路线
               </button>
               <button type="button" class="rq-freeze" aria-label="暂停跑步动画" aria-pressed="false"></button>
             </div>
@@ -1166,6 +1170,61 @@
     <b aria-hidden="true">轨道</b>
     <a href="#orbit-home" aria-label="首页"></a><a href="#projects" aria-label="项目"></a><a href="#orbit-mission" aria-label="PostureFit"></a><a href="#gymguide-replay" aria-label="组间放映室"></a><a href="#rq-orbit-panel-5" aria-label="BiasBreaker Career"></a><a href="#rq-orbit-panel-4" aria-label="Quan-RPC"></a><a href="#blog" aria-label="技术随笔"></a><a href="#about" aria-label="关于我"></a><a href="#rq-orbit-panel-8" aria-label="联系我"></a>
   </nav>
+  <dialog id="rq-trip" aria-labelledby="rq-trip-title" aria-describedby="rq-trip-hint">
+    <div class="rq-trip-shell">
+      <header>
+        <h2 id="rq-trip-title">沿江跑一圈</h2>
+        <button type="button" aria-label="关闭路线" data-close autofocus>×</button>
+      </header>
+      <div class="rq-trip-map" role="group" aria-label="选择项目站点">
+        <canvas width="400" height="290" aria-hidden="true"></canvas>
+        <div class="rq-trip-pins"></div>
+        <span class="rq-trip-athlete" aria-hidden="true"></span>
+      </div>
+      <div id="rq-trip-hint">
+        <span>左右拖动旋转，点数字看项目。</span>
+        <a href="/zh/about/#running" hidden>跑完一圈了！去看我的珠江晨跑 ↗</a>
+      </div>
+      <div class="rq-trip-guide">
+        <div class="rq-trip-nav">
+          <button type="button" data-shift="-1" aria-label="上一站">←</button>
+          <span role="status" aria-atomic="true"></span>
+          <button type="button" data-shift="1" aria-label="下一站">→</button>
+        </div>
+        <div class="rq-trip-stories"><a class="rq-trip-stop" href="/zh/projects/posturefit/#example-heading">
+      <small>计算机视觉 · 体态评估</small>
+      <strong>PostureFit</strong>
+      <span>只给一个体态分数，我还是想知道哪边肩膀高。我把 BlazePose 标出的两侧肩点连起来，旁边再画一条水平线。</span>
+      <b>对照肩线 <span aria-hidden="true">↗</span></b>
+    </a><a class="rq-trip-stop" href="/zh/projects/gymguide-tv/#example-heading" hidden>
+      <small>健身 · 视频检索</small>
+      <strong>组间放映室</strong>
+      <span>组间休息就那么一会儿，拖进度条太慢了。我给谭成义的训练视频标了时间点，想看反手下拉，点一下就到 09:02。</span>
+      <b>切换握法 <span aria-hidden="true">↗</span></b>
+    </a><a class="rq-trip-stop" href="/zh/projects/biasbreaker-career/#example-heading" hidden>
+      <small>负责任的 AI · 简历分析</small>
+      <strong>BiasBreaker Career</strong>
+      <span>简历里写了问卷和访谈，没写调查主题。我在改写示例里留了一个「[待确认]」，让做过调查的人自己填。</span>
+      <b>改写简历 <span aria-hidden="true">↗</span></b>
+    </a><a class="rq-trip-stop" href="/zh/projects/quan-rpc/#example-heading" hidden>
+      <small>分布式系统 · Java</small>
+      <strong>Quan-RPC</strong>
+      <span>我画这张图时，最后一根箭头直接从客户端指向服务端。注册中心帮忙查地址，真正的请求通过 TCP 直达服务端。</span>
+      <b>跟踪调用 <span aria-hidden="true">↗</span></b>
+    </a><a class="rq-trip-stop" href="/zh/projects/talentflow/#example-heading" hidden>
+      <small>多智能体 · 技能匹配</small>
+      <strong>TalentFlow</strong>
+      <span>我把技能图谱中的每项技能连回简历原文，方便复核。</span>
+      <b>核对原文 <span aria-hidden="true">↗</span></b>
+    </a><a class="rq-trip-stop" href="/zh/projects/ai-writing-saas-skill/#example-heading" hidden>
+      <small>开发工具 · SaaS 模板</small>
+      <strong>AI Writing SaaS Skill</strong>
+      <span>我把 React 页面、客服接口、模拟结账流程和部署配置放进了同一个模板。</span>
+      <b>翻看模板 <span aria-hidden="true">↗</span></b>
+    </a></div>
+      </div>
+    </div>
+  </dialog>
   <dialog id="rq-flight-deck" class="rq-flight-deck" aria-labelledby="deck-title">
     <div class="rq-deck-head"><h2 id="deck-title">代表项目</h2><span data-deck-count>01 / 03</span><button type="button" data-close-deck aria-label="关闭预览"><span>关闭</span> ×</button></div>
     <div class="rq-deck-switch" role="group" aria-label="选择代表项目">
@@ -1309,6 +1368,6 @@
       <div class="rq-keys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Ctrl</kbd> / <kbd>⌘</kbd> <kbd>K</kbd> 站内搜索</span></div>
     </div>
   </dialog>
-  <script src="/js/runnerquan-home.54c22442c1b3.js" defer></script>
+  <script src="/js/runnerquan-home.b78663801a69.js" defer></script>
 </body>
 </html>
